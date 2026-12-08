@@ -27,6 +27,8 @@ A static catalogue of portable motion artifacts — live sandboxed previews, rec
 
 The site remains a private npm project. The separate [`@hum2a/playground` package](./packages/playground/README.md) builds from the same specimen registry, without changing the site build.
 
+For integrations, start with the [LLM quickstart](./llms.txt), [API reference](./packages/playground/docs/api.md), or [recipes](./packages/playground/docs/recipes.md).
+
 | Script | Purpose |
 | --- | --- |
 | `npm run build:package` | Build the ESM library and TypeScript declarations in `packages/playground/dist` |
@@ -34,6 +36,8 @@ The site remains a private npm project. The separate [`@hum2a/playground` packag
 | `npm run test:package` | Pack, install into a clean temp project, check every specimen in Node, type-check imports, and test a bundled embed in Chromium |
 
 To run the package checks locally, use Node 22.12+ (or a newer supported release), `npm ci`, and `npx playwright install chromium`.
+
+The Cloudflare site build also serves the package guides from `/llms.txt`, using the same documentation files as the npm tarball.
 
 ### First release
 

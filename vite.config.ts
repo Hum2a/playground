@@ -1,9 +1,10 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { packageDocs } from './scripts/package-docs.ts'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), packageDocs()],
   build: {
     modulePreload: {
       // Do not preload catalogue/specimen chunks from the entry — Shell (LCP

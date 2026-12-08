@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { access, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
 import { build, preview } from 'vite'
@@ -27,11 +27,35 @@ try {
   assert(pack.files.some(({ path }) => path === 'dist/index.js'))
   assert(pack.files.some(({ path }) => path === 'dist/types/package/index.d.ts'))
   assert(pack.files.some(({ path }) => path.startsWith('dist/chunks/')))
+  const docs = ['README.md', 'llms.txt', 'docs/api.md', 'docs/recipes.md']
+  for (const doc of docs) {
+    assert(pack.files.some(({ path }) => path === doc), `Missing package documentation: ${doc}`)
+  }
   assert(pack.files.every(({ path }) =>
-    ['package.json', 'README.md', 'CHANGELOG.md', 'LICENSE', 'LICENSE.md'].includes(path) ||
+    [...docs, 'package.json', 'CHANGELOG.md', 'LICENSE', 'LICENSE.md'].includes(path) ||
     /^dist\/(?:index\.js|(?:chunks|specimens)\/[\w-]+\.js|types\/.+\.d\.ts)$/.test(path),
   ), 'Only built modules, types and package documentation should ship')
   assert(pack.size < 8_000_000, 'Packed size exceeds 8 MB; review unusually large additions')
+
+  const installed = join(temp, 'node_modules', '@hum2a', 'playground')
+  const recipes = await readFile(join(installed, 'docs/recipes.md'), 'utf8')
+  for (const doc of docs) {
+    const path = join(installed, doc)
+    const markdown = await readFile(path, 'utf8')
+    for (const [, target] of markdown.matchAll(/\[[^\[\]\n]+\]\(([^)\s]+)\)/g)) {
+      if (/^[a-z]+:|^#/.test(target)) continue
+      await access(resolve(dirname(path), target.split('#')[0]))
+    }
+  }
+  const snippets = (marker) =>
+    [...recipes.matchAll(new RegExp('^```js ' + marker + '\\r?\\n([\\s\\S]*?)^```', 'gm'))]
+      .map((match) => match[1])
+  const nodeSnippets = snippets('node-smoke')
+  assert.equal(nodeSnippets.length, 2, 'Expected discovery and inspection recipes')
+  assert.match(run(['--input-type=module', '-e', nodeSnippets[0]]), /SPX-/)
+  assert.match(run(['--input-type=module', '-e', nodeSnippets[1]]), /SPX-2950/)
+  const browserSnippets = snippets('browser-smoke')
+  assert.equal(browserSnippets.length, 1, 'Expected one standalone browser recipe')
 
   const nodeTest = `
     import assert from 'node:assert/strict';
@@ -83,17 +107,7 @@ try {
   }
 
   await writeFile(join(temp, 'index.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><body><script type="module" src="/main.js"></script></body></html>')
-  await writeFile(join(temp, 'main.js'), `
-    import { getSpecimenFrameProps } from '@hum2a/playground'
-    const props = await getSpecimenFrameProps('SPX-2950', { forceReducedMotion: true })
-    const frame = document.createElement('iframe')
-    frame.title = props.title
-    frame.setAttribute('sandbox', props.sandbox)
-    frame.width = props.width
-    frame.height = props.height
-    frame.srcdoc = props.srcDoc
-    document.body.append(frame)
-  `)
+  await writeFile(join(temp, 'main.js'), browserSnippets[0])
   await build({ root: temp, configFile: false, logLevel: 'warn', build: { chunkSizeWarningLimit: 800 } })
   server = await preview({ root: temp, configFile: false, preview: { host: '127.0.0.1', port: 0 } })
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH })
@@ -111,7 +125,7 @@ try {
   assert.equal(await frame.locator('.bsl__grid').evaluate((node) => getComputedStyle(node).display), 'grid')
   assert.equal(await iframe.evaluate((node) => node.contentDocument === null), true)
   assert.deepEqual(errors, [])
-  console.log(`Verified npm tarball (${Math.round(pack.size / 1024)} KiB), TypeScript imports, and sandboxed Chromium interaction.`)
+  console.log(`Verified npm tarball (${Math.round(pack.size / 1024)} KiB), TypeScript imports, packaged documentation and its Node and Chromium examples.`)
 } finally {
   try {
     await browser?.close()
