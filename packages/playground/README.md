@@ -88,4 +88,4 @@ Keep the sandbox at `allow-scripts` only. Don't add `allow-same-origin` or rende
 
 ## License
 
-No open-source license has been declared. See the [repository](https://github.com/Hum2a/playground) for provenance. Franchise names identify inspirations; they don't imply affiliation or grant rights to third-party material.
+[MIT](https://github.com/Hum2a/playground/blob/master/LICENSE), copyright Humza Butt, 2026. Franchise names identify inspirations; they don't imply affiliation or grant rights to third-party material.

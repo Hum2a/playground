@@ -1,17 +1,21 @@
+MIT License
+
 Copyright (c) 2026 Humza Butt
 
-All rights reserved.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-This repository, including the Specimen Archive website and the
-`@hum2a/playground` package, is not released under an open-source license.
-The npm package is marked UNLICENSED.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-You may read the source. You may not copy, modify, publish, or redistribute
-it without permission from the copyright holder.
-
-Franchise names in the catalogue identify visual inspirations. They do not
-grant rights to third-party material, and they do not imply affiliation.
-
-To publish `@hum2a/playground` on the public npm registry, replace this file
-with the license you actually intend to grant, and set the same identifier
-in `packages/playground/package.json`.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -6,3 +6,4 @@
 - Bundle a version-matched agent quickstart, API reference and runnable integration recipes.
 - Document a catalogue-filter example. Keywords and `engines` now describe the package. No public API change.
 - The package homepage points at https://playground.humza.website.
+- Licensed under MIT. No public API change.

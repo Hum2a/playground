@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Portable HTML, CSS, and JavaScript UI specimens from the Specimen Archive.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Humza Butt",
   "homepage": "https://playground.humza.website",
   "repository": {
