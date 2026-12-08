@@ -45,3 +45,6 @@ reports/
 *.njsproj
 *.sln
 *.sw?
+
+# Local npm package tarballs
+*.tgz

@@ -40,6 +40,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: npm package smoke test
+        run: npm run test:package
+
       - name: E2E smokes
         run: npm run test:e2e
 
