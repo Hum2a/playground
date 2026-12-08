@@ -13,7 +13,6 @@ Do not open a public issue for a vulnerability that is not yet fixed. Include th
 ## Out of scope
 
 - Specimens that animate, loop, or use loud colour inside their sandbox. That is the product.
-- A missing open-source license. See [LICENSE](./LICENSE).
 - Cloudflare or npm account takeover that does not involve this repository's code. Report those to the vendor.
 
 ## Secrets

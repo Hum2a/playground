@@ -4,6 +4,8 @@ Site and repository notes. Package releases are recorded in [packages/playground
 
 ## Unreleased
 
+- The repository and `@hum2a/playground` are MIT, copyright Humza Butt, 2026.
+- Production deploys run on push to `master`.
 - Chrome supports light and dark, a real 404, About, and a phone catalogue that reaches a plate on the first screen.
 - Repository docs, issue and pull request templates, CI, Dependabot, and a release-please plus npm publish workflow. The package version is still `0.1.0` and is not published.
 - Public site links use https://playground.humza.website. The Pages hostname in `wrangler.toml` is unchanged.

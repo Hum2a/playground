@@ -53,4 +53,4 @@ The root package stays private. Do not point this workflow at the repository roo
 
 CI (`.github/workflows/ci.yml`) and release-please use the default `GITHUB_TOKEN` only. They do not need Cloudflare or npm secrets.
 
-`deploy.yml` still listens for pushes to `main` and for pull requests. The repository default branch is `master`. Those are different branches. This document does not change that workflow.
+`deploy.yml` listens for pushes to `master` and for pull requests. Production deploy runs only on a push to `master`. The Cloudflare secrets and the Pages project stay as they are.

@@ -3,7 +3,7 @@
 [![CI](https://github.com/Hum2a/playground/actions/workflows/ci.yml/badge.svg)](https://github.com/Hum2a/playground/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@hum2a/playground)](https://www.npmjs.com/package/@hum2a/playground)
 [![unpacked size](https://img.shields.io/npm/unpacked-size/@hum2a/playground)](https://www.npmjs.com/package/@hum2a/playground)
-[![license](https://img.shields.io/badge/license-UNLICENSED-lightgrey)](./LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 ![Specimen Archive](public/og.png)
 
@@ -108,4 +108,4 @@ Prefer `npm run spec:ship -- <id> --franchise <key> --export <camelName>` from `
 
 ## License
 
-No open-source license is declared. See [LICENSE](./LICENSE). Franchise names identify inspirations. They do not grant rights to third-party material.
+[MIT](./LICENSE), copyright Humza Butt, 2026. Franchise names identify inspirations. They do not grant rights to third-party material.

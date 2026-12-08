@@ -314,7 +314,7 @@ Build and host:
 - `vite build` → `dist`
 - `npm run analyze` — list hashed asset sizes after build
 - Cloudflare Pages project `playground`. The public site is https://playground.humza.website. `wrangler.toml` also records `playground.humza-butt.space`.
-- `.github/workflows/deploy.yml` listens for `main` and for pull requests. The git default branch is `master`. Do not retarget that workflow from this spec.
+- `.github/workflows/deploy.yml` listens for `master` and for pull requests. Production deploy runs on a push to `master`.
 - CI (lint, typecheck, test, site build, package build) is `.github/workflows/ci.yml` and does not deploy.
 - `public/_redirects`: `/*  /index.html  200`
 - `public/_headers`: immutable caching on `/assets/*`, and a CSP that allows `frame-src 'self'`

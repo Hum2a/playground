@@ -47,4 +47,4 @@ Use a Conventional Commit when the change should release the package: `feat:`, `
 - Do not change `.github/workflows/deploy.yml` secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) or its Pages target.
 - Do not add accounts, a database, or a Workers API.
 
-Issues: use the bug or feature template. Vulnerabilities: see [SECURITY.md](./SECURITY.md).
+The project is [MIT](./LICENSE), copyright Humza Butt, 2026. Issues: use the bug or feature template. Vulnerabilities: see [SECURITY.md](./SECURITY.md).
