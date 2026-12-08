@@ -2,31 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#12141a" />
     <script>
       ;(function () {
+        var stored = null
         try {
-          var stored = localStorage.getItem('archive-theme')
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark'
-          var root = document.documentElement
-          root.dataset.theme = theme
-          root.style.colorScheme = theme
-          var meta = document.querySelector('meta[name="theme-color"]')
-          if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f4ef' : '#12141a')
+          stored = localStorage.getItem('archive-theme')
         } catch (e) {
-          /* Storage or matchMedia can be blocked; dark tokens remain the default. */
+          /* Storage can be blocked. The OS preference still applies. */
         }
+        var theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark'
+        var root = document.documentElement
+        root.dataset.theme = theme
+        root.style.colorScheme = theme
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f4ef' : '#12141a')
       })()
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#12141a" />
     <meta
       name="description"
       content="A catalogue of portable motion artifacts with live previews and one-click recreation prompts."

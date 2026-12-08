@@ -51,14 +51,14 @@ export function Shell() {
             <NavLink to="/playground" className="shell__nav-link">
               Playground
             </NavLink>
-            <NavLink to="/about" className="shell__nav-link">
+            <NavLink to="/about" end className="shell__nav-link">
               About
             </NavLink>
           </nav>
           <ThemeToggle />
         </div>
       </header>
-      <main className="shell__main" id="main-content">
+      <main className="shell__main" id="main-content" tabIndex={-1}>
         <RouteErrorBoundary>
           <Outlet />
         </RouteErrorBoundary>
@@ -66,7 +66,7 @@ export function Shell() {
       <footer className="shell__footer">
         <p className="mono-label">Specimen Archive</p>
         <nav className="shell__footer-nav" aria-label="Secondary">
-          <NavLink to="/about">About</NavLink>
+          <NavLink to="/about" end>About</NavLink>
           <a href="/llms.txt">Agent guide</a>
           <a href="https://github.com/Hum2a/playground">Source</a>
         </nav>

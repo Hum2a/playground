@@ -25,7 +25,7 @@ Playwright (`npm run test:e2e`) needs Chromium: `npx playwright install chromium
 
 ## Adding a specimen
 
-1. Scaffold with `npm run spec:new -- <slug> --franchise <key>`, or build under `.wip-aside/<id>/` and run `npm run spec:ship`.
+1. Scaffold with `npm run spec:new -- <slug> --franchise <key>`, or build under `.wip-aside/<id>/` and run `npm run spec:ship -- <id> --franchise <key> --export <camelName>`.
 2. Put the folder in `src/specimens/library/<franchise>/<id>/`. The franchise matches `inspiredBy`, or `original`.
 3. Import it from `src/specimens/registry/shards/<franchise>.ts` and append the id to `src/specimens/registry/order.ts`. `src/specimens/index.ts` is a barrel. Do not grow it into a mega import list, and do not use `import.meta.glob`.
 4. Use the pre-assigned `SPX-NNN` from the matching checklist in `docs/catalogue/`. See [AGENTS.md](./AGENTS.md).

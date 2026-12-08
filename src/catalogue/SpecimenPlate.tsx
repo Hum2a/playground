@@ -76,11 +76,13 @@ export function SpecimenPlate({
             data-error={error ? '' : undefined}
           >
             {error ? (
-              <p className="specimen-plate__preview-error">Preview unavailable</p>
+              <p className="specimen-plate__preview-error" role="alert">
+                Preview unavailable
+              </p>
             ) : null}
           </div>
         )}
-        {prefersReduced ? (
+        {prefersReduced && !error ? (
           <button
             type="button"
             className="specimen-plate__play"

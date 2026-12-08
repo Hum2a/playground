@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   applyArchiveTheme,
   isArchiveTheme,
+  readStoredTheme,
   storeTheme,
   type ArchiveTheme,
 } from './theme'
@@ -13,7 +14,20 @@ function initialTheme(): ArchiveTheme {
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<ArchiveTheme>(initialTheme)
+  const [followsSystem, setFollowsSystem] = useState(() => !readStoredTheme())
   const next: ArchiveTheme = theme === 'dark' ? 'light' : 'dark'
+
+  useEffect(() => {
+    if (!followsSystem) return
+    const media = window.matchMedia('(prefers-color-scheme: light)')
+    const apply = () => {
+      const systemTheme: ArchiveTheme = media.matches ? 'light' : 'dark'
+      applyArchiveTheme(systemTheme)
+      setTheme(systemTheme)
+    }
+    media.addEventListener('change', apply)
+    return () => media.removeEventListener('change', apply)
+  }, [followsSystem])
 
   return (
     <button
@@ -24,6 +38,7 @@ export function ThemeToggle() {
       onClick={() => {
         applyArchiveTheme(next)
         storeTheme(next)
+        setFollowsSystem(false)
         setTheme(next)
       }}
     >

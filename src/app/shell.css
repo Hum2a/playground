@@ -188,13 +188,8 @@
   width: min(12rem, 40%);
   height: 2px;
   margin-top: var(--space-3);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--pewter),
-    transparent
-  );
-  background-size: 200% 100%;
+  background: var(--pewter);
+  transform-origin: left center;
   animation: archive-load 1.1s var(--motion-ease) infinite;
 }
 
@@ -223,7 +218,8 @@
   color: var(--pewter);
   font-size: var(--text-xs);
   line-height: 1.55;
-  max-width: 46ch;
+  max-width: min(46ch, 100%);
+  overflow-wrap: anywhere;
 }
 
 .status-panel__actions {
@@ -255,10 +251,12 @@
 
 @keyframes archive-load {
   from {
-    background-position: 100% 0;
+    transform: scaleX(0.15);
+    opacity: 0.35;
   }
   to {
-    background-position: -100% 0;
+    transform: scaleX(1);
+    opacity: 1;
   }
 }
 
@@ -266,18 +264,11 @@
   .route-fallback__bar {
     animation: none;
     background: var(--rule);
+    transform: none;
   }
 }
 
 @media (max-width: 640px) {
-  :root {
-    --shell-sticky-offset: 6.6rem;
-  }
-
-  .shell__header {
-    flex-wrap: wrap;
-  }
-
   .shell__nav {
     gap: var(--space-3);
   }

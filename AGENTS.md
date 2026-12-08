@@ -13,7 +13,7 @@ For changes to the public npm API, update [the package API reference](packages/p
 
 ## Monochrome chrome
 
-Site chrome is monochrome by policy, in both light and dark (`archive-theme` on `documentElement`, otherwise `prefers-color-scheme`). The only accent is `--verdigris` (`#4E9E8F` in dark, `#1D6B5E` in light), used solely for interactive affordances (focus rings, active states, copy confirmation). Never use it decoratively or as a gradient. Colour on the page otherwise comes only from specimens rendered inside previews.
+Site chrome is monochrome by policy, in both light and dark. The stored choice lives in `localStorage` under `archive-theme`. The applied theme is `data-theme` on `documentElement`. With nothing stored, chrome follows `prefers-color-scheme`. The only accent is `--verdigris` (`#4E9E8F` in dark, `#1D6B5E` in light), used solely for interactive affordances (focus rings, active states, copy confirmation). Never use it decoratively or as a gradient. Colour on the page otherwise comes only from specimens rendered inside previews.
 
 ## Sandboxed iframe previews
 

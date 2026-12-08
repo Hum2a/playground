@@ -28,7 +28,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -61,7 +61,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -98,7 +98,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-size: var(--text-xs);
@@ -183,13 +183,13 @@
   margin: auto;
   padding: var(--space-4);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   background: var(--panel);
   color: var(--chalk);
 }
 
 .playground__catalogue-dialog::backdrop {
-  background: color-mix(in srgb, var(--ink) 72%, transparent);
+  background: color-mix(in srgb, #12141a 72%, transparent);
 }
 
 .playground__catalogue-dialog-head {
@@ -204,7 +204,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -240,7 +240,7 @@
   appearance: none;
   width: 100%;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   background: var(--ink);
   color: var(--chalk);
   font-family: var(--font-body);
@@ -279,7 +279,7 @@
   padding: var(--space-2) var(--space-3);
   border: 0;
   border-bottom: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--chalk);
   text-align: left;

@@ -104,7 +104,7 @@ The public API is unchanged in `0.1.0`. Publishing is a separate workflow and do
 
 Add `src/specimens/library/<franchise>/<id>/`, import it from `src/specimens/registry/shards/<franchise>.ts`, and append the id to `src/specimens/registry/order.ts`. `src/specimens/index.ts` is a barrel only. Then run `npm run spec:check`.
 
-Prefer `npm run spec:ship` from `.wip-aside/<id>/` when several people are adding specimens.
+Prefer `npm run spec:ship -- <id> --franchise <key> --export <camelName>` from `.wip-aside/<id>/` when several people are adding specimens. The id, franchise, and export name are required.
 
 ## License
 

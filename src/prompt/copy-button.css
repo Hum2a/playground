@@ -9,7 +9,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--chalk);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -50,7 +50,7 @@
   min-height: 8rem;
   background: var(--panel);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--chalk);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);

@@ -66,7 +66,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -99,7 +99,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -131,7 +131,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -194,7 +194,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -238,7 +238,7 @@
 .filter-bar__search input {
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--chalk);
   font-size: var(--text-xs);
   padding: var(--space-1) var(--space-2);
@@ -270,8 +270,3 @@
   }
 }
 
-@media (max-width: 760px) {
-  .filter-bar:not(.filter-bar--collapsed) {
-    position: static;
-  }
-}

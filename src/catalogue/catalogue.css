@@ -48,7 +48,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
