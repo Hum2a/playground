@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
+import { NotFound } from './NotFound'
 import { Shell } from './Shell'
 
 /** Route bodies are lazy so Shell (LCP wordmark) paints before specimen meta. */
@@ -14,6 +15,7 @@ const SpecimenDetail = lazy(() =>
 const Playground = lazy(() =>
   import('../playground/Playground').then((m) => ({ default: m.Playground })),
 )
+const About = lazy(() => import('./About').then((m) => ({ default: m.About })))
 
 function RouteFallback() {
   return (
@@ -23,7 +25,8 @@ function RouteFallback() {
       aria-live="polite"
       aria-busy="true"
     >
-      <span className="route-fallback__label">Loading…</span>
+      <span className="route-fallback__label">Loading</span>
+      <span className="route-fallback__bar" aria-hidden="true" />
     </div>
   )
 }
@@ -56,7 +59,15 @@ export function AppRoutes() {
             </Suspense>
           }
         />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+          path="about"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <About />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )

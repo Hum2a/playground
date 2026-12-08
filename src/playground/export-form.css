@@ -3,7 +3,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -43,7 +43,7 @@
 .export-form select {
   background: var(--ink);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--chalk);
   font-family: var(--font-body);
   font-size: var(--text-xs);

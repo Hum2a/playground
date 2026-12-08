@@ -1,6 +1,6 @@
 # @hum2a/playground
 
-Portable UI and motion specimens from the [Specimen Archive](https://playground.humza-butt.space). Install the package to browse metadata, load a specimen's original HTML/CSS/JS, or embed it in an iframe. It has no runtime dependencies and does not bundle the archive site, its editor, or React.
+Portable UI and motion specimens from the [Specimen Archive](https://playground.humza.website). Install the package to browse metadata, load a specimen's original HTML/CSS/JS, or embed it in an iframe. It has no runtime dependencies and does not bundle the archive site, its editor, or React.
 
 - [Coding agent quickstart](llms.txt)
 - [API reference](docs/api.md)
@@ -32,6 +32,13 @@ if (specimen) {
 ```
 
 - `specimens`: the catalogue in display order. Inspect properties such as `title`, `facets` and `inspiredBy` to filter without loading payloads.
+
+  ```ts
+  import { specimens } from '@hum2a/playground'
+
+  const loops = specimens.filter((specimen) => specimen.facets.kind === 'loop')
+  ```
+
 - `getSpecimen(idOrRef)`: look up a slug or a case-insensitive SPX reference; returns `undefined` for an unknown value.
 - `resolvePayload(specimen)`: load the original files, spec, contract and any payload-specific scaffold. `resolveSpecimen(specimen)` combines the metadata and payload.
 - `getSpecimenFrameProps(idOrRef, options?)`: load a specimen and return iframe attributes. Unknown IDs return `undefined`. Pass `{ forceReducedMotion: true }` to also enable the archive's reduced-motion override. Supported motion behavior varies by specimen.

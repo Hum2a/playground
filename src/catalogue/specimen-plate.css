@@ -3,9 +3,21 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
-  background: var(--panel);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--chalk) 5%, transparent),
+      transparent 2.75rem
+    ),
+    var(--panel);
   border: var(--hairline);
   contain: layout style;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .specimen-plate:hover {
+    border-color: color-mix(in srgb, var(--chalk) 28%, var(--rule));
+  }
 }
 
 .specimen-plate__meta {
@@ -31,6 +43,22 @@
   width: 100%;
   background: var(--ink);
   border: var(--hairline);
+  display: grid;
+  place-items: center;
+}
+
+.specimen-plate__placeholder[data-loading] {
+  background: var(--panel);
+}
+
+.specimen-plate__preview-error {
+  color: var(--pewter);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: var(--space-3);
+  text-align: center;
 }
 
 .specimen-plate__play {
@@ -40,7 +68,7 @@
   bottom: var(--space-2);
   background: var(--ink);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--chalk);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -79,7 +107,7 @@
   appearance: none;
   background: transparent;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: inherit;
   cursor: pointer;
   font: inherit;

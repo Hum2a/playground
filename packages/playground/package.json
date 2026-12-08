@@ -5,14 +5,30 @@
   "type": "module",
   "license": "UNLICENSED",
   "author": "Humza Butt",
-  "homepage": "https://playground.humza-butt.space",
+  "homepage": "https://playground.humza.website",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Hum2a/playground.git",
     "directory": "packages/playground"
   },
   "bugs": "https://github.com/Hum2a/playground/issues",
-  "keywords": ["ui", "motion", "animation", "specimens", "design"],
+  "keywords": [
+    "ui",
+    "motion",
+    "animation",
+    "css",
+    "html",
+    "specimens",
+    "design",
+    "catalogue",
+    "iframe",
+    "sandbox",
+    "reduced-motion",
+    "design-system"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
   "types": "./dist/types/package/index.d.ts",
   "exports": {
     ".": {

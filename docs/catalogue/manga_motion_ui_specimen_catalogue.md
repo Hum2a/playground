@@ -1115,7 +1115,7 @@ The original ranked Top 50 and recommended build waves are retained below.
     preserve a clear static composition.
 -   Avoid repeated high-contrast flashing. Impact frames must be finite.
 -   Preserve DOM reading order even when visual panels are irregular.
--   Register explicitly in `src/specimens/index.ts`; do not redesign
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`; do not redesign
     catalogue chrome.
 
 ------------------------------------------------------------------------

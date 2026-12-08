@@ -1,7 +1,8 @@
 # iOS & macOS Specimen Implementation Prompts --- Batch of 50
 
-These prompts are designed for Cursor to implement specimens in the
-`playground.humza-butt.space` repository.
+> Historical prompt batch. The live site is https://playground.humza.website. Register new specimens in the franchise shard and `registry/order.ts`. The canonical checklist is [ios-macos-specimen-catalogue.md](./ios-macos-specimen-catalogue.md).
+
+These prompts are designed for Cursor to implement specimens in this repository.
 
 ## Global instruction for every prompt
 
@@ -9,7 +10,7 @@ Before implementing any specimen: - Inspect the repository and determine
 the next available SPX reference. - Follow existing specimen folder,
 metadata, registration, preview, scaffold, integration, accessibility,
 reduced-motion, and recreation-contract conventions. - Register
-explicitly in `src/specimens/index.ts`; do not add magic globs. - Do not
+explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`; do not add magic globs. - Do not
 modify catalogue chrome. - Keep the specimen self-contained and
 iframe-safe under `<iframe sandbox="allow-scripts">`. - Prefer HTML +
 CSS. Use small deterministic JavaScript only when interaction state,

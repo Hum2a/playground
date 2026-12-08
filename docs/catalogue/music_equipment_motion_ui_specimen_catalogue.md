@@ -1145,7 +1145,7 @@ positions and display dimensions are part of the specimen contract.
     temporary nodes and transient classes.
 -   Keyboard operation should be included for interactive knobs, faders,
     pads and transport controls where practical.
--   Register specimens explicitly in `src/specimens/index.ts`.
+-   Register specimens explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 -   Do not redesign catalogue chrome.
 -   Acceptance criteria must be observable: exact fader position, exact
     number of lit meter segments, loop boundary, cable endpoints, knob

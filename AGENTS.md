@@ -1,9 +1,11 @@
-# Agent notes — playground.humza-butt.space
+# Agent notes — Specimen Archive
 
 Static specimen catalogue. Content lives in git; no accounts, database, or CMS.
 
-**Production URL:** https://playground.humza-butt.space  
-**Pages project:** `playground` (see [`wrangler.toml`](./wrangler.toml))
+**Public site:** https://playground.humza.website  
+**Pages project:** `playground` (see [`wrangler.toml`](./wrangler.toml)). That file also names `playground.humza-butt.space` as a Pages hostname. Do not retarget `.github/workflows/deploy.yml`.
+
+Contributors: [CONTRIBUTING.md](./CONTRIBUTING.md). Doc map: [docs/README.md](./docs/README.md). Releases: [docs/releasing.md](./docs/releasing.md).
 
 ## Package documentation
 
@@ -11,7 +13,7 @@ For changes to the public npm API, update [the package API reference](packages/p
 
 ## Monochrome chrome
 
-Site chrome is monochrome by policy. The only accent is `--verdigris` (`#4E9E8F`), used solely for interactive affordances (focus rings, active states, copy confirmation). Never use it decoratively, as a gradient, or on more than one element at a time in a viewport. Colour on the page otherwise comes only from specimens rendered inside previews.
+Site chrome is monochrome by policy, in both light and dark. The stored choice lives in `localStorage` under `archive-theme`. The applied theme is `data-theme` on `documentElement`. With nothing stored, chrome follows `prefers-color-scheme`. The only accent is `--verdigris` (`#4E9E8F` in dark, `#1D6B5E` in light), used solely for interactive affordances (focus rings, active states, copy confirmation). Never use it decoratively or as a gradient. Colour on the page otherwise comes only from specimens rendered inside previews.
 
 ## Sandboxed iframe previews
 
@@ -59,4 +61,4 @@ Catalogue registry entries are **metadata only**. HTML/CSS/JS/spec/contract live
 
 When a listed specimen ships, mark it `[x]` in the matching checklist in the same change (`.cursor/rules/37_persona-catalogue.mdc`). Non-catalogue specimens use gaps not reserved by those ranges (typically `SPX-313`–`SPX-399`, `SPX-636`–`SPX-699`, `SPX-1210`–`SPX-1299`, or `SPX-4548+`).
 
-See `docs/design-spec.md` for the full product contract.
+See `docs/design-spec.md` for the full product contract. Do not treat `docs/catalogue/*-50-prompts.md` or a legacy redirect filename as the registration instructions. Shards and `registry/order.ts` are the registry.

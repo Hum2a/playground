@@ -13,6 +13,7 @@ import {
   CATALOGUE_VIEW_OPTIONS,
   type CatalogueView,
 } from './view-options'
+import { useMediaQuery } from './useMediaQuery'
 import './filter-bar.css'
 
 export type CatalogueFilters = Record<FacetKey, string | null> & {
@@ -78,7 +79,10 @@ export function FilterBar({
   const sentinelRef = useRef<HTMLDivElement>(null)
   const [scrolledPast, setScrolledPast] = useState(false)
   const [pinnedOpen, setPinnedOpen] = useState(false)
-  const collapsed = scrolledPast && !pinnedOpen
+  const narrow = useMediaQuery('(max-width: 760px)')
+  // Narrow screens start collapsed so plates reach the first viewport.
+  // Wide screens collapse only after the bar sticks.
+  const collapsed = narrow ? !pinnedOpen : scrolledPast && !pinnedOpen
 
   useEffect(() => {
     const sentinel = sentinelRef.current
@@ -116,6 +120,7 @@ export function FilterBar({
         id="catalogue-filters"
       >
         <div className="filter-bar__top">
+          <div className="filter-bar__top-row">
           <p className="filter-bar__count" role="status" aria-live="polite">
             {resultCount === totalCount
               ? `${totalCount} specimens`
@@ -139,7 +144,7 @@ export function FilterBar({
                 </button>
               ))}
             </div>
-            {scrolledPast ? (
+            {narrow || scrolledPast ? (
               <button
                 type="button"
                 className="filter-bar__toggle"
@@ -160,6 +165,22 @@ export function FilterBar({
               </button>
             ) : null}
           </div>
+          </div>
+          <label className="filter-bar__search">
+            <span className="filter-bar__search-label">Search</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => onQueryChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  e.preventDefault()
+                  onQueryChange('')
+                }
+              }}
+              placeholder="Title, ref, slug, tags…"
+            />
+          </label>
         </div>
 
         <div
@@ -280,21 +301,6 @@ export function FilterBar({
             </fieldset>
           ) : null}
         </div>
-        <label className="filter-bar__search">
-          <span className="filter-bar__search-label">Search</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => onQueryChange(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') {
-                e.preventDefault()
-                onQueryChange('')
-              }
-            }}
-            placeholder="Title, ref, slug, tags…"
-          />
-        </label>
       </div>
       </div>
     </>

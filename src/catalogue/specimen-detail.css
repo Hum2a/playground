@@ -114,7 +114,7 @@
   align-self: flex-start;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -149,7 +149,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);

@@ -2,6 +2,8 @@
 
 > A catalogue of portable HTML, CSS, and JavaScript UI and motion specimens. The npm package is ESM, includes TypeScript declarations, and needs no runtime dependencies.
 
+Live catalogue: https://playground.humza.website
+
 Use the installed package's llms.txt and docs when available: they match the installed version. For new integrations, use the API reference below. Do not infer package exports from the archive website's internal source files.
 
 ## Package documentation
@@ -14,3 +16,5 @@ Use the installed package's llms.txt and docs when available: they match the ins
 ## Maintainers
 
 - [Repository instructions](AGENTS.md): For changing the archive or its package, not for consumers.
+- [Docs map](docs/README.md): Design spec, inspiration directory, checklists, and release notes.
+- [Contributing](CONTRIBUTING.md): How a specimen is registered. `index.ts` is a barrel, not the registry.

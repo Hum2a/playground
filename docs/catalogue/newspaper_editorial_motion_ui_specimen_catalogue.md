@@ -937,7 +937,7 @@ metadata is enough to create the editorial hierarchy.
     and transient classes.
 -   Preserve semantic reading order when visually rearranging columns or
     modules.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 -   Do not redesign catalogue chrome.
 -   Acceptance criteria must describe observable layout/motion behaviour
     rather than subjective editorial vibes.

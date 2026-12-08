@@ -24,7 +24,7 @@ export function SpecimenPlate({
   onTagClick,
 }: SpecimenPlateProps) {
   const { ref, visible } = useFrameVisibility()
-  const { payload, loading } = useSpecimenPayload(specimen, visible)
+  const { payload, error, loading } = useSpecimenPayload(specimen, visible)
   const prefersReduced = usePrefersReducedMotion()
   const [play, setPlay] = useState(false)
   const detailPath = `/s/${specimen.id}`
@@ -71,11 +71,18 @@ export function SpecimenPlate({
             style={{
               aspectRatio: `${specimen.preview.width} / ${specimen.preview.height}`,
             }}
-            aria-hidden
+            aria-hidden={error ? undefined : true}
             data-loading={loading || undefined}
-          />
+            data-error={error ? '' : undefined}
+          >
+            {error ? (
+              <p className="specimen-plate__preview-error" role="alert">
+                Preview unavailable
+              </p>
+            ) : null}
+          </div>
         )}
-        {prefersReduced ? (
+        {prefersReduced && !error ? (
           <button
             type="button"
             className="specimen-plate__play"

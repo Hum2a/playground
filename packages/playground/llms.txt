@@ -2,6 +2,8 @@
 
 > An ESM package with TypeScript declarations for portable UI and motion specimens. It exports data and iframe attributes, not React components.
 
+The catalogue site is https://playground.humza.website. This file is the package quickstart. It is not the site, and it is not the repository maintainer guide.
+
 ## Choose the integration
 
 1. **Look up a known ID or SPX reference:** use `getSpecimen(idOrRef)` from `@hum2a/playground`. Handle `undefined`. Try `getSpecimen('SPX-2950')`, which resolves to `blink-selection`.

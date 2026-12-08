@@ -1,0 +1,17 @@
+Copyright (c) 2026 Humza Butt
+
+All rights reserved.
+
+This repository, including the Specimen Archive website and the
+`@hum2a/playground` package, is not released under an open-source license.
+The npm package is marked UNLICENSED.
+
+You may read the source. You may not copy, modify, publish, or redistribute
+it without permission from the copyright holder.
+
+Franchise names in the catalogue identify visual inspirations. They do not
+grant rights to third-party material, and they do not imply affiliation.
+
+To publish `@hum2a/playground` on the public npm registry, replace this file
+with the license you actually intend to grant, and set the same identifier
+in `packages/playground/package.json`.

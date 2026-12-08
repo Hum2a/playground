@@ -27,6 +27,13 @@
 
 .filter-bar__top {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.filter-bar__top-row {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -59,7 +66,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -92,7 +99,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -124,7 +131,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -187,7 +194,7 @@
   appearance: none;
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--pewter);
   cursor: pointer;
   font-family: var(--font-mono);
@@ -216,9 +223,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  flex: 1 1 12rem;
   min-width: 0;
-  margin-top: var(--space-1);
+  width: 100%;
 }
 
 .filter-bar__search-label {
@@ -232,7 +238,7 @@
 .filter-bar__search input {
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   color: var(--chalk);
   font-size: var(--text-xs);
   padding: var(--space-1) var(--space-2);
@@ -245,8 +251,22 @@
   color: var(--pewter);
 }
 
-@media (max-width: 640px) {
-  .filter-bar {
-    position: static;
+@media (min-width: 900px) {
+  .filter-bar__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+    align-items: center;
+  }
+
+  .filter-bar__top-row {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .filter-bar__search {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
   }
 }
+
