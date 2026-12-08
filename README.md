@@ -37,6 +37,8 @@ For integrations, start with the [LLM quickstart](./llms.txt), [API reference](.
 
 To run the package checks locally, use Node 22.12+ (or a newer supported release), `npm ci`, and `npx playwright install chromium`.
 
+The Cloudflare site build also serves the package guides from `/llms.txt`, using the same documentation files as the npm tarball.
+
 ### First release
 
 1. Confirm the npm account can publish under `@hum2a`, and check that the name and version are available. Decide what license or usage terms apply and review whether all bundled specimens can be redistributed. The package is currently marked `UNLICENSED`.
