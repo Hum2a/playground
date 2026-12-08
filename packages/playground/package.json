@@ -1,0 +1,32 @@
+{
+  "name": "@hum2a/playground",
+  "version": "0.1.0",
+  "description": "Portable HTML, CSS, and JavaScript UI specimens from the Specimen Archive.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "Humza Butt",
+  "homepage": "https://playground.humza-butt.space",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hum2a/playground.git",
+    "directory": "packages/playground"
+  },
+  "bugs": "https://github.com/Hum2a/playground/issues",
+  "keywords": ["ui", "motion", "animation", "specimens", "design"],
+  "types": "./dist/types/package/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/package/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./specimens/*": {
+      "types": "./dist/types/package/specimen.d.ts",
+      "import": "./dist/specimens/*.js"
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

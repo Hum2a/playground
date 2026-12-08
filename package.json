@@ -19,7 +19,10 @@
     "spec:ship": "node scripts/spec-ship.mjs",
     "rules:sync": "node scripts/sync-cursor-rules.mjs",
     "deploy:preview": "npm run build && wrangler pages deploy --branch=preview",
-    "deploy:prod": "npm run build && wrangler pages deploy"
+    "deploy:prod": "npm run build && wrangler pages deploy",
+    "build:package": "vite build --config vite.package.config.ts && tsc -p tsconfig.package.json && node scripts/finalize-package-types.mjs",
+    "pack:package": "npm run build:package && npm pack ./packages/playground",
+    "test:package": "npm run build:package && node scripts/test-package.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.10.4",
