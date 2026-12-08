@@ -12,6 +12,7 @@ import {
   type FacetKey,
 } from '../specimens/taxonomy'
 import type { Specimen } from '../specimens/types'
+import { StatusPanel } from '../app/StatusPanel'
 import { useDocumentTitle } from '../app/useDocumentTitle'
 import {
   EMPTY_FILTERS,
@@ -299,12 +300,22 @@ export function Catalogue() {
         ))}
       </div>
       {filtered.length === 0 ? (
-        <div className="catalogue__empty" role="status">
-          <p>No specimens match that filter.</p>
-          <button type="button" className="catalogue__empty-clear" onClick={onClear}>
-            Clear filters
-          </button>
-        </div>
+        <StatusPanel
+          kicker="Empty"
+          title="No specimens match"
+          heading="p"
+        >
+          <p>
+            {query.trim()
+              ? `Nothing in the archive matches “${query.trim()}” with the current filters.`
+              : 'Those filters exclude every plate in the archive.'}
+          </p>
+          <p className="status-panel__actions">
+            <button type="button" onClick={onClear}>
+              Clear filters
+            </button>
+          </p>
+        </StatusPanel>
       ) : null}
     </div>
   )

@@ -13,7 +13,7 @@ export default defineConfig({
         if (filename.includes('index')) {
           return deps.filter(
             (d) =>
-              !/Catalogue|harness|Playground|SpecimenDetail|payload-/i.test(d),
+              !/Catalogue|harness|Playground|SpecimenDetail|About|payload-/i.test(d),
           )
         }
         return deps

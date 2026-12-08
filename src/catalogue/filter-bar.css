@@ -27,6 +27,13 @@
 
 .filter-bar__top {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.filter-bar__top-row {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -216,9 +223,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  flex: 1 1 12rem;
   min-width: 0;
-  margin-top: var(--space-1);
+  width: 100%;
 }
 
 .filter-bar__search-label {
@@ -245,8 +251,27 @@
   color: var(--pewter);
 }
 
-@media (max-width: 640px) {
-  .filter-bar {
+@media (min-width: 900px) {
+  .filter-bar__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+    align-items: center;
+  }
+
+  .filter-bar__top-row {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .filter-bar__search {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .filter-bar:not(.filter-bar--collapsed) {
     position: static;
   }
 }

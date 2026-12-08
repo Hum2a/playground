@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { StatusPanel } from '../app/StatusPanel'
 import { useDocumentTitle } from '../app/useDocumentTitle'
 import {
   ControlStrip,
@@ -130,32 +131,31 @@ export function SpecimenDetail() {
 
   if (!meta) {
     return (
-      <div className="specimen-detail__empty">
-        <p>No specimen with id “{id}”.</p>
-        <p>
-          <Link to="/">Return to the catalogue</Link> and open a plate from the
-          list.
+      <StatusPanel kicker="Missing" title="No specimen with that id">
+        <p>Nothing is registered as “{id}”. Open a plate from the catalogue.</p>
+        <p className="status-panel__actions">
+          <Link to="/">Open the catalogue</Link>
         </p>
-      </div>
+      </StatusPanel>
     )
   }
 
   if (payloadError) {
     return (
-      <div className="specimen-detail__empty">
-        <p>Could not load specimen payload for “{meta.id}”.</p>
-        <p>
-          <Link to="/">Return to the catalogue</Link>.
+      <StatusPanel kicker="Error" title="The payload did not load" tone="alert">
+        <p>Could not load the files for “{meta.id}”. Return to the catalogue and try another plate.</p>
+        <p className="status-panel__actions">
+          <Link to="/">Open the catalogue</Link>
         </p>
-      </div>
+      </StatusPanel>
     )
   }
 
   if (!specimen || !prompts) {
     return (
-      <div className="specimen-detail__empty" role="status" aria-live="polite">
-        <p>Loading {meta.title}…</p>
-      </div>
+      <StatusPanel kicker="Loading" title={meta.title} heading="p">
+        <p>Loading {meta.ref}…</p>
+      </StatusPanel>
     )
   }
 

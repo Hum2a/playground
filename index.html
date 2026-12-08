@@ -2,19 +2,56 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('archive-theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          var root = document.documentElement
+          root.dataset.theme = theme
+          root.style.colorScheme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f4ef' : '#12141a')
+        } catch (e) {
+          /* Storage or matchMedia can be blocked; dark tokens remain the default. */
+        }
+      })()
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12141a" />
     <meta
       name="description"
       content="A catalogue of portable motion artifacts with live previews and one-click recreation prompts."
     />
+    <meta name="author" content="Humza Butt" />
     <link rel="canonical" href="https://playground.humza-butt.space/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Specimen Archive" />
     <meta property="og:url" content="https://playground.humza-butt.space/" />
     <meta property="og:title" content="Specimen Archive" />
     <meta
       property="og:description"
       content="A catalogue of portable motion artifacts with live previews and one-click recreation prompts."
     />
+    <meta property="og:image" content="https://playground.humza-butt.space/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Specimen Archive — a parts catalogue for portable motion." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Specimen Archive" />
+    <meta
+      name="twitter:description"
+      content="A catalogue of portable motion artifacts with live previews and one-click recreation prompts."
+    />
+    <meta name="twitter:image" content="https://playground.humza-butt.space/og.png" />
     <title>Specimen Archive</title>
   </head>
   <body>

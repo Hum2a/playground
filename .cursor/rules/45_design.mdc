@@ -16,6 +16,8 @@ Tokens live in `src/styles/tokens.css`. Specimens ignore these.
 | `--pewter` | `#767E8C` | Captions / disabled |
 | `--chalk` | `#E6E8EC` | Primary text |
 | `--verdigris` | `#4E9E8F` | Interactive only |
+
+Light (`html[data-theme="light"]`): ink `#F6F4EF`, panel `#FFFCF8`, rule `#DDD8CE`, pewter `#4E5663`, chalk `#14161C`, verdigris `#1D6B5E`. Stored key: `archive-theme`. Unset follows `prefers-color-scheme`.
 | `--gutter-inline` | `clamp(1.5rem, 2vw, 3rem)` | Shell / content side padding |
 | `--content-max` | `none` | Catalogue / detail / playground width |
 | `--plate-min` | `280px` → `240px` @90rem → `220px` @120rem | Plate grid track floor |
@@ -30,7 +32,7 @@ Tokens live in `src/styles/tokens.css`. Specimens ignore these.
 
 ## Restraint
 
-- Hairlines: `1px solid var(--rule)` — no shadows on chrome
-- `border-radius: 2px` on `.plate` only; `0` elsewhere
-- Hover: rule-colour shift + focus ring only — chrome does not move
-- One accent, one use per viewport
+- Hairlines: `1px solid var(--rule)` — no drop shadows on chrome
+- `--radius-plate: 10px` on plates, preview frames, and code wells; `--radius-control: 6px` on controls
+- Hover: border/colour shift over `--motion-duration` (0ms under `prefers-reduced-motion`) — chrome does not travel
+- Verdigris is for focus, the active route, and copy confirmation. Not decorative, not a gradient

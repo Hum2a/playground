@@ -189,7 +189,7 @@
 }
 
 .playground__catalogue-dialog::backdrop {
-  background: rgb(18 20 26 / 0.72);
+  background: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
 .playground__catalogue-dialog-head {
@@ -317,6 +317,17 @@
     border-bottom: var(--hairline);
     padding-right: 0;
     padding-bottom: var(--space-4);
+  }
+
+  .playground__draft-list {
+    max-height: 9.5rem;
+    overflow: auto;
+  }
+
+  .playground__editor-col,
+  .playground__editor,
+  .playground .code-editor {
+    min-height: 14rem;
   }
 
   .playground__main {

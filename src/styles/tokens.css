@@ -1,11 +1,12 @@
 :root {
-  /* Colour */
+  /* Colour — dark is the archive default. Light overrides below. */
   --ink: #12141a;
   --panel: #1b1e26;
   --rule: #2c313c;
   --pewter: #767e8c;
   --chalk: #e6e8ec;
   --verdigris: #4e9e8f;
+  --grid: color-mix(in srgb, var(--rule) 70%, transparent);
 
   /* Type scale */
   --text-2xs: 0.6875rem;
@@ -31,16 +32,35 @@
   --space-8: 4rem;
 
   /* Chrome */
-  --radius-plate: 2px;
+  --radius-plate: 10px;
+  --radius-control: 6px;
   --hairline: 1px solid var(--rule);
+  --motion-duration: 180ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout — near full-bleed; grids densify at large breakpoints below */
-  --gutter-inline: clamp(1.5rem, 2vw, 3rem);
+  --gutter-inline: clamp(1.25rem, 2vw, 3rem);
   --content-max: none;
   --plate-min: 280px;
   --sheet-min: 140px;
   --detail-preview-col: 22rem;
-  --shell-sticky-offset: 3.25rem;
+  --shell-sticky-offset: 3.75rem;
+}
+
+:root[data-theme='light'] {
+  --ink: #f6f4ef;
+  --panel: #fffcf8;
+  --rule: #ddd8ce;
+  --pewter: #4e5663;
+  --chalk: #14161c;
+  --verdigris: #1d6b5e;
+  --grid: color-mix(in srgb, var(--rule) 80%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
 }
 
 @media (min-width: 90rem) {

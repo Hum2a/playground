@@ -195,9 +195,22 @@ captions. Not a dev-tool dashboard, not a portfolio.
 | `--chalk` | `#E6E8EC` | Primary text |
 | `--verdigris` | `#4E9E8F` | The only accent. Focus, active state, copy confirmation. |
 
-Verdigris is deliberately desaturated and cool — it reads as "interactive" without competing
-with a `#f5c518` caution band sitting two inches away. It is never used decoratively, never as
-a gradient, and never on more than one element at a time in a viewport.
+Light theme (same roles, `data-theme="light"` on the document):
+
+| Token | Value |
+| --- | --- |
+| `--ink` | `#F6F4EF` |
+| `--panel` | `#FFFCF8` |
+| `--rule` | `#DDD8CE` |
+| `--pewter` | `#4E5663` |
+| `--chalk` | `#14161C` |
+| `--verdigris` | `#1D6B5E` |
+
+The theme follows the system until a visitor chooses otherwise. The choice is stored as
+`archive-theme`. Dark values above stay the default when no choice and no light preference
+are present. Verdigris is deliberately desaturated and cool — it reads as "interactive"
+without competing with a `#f5c518` caution band sitting two inches away. It is never used
+decoratively and never as a gradient.
 
 ### Type
 
@@ -242,8 +255,9 @@ Contract / Prompt) on the right. Collapses to stacked on mobile with the preview
 
 The catalogue begins with its filters and filtered plate grid. This keeps the first viewport
 purposeful: visitors can immediately narrow the archive rather than loading an unfiltered
-duplicate of every preview. Per-plate play is always available, and motion-sensitive visitors
-can keep individual previews static.
+duplicate of every preview. Below 760px the facet list starts closed, search stays visible,
+and a Show filters control opens the chips, so a plate is on the first screen. Per-plate play
+is always available, and motion-sensitive visitors can keep individual previews static.
 
 The filter bar includes a persistent Explorer-style view chooser: compact, standard, large, and
 extra-large. Its non-default selection is stored in `?view=` so the chosen preview density can be
@@ -251,11 +265,11 @@ shared without changing the applied filters.
 
 ### Restraint list
 
-- One accent, one use.
-- Hairlines at `1px solid var(--rule)`. No shadows on chrome — shadows belong to specimens.
-- `border-radius: 2px` on plates, `0` on everything else.
-- No hover effects on the chrome beyond a rule-colour shift and a focus ring. The page is a
-  frame for motion; the frame does not move.
+- One accent, used for focus, the active route, and copy confirmation.
+- Hairlines at `1px solid var(--rule)`. No drop shadows on chrome — shadows belong to specimens.
+- Plates use a 10px radius. Controls use 6px. The header may blur the page behind it.
+- Hover may shift a hairline toward chalk over 180ms. That transition is removed when
+  `prefers-reduced-motion: reduce` is set. The page is a frame for motion; the frame does not travel.
 
 ## 6. Playground
 

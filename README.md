@@ -2,7 +2,19 @@
 
 Live site: **https://playground.humza-butt.space**
 
-A static catalogue of portable motion artifacts — live sandboxed previews, recreation prompts, and a playground for exporting new specimens.
+A static catalogue of portable motion artifacts — live sandboxed previews, recreation prompts, and a playground for exporting new specimens. The chrome is monochrome in light and dark so the specimens stay the only colour on the page. The single accent, verdigris, marks focus, the active route, and a successful copy.
+
+## Routes
+
+| Path | Page |
+| --- | --- |
+| `/` | Catalogue. Filters and search sync to the query string. On a narrow screen the facet list starts closed so plates are visible; search stays open. |
+| `/s/:id` | Specimen detail. Unknown ids explain the miss and link back. |
+| `/playground` | Editor, draft rail, share link, and zip export. |
+| `/about` | What the archive is, and what it refuses to be. |
+| anything else | A 404 plate. It does not pretend the address was the catalogue. |
+
+Light and dark follow the system until you choose otherwise. The choice is stored in this browser under `archive-theme`.
 
 ## Stack
 
@@ -50,6 +62,8 @@ CI verifies the artifact but does not publish it. Don't publish the root website
 
 ## Specimens
 
-Add a folder under `src/specimens/`, register it in `src/specimens/index.ts`, run `npm run spec:check`.
+Add a folder under `src/specimens/library/<franchise>/<id>/`, import it from `src/specimens/registry/shards/<franchise>.ts`, and append the id to `src/specimens/registry/order.ts`. `src/specimens/index.ts` is a barrel only. Then run `npm run spec:check`.
+
+`npm run spec:new -- <slug>` scaffolds a folder. `npm run spec:ship` registers a finished folder from `.wip-aside/<id>/`.
 
 See [`docs/design-spec.md`](./docs/design-spec.md) and [`AGENTS.md`](./AGENTS.md).
