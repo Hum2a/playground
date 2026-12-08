@@ -15,6 +15,9 @@ const SpecimenDetail = lazy(() =>
 const Playground = lazy(() =>
   import('../playground/Playground').then((m) => ({ default: m.Playground })),
 )
+const PackageDocs = lazy(() =>
+  import('../docs/PackageDocs').then((m) => ({ default: m.PackageDocs })),
+)
 const About = lazy(() => import('./About').then((m) => ({ default: m.About })))
 
 function RouteFallback() {
@@ -56,6 +59,14 @@ export function AppRoutes() {
           element={
             <Suspense fallback={<RouteFallback />}>
               <Playground />
+            </Suspense>
+          }
+        />
+        <Route
+          path="docs"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <PackageDocs />
             </Suspense>
           }
         />

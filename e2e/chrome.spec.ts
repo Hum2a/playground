@@ -54,9 +54,9 @@ test('a phone shows a plate without scrolling through every filter', async ({ pa
   expect(overflow).toBe(false)
 })
 
-test('detail and playground stay within the viewport width on a phone', async ({ page }) => {
+test('detail, docs, and playground stay within the viewport width on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  for (const path of ['/s/coming-soon-tape', '/playground', '/about']) {
+  for (const path of ['/s/coming-soon-tape', '/playground', '/docs', '/about']) {
     await page.goto(path)
     await expect(page.locator('main')).toBeVisible()
     const overflow = await page.evaluate(
