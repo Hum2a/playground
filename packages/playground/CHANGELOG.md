@@ -3,3 +3,4 @@
 ## 0.1.0 (unreleased)
 
 - First npm package for the Specimen Archive: metadata and lookup, per-specimen imports, lazy portable payloads, TypeScript types, and sandboxed iframe props.
+- Bundle a version-matched agent quickstart, API reference and runnable integration recipes.
