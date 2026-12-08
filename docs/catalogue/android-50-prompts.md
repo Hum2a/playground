@@ -1,7 +1,8 @@
 # Android Motion & UI --- 50 Cursor Implementation Prompts
 
-These are implementation-ready prompts for the specimen archive at
-`playground.humza-butt.space`.
+> Historical prompt batch. The live site is https://playground.humza.website. Register new specimens in the franchise shard and `registry/order.ts`, not by editing a mega `index.ts`. The canonical checklist is [android-specimen-catalogue.md](./android-specimen-catalogue.md).
+
+These are implementation-ready prompts for the specimen archive.
 
 ## Global contract
 
@@ -18,7 +19,7 @@ Apply these requirements to every prompt:
     proprietary Google or Pixel UI.
 -   Honour `prefers-reduced-motion` and `data-force-reduced-motion`.
 -   Preserve semantic state and gesture thresholds under reduced motion.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 -   Supply complete metadata, scaffold, integration steps, and
     observable acceptance criteria.
 -   Do not redesign the catalogue/playground chrome.

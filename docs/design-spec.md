@@ -1,4 +1,6 @@
-# playground.humza-butt.space — design spec
+# Specimen Archive — design spec
+
+Public site: https://playground.humza.website. The Pages project in `wrangler.toml` also names `playground.humza-butt.space`.
 
 A catalogue of portable motion artifacts extracted from real projects, plus a sandbox for
 building new ones. Every entry is a **specimen**: a live preview, an exact contract, and a
@@ -311,9 +313,9 @@ Build and host:
 
 - `vite build` → `dist`
 - `npm run analyze` — list hashed asset sizes after build
-- Cloudflare Pages project `playground`, connected to the repo, production branch `main`
-- Custom domain `playground.humza-butt.space` added in Pages; the CNAME is created automatically
-  on the `humza-butt.space` zone
+- Cloudflare Pages project `playground`. The public site is https://playground.humza.website. `wrangler.toml` also records `playground.humza-butt.space`.
+- `.github/workflows/deploy.yml` listens for `main` and for pull requests. The git default branch is `master`. Do not retarget that workflow from this spec.
+- CI (lint, typecheck, test, site build, package build) is `.github/workflows/ci.yml` and does not deploy.
 - `public/_redirects`: `/*  /index.html  200`
 - `public/_headers`: immutable caching on `/assets/*`, and a CSP that allows `frame-src 'self'`
   plus inline styles in the frame document

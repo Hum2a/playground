@@ -67,7 +67,7 @@ export function Shell() {
         <p className="mono-label">Specimen Archive</p>
         <nav className="shell__footer-nav" aria-label="Secondary">
           <NavLink to="/about">About</NavLink>
-          <a href="https://playground.humza-butt.space/llms.txt">Agent guide</a>
+          <a href="/llms.txt">Agent guide</a>
           <a href="https://github.com/Hum2a/playground">Source</a>
         </nav>
       </footer>

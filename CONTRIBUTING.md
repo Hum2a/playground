@@ -1,0 +1,50 @@
+# Contributing
+
+The archive is a static site. Specimens live in git. There is no CMS.
+
+## Setup
+
+Node 22.12 or newer.
+
+```bash
+npm ci
+npm run dev
+```
+
+Before a pull request:
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run spec:check
+npm run build
+```
+
+Playwright (`npm run test:e2e`) needs Chromium: `npx playwright install chromium`. Package changes also need `npm run test:package`.
+
+## Adding a specimen
+
+1. Scaffold with `npm run spec:new -- <slug> --franchise <key>`, or build under `.wip-aside/<id>/` and run `npm run spec:ship`.
+2. Put the folder in `src/specimens/library/<franchise>/<id>/`. The franchise matches `inspiredBy`, or `original`.
+3. Import it from `src/specimens/registry/shards/<franchise>.ts` and append the id to `src/specimens/registry/order.ts`. `src/specimens/index.ts` is a barrel. Do not grow it into a mega import list, and do not use `import.meta.glob`.
+4. Use the pre-assigned `SPX-NNN` from the matching checklist in `docs/catalogue/`. See [AGENTS.md](./AGENTS.md).
+5. Specimen CSS ships verbatim. Do not prefix it to fit the site. Include both `prefers-reduced-motion: reduce` and `[data-force-reduced-motion="true"]`.
+6. Mark the checklist row `[x]` in the same change, including the shipped table and the progress counts.
+7. `npm run spec:check` must pass.
+
+Do not edit another specimen's CSS to satisfy the chrome. Previews render in an iframe with `sandbox="allow-scripts"` only.
+
+## Package changes
+
+If you change the public API, update `packages/playground/docs/api.md`, `packages/playground/docs/recipes.md`, and `packages/playground/llms.txt` together, then run `npm run test:package`.
+
+Use a Conventional Commit when the change should release the package: `feat:`, `fix:`, or `feat!:`. Site-only work can use an ordinary sentence. See [docs/releasing.md](./docs/releasing.md).
+
+## What not to do
+
+- Do not publish to npm from a laptop unless you are cutting the release described in `docs/releasing.md`.
+- Do not change `.github/workflows/deploy.yml` secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) or its Pages target.
+- Do not add accounts, a database, or a Workers API.
+
+Issues: use the bug or feature template. Vulnerabilities: see [SECURITY.md](./SECURITY.md).

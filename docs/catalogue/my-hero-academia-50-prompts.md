@@ -1,7 +1,8 @@
 # My Hero Academia-Inspired --- 50 Cursor Implementation Prompts
 
-Implementation-ready prompts for the specimen archive at
-`playground.humza-butt.space`.
+> Historical prompt batch. The live site is https://playground.humza.website. Register new specimens in the franchise shard and `registry/order.ts`. The canonical checklist is [my-hero-academia-specimen-catalogue.md](./my-hero-academia-specimen-catalogue.md).
+
+Implementation-ready prompts for the specimen archive.
 
 These 50 were selected for **portability, visual distinctiveness,
 software usefulness, and variety**. The goal is to extract
@@ -68,7 +69,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -163,7 +164,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -258,7 +259,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -353,7 +354,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -448,7 +449,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -543,7 +544,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -638,7 +639,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -733,7 +734,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -828,7 +829,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -923,7 +924,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1018,7 +1019,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1113,7 +1114,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1208,7 +1209,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1303,7 +1304,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1398,7 +1399,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1493,7 +1494,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1588,7 +1589,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1683,7 +1684,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1778,7 +1779,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1873,7 +1874,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -1968,7 +1969,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -2063,7 +2064,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -2158,7 +2159,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -2253,7 +2254,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -2348,7 +2349,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -2443,7 +2444,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -2538,7 +2539,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -2633,7 +2634,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -2728,7 +2729,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -2823,7 +2824,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -2918,7 +2919,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3013,7 +3014,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3108,7 +3109,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3203,7 +3204,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3298,7 +3299,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3393,7 +3394,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3488,7 +3489,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3583,7 +3584,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3678,7 +3679,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3773,7 +3774,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3868,7 +3869,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -3963,7 +3964,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -4058,7 +4059,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -4153,7 +4154,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -4248,7 +4249,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -4343,7 +4344,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -4438,7 +4439,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -4533,7 +4534,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -4628,7 +4629,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 
@@ -4723,7 +4724,7 @@ return to the exact initial state before rerunning.
 -   Keep CSS verbatim and self-contained.
 -   No runtime randomness.
 -   Clean up timers/listeners on replay where applicable.
--   Register explicitly in `src/specimens/index.ts`.
+-   Register explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts`.
 
 ### Reduced motion
 

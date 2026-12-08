@@ -1,0 +1,47 @@
+name: Bug
+description: Something in the site or the npm package behaves wrongly
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the live site at https://playground.humza.website and the open issues before filing.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      options:
+        - Catalogue
+        - Specimen detail
+        - Playground
+        - npm package
+        - Docs
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: specimen
+    attributes:
+      label: Specimen
+      description: Slug or SPX ref, if one is involved.
+      placeholder: coming-soon-tape / SPX-001
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Site commit, or the installed @hum2a/playground version.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Browser and motion settings
+      description: Browser, viewport, and whether prefers-reduced-motion is on.

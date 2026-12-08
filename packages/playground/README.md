@@ -1,6 +1,6 @@
 # @hum2a/playground
 
-Portable UI and motion specimens from the [Specimen Archive](https://playground.humza-butt.space). Install the package to browse metadata, load a specimen's original HTML/CSS/JS, or embed it in an iframe. It has no runtime dependencies and does not bundle the archive site, its editor, or React.
+Portable UI and motion specimens from the [Specimen Archive](https://playground.humza.website). Install the package to browse metadata, load a specimen's original HTML/CSS/JS, or embed it in an iframe. It has no runtime dependencies and does not bundle the archive site, its editor, or React.
 
 - [Coding agent quickstart](llms.txt)
 - [API reference](docs/api.md)

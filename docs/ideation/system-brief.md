@@ -1,4 +1,6 @@
-# Context: Specimen Archive (playground.humza-butt.space)
+# Context: Specimen Archive
+
+Public site: https://playground.humza.website
 
 You are helping invent **specimen concepts** for a static catalogue of portable motion/UI artifacts. Your job is ideas and recreation prompts — not site chrome redesign, not product features, not backend.
 
@@ -6,7 +8,7 @@ You are helping invent **specimen concepts** for a static catalogue of portable 
 
 A **parts catalogue** of self-contained visual effects pulled from real shipped projects. Each entry is a **specimen**: live preview + exact contract + one-click prompt so another coding agent can rebuild it elsewhere.
 
-Live site: https://playground.humza-butt.space
+Live site: https://playground.humza.website
 
 Two surfaces only:
 
@@ -31,7 +33,7 @@ src/specimens/<slug>/
   contract.json   # machine-readable contract (angles, durations, colours, etc.)
 ```
 
-Registered explicitly in `src/specimens/index.ts` (no magic globs).
+Registered explicitly in `src/specimens/registry/shards/<franchise>.ts` and `src/specimens/registry/order.ts` (no magic globs). `src/specimens/index.ts` is a barrel only.
 
 Key metadata fields:
 
@@ -122,7 +124,7 @@ A paste-ready prompt for a coding agent in this repo, in this shape:
 Add a new specimen `<slug>` to the Specimen Archive.
 
 Follow docs/design-spec.md and AGENTS.md.
-Scaffold with `npm run spec:new -- <slug>`, then fill demo.html / demo.css / (optional demo.js), spec.md, contract.json, and entry.ts. Register in src/specimens/index.ts. Run `npm run spec:check`.
+Scaffold with `npm run spec:new -- <slug>`, then fill demo.html / demo.css / (optional demo.js), spec.md, contract.json, and entry.ts. Register in the franchise shard and `src/specimens/registry/order.ts`. Run `npm run spec:check`.
 
 Constraints:
 - Plain HTML+CSS (JS only if necessary); no React inside the specimen

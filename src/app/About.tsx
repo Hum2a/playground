@@ -51,7 +51,7 @@ export function About() {
           <code>npm install @hum2a/playground</code>
         </pre>
         <p>
-          <a href="https://playground.humza-butt.space/llms.txt">Agent guide</a>
+          <a href="/llms.txt">Agent guide</a>
           {' · '}
           <a href="https://github.com/Hum2a/playground">Source</a>
         </p>

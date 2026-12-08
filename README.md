@@ -1,69 +1,111 @@
 # Specimen Archive
 
-Live site: **https://playground.humza-butt.space**
+[![CI](https://github.com/Hum2a/playground/actions/workflows/ci.yml/badge.svg)](https://github.com/Hum2a/playground/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@hum2a/playground)](https://www.npmjs.com/package/@hum2a/playground)
+[![unpacked size](https://img.shields.io/npm/unpacked-size/@hum2a/playground)](https://www.npmjs.com/package/@hum2a/playground)
+[![license](https://img.shields.io/badge/license-UNLICENSED-lightgrey)](./LICENSE)
 
-A static catalogue of portable motion artifacts — live sandboxed previews, recreation prompts, and a playground for exporting new specimens. The chrome is monochrome in light and dark so the specimens stay the only colour on the page. The single accent, verdigris, marks focus, the active route, and a successful copy.
+![Specimen Archive](public/og.png)
 
-## Routes
+A static catalogue of portable motion artifacts. Every plate is a sandboxed preview plus a recreation prompt. The chrome stays monochrome, in light and dark, so the specimens stay the colour.
 
-| Path | Page |
-| --- | --- |
-| `/` | Catalogue. Filters and search sync to the query string. On a narrow screen the facet list starts closed so plates are visible; search stays open. |
-| `/s/:id` | Specimen detail. Unknown ids explain the miss and link back. |
-| `/playground` | Editor, draft rail, share link, and zip export. |
-| `/about` | What the archive is, and what it refuses to be. |
-| anything else | A 404 plate. It does not pretend the address was the catalogue. |
+**Live site:** [playground.humza.website](https://playground.humza.website)
 
-Light and dark follow the system until you choose otherwise. The choice is stored in this browser under `archive-theme`.
+The Cloudflare Pages project is `playground`. `wrangler.toml` also records `playground.humza-butt.space` as a Pages hostname. Custom domains are attached in the dashboard, not in the deploy workflow.
 
-## Stack
+## Features
 
-- React 19 + Vite + TypeScript
-- Cloudflare Pages (`playground`) → custom domain `playground.humza-butt.space`
-- Config: [`wrangler.toml`](./wrangler.toml)
+- Catalogue with facet filters, inspiration, search, and four plate densities, synced to the URL.
+- Detail page with a live preview, playback controls, and Spec / Markup / Styles / Contract / Prompt.
+- Playground for HTML, CSS, and JS, with local drafts, a share link, and a zip export.
+- Reduced motion: previews stay still until Play, and chrome transitions drop out.
+- npm package `@hum2a/playground` for the same registry, without the site or React.
 
-## Scripts
+## Screenshots
+
+| Catalogue | Phone | Light |
+| --- | --- | --- |
+| ![Catalogue on a desktop](docs/media/catalogue-desktop.png) | ![Catalogue on a phone](docs/media/catalogue-mobile.png) | ![Catalogue in the light theme](docs/media/catalogue-light.png) |
+
+## Install
+
+The website is a private npm project. Node 22.12 or newer.
+
+```bash
+git clone https://github.com/Hum2a/playground.git
+cd playground
+npm ci
+npm run dev
+```
+
+Open the URL Vite prints. `npm run build` writes the site to `dist`.
 
 | Script | Purpose |
 | --- | --- |
-| `npm run dev` | Local Vite dev server |
-| `npm run build` | Production build → `dist` |
-| `npm run test` | Vitest unit tests |
-| `npm run test:e2e` | Playwright smokes |
-| `npm run spec:new -- <slug>` | Scaffold a specimen folder |
+| `npm run dev` | Vite dev server |
+| `npm run typecheck` | `tsc -b` |
+| `npm run lint` | oxlint (specimen `demo.js` and `scripts/ephemeral` are ignored) |
+| `npm run test` | Vitest |
+| `npm run test:e2e` | Playwright smokes. Needs `npx playwright install chromium` |
+| `npm run build` | Typecheck and production site build |
 | `npm run spec:check` | Validate the specimen registry |
-| `npm run deploy:preview` | Build + Wrangler Pages preview deploy |
-| `npm run deploy:prod` | Build + Wrangler Pages production deploy |
+| `npm run spec:new -- <slug>` | Scaffold a specimen folder |
+| `npm run build:package` | Build `@hum2a/playground` |
+| `npm run test:package` | Pack the library and test it in a clean project |
 
-## npm package
+Deploy scripts stay in `package.json`. They are not part of CI. See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-The site remains a private npm project. The separate [`@hum2a/playground` package](./packages/playground/README.md) builds from the same specimen registry, without changing the site build.
+## Quick start
 
-For integrations, start with the [LLM quickstart](./llms.txt), [API reference](./packages/playground/docs/api.md), or [recipes](./packages/playground/docs/recipes.md).
-
-| Script | Purpose |
+| Path | What you get |
 | --- | --- |
-| `npm run build:package` | Build the ESM library and TypeScript declarations in `packages/playground/dist` |
-| `npm run pack:package` | Build and write an installable `.tgz` to the repo root |
-| `npm run test:package` | Pack, install into a clean temp project, check every specimen in Node, type-check imports, and test a bundled embed in Chromium |
+| `/` | Filter and search the catalogue. On a narrow screen the facet list starts closed. |
+| `/s/:id` | One specimen. An unknown id explains the miss. |
+| `/playground` | Edit against the same preview harness. |
+| `/about` | What the archive is, and what it is not. |
 
-To run the package checks locally, use Node 22.12+ (or a newer supported release), `npm ci`, and `npx playwright install chromium`.
+Light and dark follow the system until you choose. The choice is stored in this browser as `archive-theme`.
 
-The Cloudflare site build also serves the package guides from `/llms.txt`, using the same documentation files as the npm tarball.
+## npm usage
 
-### First release
+The library is ESM, has no runtime dependencies, and does not ship the editor or React. It is not on the registry until the first publish. Until then, build a tarball with `npm run pack:package`.
 
-1. Confirm the npm account can publish under `@hum2a`, and check that the name and version are available. Decide what license or usage terms apply and review whether all bundled specimens can be redistributed. The package is currently marked `UNLICENSED`.
-2. Update the package version and [changelog](./packages/playground/CHANGELOG.md) as needed. Run `npm run test:package` and `npm run pack:package` from the release commit.
-3. With the account authorised for the scope, review the resulting tarball and run `npm publish ./hum2a-playground-0.1.0.tgz --access public` (adjust the filename for the version).
-4. Verify `npm view @hum2a/playground@0.1.0` and install that exact version from the registry in a fresh consumer project.
+```bash
+npm install @hum2a/playground
+```
 
-CI verifies the artifact but does not publish it. Don't publish the root website package.
+```ts
+import { getSpecimen, resolvePayload, specimens } from '@hum2a/playground'
+
+const specimen = getSpecimen('SPX-2950') // or 'blink-selection'
+if (specimen) {
+  const { files, spec, contract } = await resolvePayload(specimen)
+  // files.html, files.css, and optional files.js are standalone source.
+}
+
+const loops = specimens.filter((entry) => entry.facets.kind === 'loop')
+```
+
+Keep specimen previews in an iframe with `sandbox="allow-scripts"` only. The package README has the embed snippet.
+
+| Doc | Who it is for |
+| --- | --- |
+| [packages/playground/README.md](./packages/playground/README.md) | Install, lookup, embed |
+| [packages/playground/llms.txt](./packages/playground/llms.txt) | Coding agents using the installed package |
+| [packages/playground/docs/api.md](./packages/playground/docs/api.md) | Exports and data shapes |
+| [packages/playground/docs/recipes.md](./packages/playground/docs/recipes.md) | Runnable examples |
+| [llms.txt](./llms.txt) | Repository entry point for agents |
+| [docs/README.md](./docs/README.md) | Map of the docs folder |
+| [docs/releasing.md](./docs/releasing.md) | Versioning, trusted publishing, secrets |
+
+The public API is unchanged in `0.1.0`. Publishing is a separate workflow and does not run from this README.
 
 ## Specimens
 
-Add a folder under `src/specimens/library/<franchise>/<id>/`, import it from `src/specimens/registry/shards/<franchise>.ts`, and append the id to `src/specimens/registry/order.ts`. `src/specimens/index.ts` is a barrel only. Then run `npm run spec:check`.
+Add `src/specimens/library/<franchise>/<id>/`, import it from `src/specimens/registry/shards/<franchise>.ts`, and append the id to `src/specimens/registry/order.ts`. `src/specimens/index.ts` is a barrel only. Then run `npm run spec:check`.
 
-`npm run spec:new -- <slug>` scaffolds a folder. `npm run spec:ship` registers a finished folder from `.wip-aside/<id>/`.
+Prefer `npm run spec:ship` from `.wip-aside/<id>/` when several people are adding specimens.
 
-See [`docs/design-spec.md`](./docs/design-spec.md) and [`AGENTS.md`](./AGENTS.md).
+## License
+
+No open-source license is declared. See [LICENSE](./LICENSE). Franchise names identify inspirations. They do not grant rights to third-party material.

@@ -1,0 +1,40 @@
+name: Feature
+description: A change to the archive, the playground, or the package
+title: "feat: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The site stays static. No accounts, database, or Workers API.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - Catalogue
+        - Specimen detail
+        - Playground
+        - npm package
+        - Docs
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who is stuck, and what they cannot do.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: textarea
+    id: out
+    attributes:
+      label: Out of scope
+      description: What this should not change. Specimens, chrome colour, or the deploy workflow are easy to disturb.

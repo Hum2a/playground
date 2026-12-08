@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "lint": "oxlint",
+    "typecheck": "tsc -b --pretty false",
     "spec:new": "node scripts/spec-new.mjs",
     "spec:check": "node scripts/spec-check.mjs",
     "spec:ship": "node scripts/spec-ship.mjs",
