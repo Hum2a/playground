@@ -4,7 +4,7 @@ The archive is a static site. Specimens live in git. There is no CMS.
 
 ## Setup
 
-Node 22.12 or newer.
+Node 22.22.2 or newer. Node 24.15+ and Node 26+ also work.
 
 ```bash
 npm ci
