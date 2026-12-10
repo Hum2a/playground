@@ -16,6 +16,15 @@ const run = (args, cwd = temp) =>
 
 let browser
 let server
+const previews = new Set()
+function trackPreview(previewServer) {
+  previews.add(previewServer)
+  return previewServer
+}
+async function closePreview(previewServer) {
+  if (!previewServer || !previews.delete(previewServer)) return
+  await new Promise((resolve) => previewServer.httpServer.close(resolve))
+}
 try {
   const [pack] = JSON.parse(
     run([npm, 'pack', './packages/playground', '--pack-destination', temp, '--json'], root),
@@ -148,7 +157,7 @@ try {
   await writeFile(join(temp, 'index.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><body><script type="module" src="/main.js"></script></body></html>')
   await writeFile(join(temp, 'main.js'), browserSnippets[0])
   await build({ root: temp, configFile: false, logLevel: 'warn', build: { chunkSizeWarningLimit: 800 } })
-  server = await preview({ root: temp, configFile: false, preview: { host: '127.0.0.1', port: 0 } })
+  server = trackPreview(await preview({ root: temp, configFile: false, preview: { host: '127.0.0.1', port: 0 } }))
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH })
   const page = await browser.newPage({ reducedMotion: 'reduce' })
   const errors = []
@@ -226,7 +235,7 @@ try {
     )
   `)
   await build({ root: plain, configFile: false, logLevel: 'warn' })
-  const plainServer = await preview({ root: plain, configFile: false, preview: { host: '127.0.0.1', port: 0 } })
+  const plainServer = trackPreview(await preview({ root: plain, configFile: false, preview: { host: '127.0.0.1', port: 0 } }))
   const plainPage = await browser.newPage({ reducedMotion: 'reduce' })
   const plainErrors = []
   plainPage.on('pageerror', (error) => plainErrors.push(error.message))
@@ -240,7 +249,7 @@ try {
   assert.equal(await plainPage.getByRole('option', { name: /Scout/ }).getAttribute('aria-selected'), 'true')
   assert.deepEqual(plainErrors, [])
   await plainPage.close()
-  await new Promise((resolve) => plainServer.httpServer.close(resolve))
+  await closePreview(plainServer)
 
   run([
     npm, 'install', '--ignore-scripts', '--no-audit', '--no-fund', '--legacy-peer-deps',
@@ -273,7 +282,7 @@ try {
     )
   `)
   await build({ root: tw, configFile: false, logLevel: 'warn', plugins: [tailwind()] })
-  const twServer = await preview({ root: tw, configFile: false, preview: { host: '127.0.0.1', port: 0 } })
+  const twServer = trackPreview(await preview({ root: tw, configFile: false, preview: { host: '127.0.0.1', port: 0 } }))
   const twPage = await browser.newPage()
   const twErrors = []
   twPage.on('pageerror', (error) => twErrors.push(error.message))
@@ -287,7 +296,7 @@ try {
   assert.notEqual(pad, '0px', 'Tailwind utility should still apply')
   assert.deepEqual(twErrors, [])
   await twPage.close()
-  await new Promise((resolve) => twServer.httpServer.close(resolve))
+  await closePreview(twServer)
 
   console.log(`Verified npm tarball (${Math.round(pack.size / 1024)} KiB), TypeScript imports, catalogue prompts, CLI, packaged documentation, Node, Chromium, and Vite apps with and without Tailwind.`)
 } finally {
@@ -295,7 +304,7 @@ try {
     await browser?.close()
   } finally {
     try {
-      if (server) await new Promise((resolve) => server.httpServer.close(resolve))
+      for (const previewServer of [...previews]) await closePreview(previewServer)
     } finally {
       await rm(temp, { recursive: true, force: true })
     }

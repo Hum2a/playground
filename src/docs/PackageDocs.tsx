@@ -413,8 +413,9 @@ export function PackageDocs() {
             <p className="mono-label">Module resolution</p>
             <h2 className="display docs-section__title">Package entry points</h2>
             <p className="docs-section__desc">
-              <code>package.json</code> defines exactly two export paths. Do not import internal
-              files from <code>dist/</code> directly.
+              <code>package.json</code> exports the root, <code>./specimens</code>,{' '}
+              <code>./specimens/&lt;slug&gt;</code>, <code>./styles.css</code>, <code>./catalog</code>,
+              and the catalogue files. Do not import internal files from <code>dist/</code> directly.
             </p>
           </div>
 
@@ -425,9 +426,9 @@ export function PackageDocs() {
                 <span className="docs-badge">Root entry</span>
               </div>
               <p className="docs-card__desc">
-                Exports all 5 runtime helpers and all 14 TypeScript types. Loads catalogue
-                metadata only — specimen HTML, CSS, and JS payloads are code-split into on-demand
-                chunks.
+                Exports {RUNTIME_EXPORTS.length} runtime values and {TYPE_EXPORTS.length} TypeScript
+                types, including the UI kit and the catalogue helpers. Specimen HTML, CSS, and JS
+                payloads stay in on-demand chunks.
               </p>
               <CodeBlock
                 compact
@@ -473,7 +474,7 @@ const payload = await blink.loadPayload()`}
               Runtime exports
             </h2>
             <p className="docs-section__desc">
-              All five runtime symbols exported from the package root. Lookup misses return{' '}
+              All {RUNTIME_EXPORTS.length} runtime symbols exported from the package root. Catalogue lookup misses return{' '}
               <code>undefined</code>; dynamic payload import failures reject and should be handled
               at your loading boundary.
             </p>
@@ -598,22 +599,7 @@ const payload = await blink.loadPayload()`}
             compact
             label="Import all types from root"
             language="ts"
-            code={`import type {
-  Specimen,
-  SpecimenPayload,
-  SpecimenResolved,
-  SpecimenFrameProps,
-  SpecimenFrameOptions,
-  FacetKey,
-  SpecimenFacets,
-  SpecimenKind,
-  SpecimenTech,
-  SpecimenScope,
-  SpecimenIntensity,
-  SpecimenInspiration,
-  InspirationFranchiseId,
-  InspirationWorkId,
-} from '${PACKAGE_NAME}'`}
+            code={`import type {\n${TYPE_EXPORTS.map((typeDoc) => `  ${typeDoc.symbol},`).join('\n')}\n} from '${PACKAGE_NAME}'`}
           />
 
           {TYPE_GROUPS.map((group) => {

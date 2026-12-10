@@ -19,7 +19,7 @@ export type TabsProps = {
 export function Tabs({ label, items, value, onValueChange, className }: TabsProps) {
   const base = useId()
   const [internal, setInternal] = useState(items[0]?.id ?? '')
-  const selected = value ?? internal
+  const selected = value ?? (items.some((item) => item.id === internal) ? internal : (items[0]?.id ?? ''))
 
   const select = (id: string) => {
     setInternal(id)
@@ -37,22 +37,25 @@ export function Tabs({ label, items, value, onValueChange, className }: TabsProp
     else return
     event.preventDefault()
     const item = items[next]
-    if (item) select(item.id)
+    if (item) {
+      select(item.id)
+      event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus()
+    }
   }
 
   return (
     <div className={cx('pg', 'pg-tabs', className)}>
       <div role="tablist" aria-label={label} className="pg-tabs__list" onKeyDown={onKeyDown}>
-        {items.map((item) => {
+        {items.map((item, index) => {
           const on = item.id === selected
           return (
             <button
               key={item.id}
               type="button"
               role="tab"
-              id={`${base}-tab-${item.id}`}
+              id={`${base}-tab-${index}`}
               aria-selected={on}
-              aria-controls={`${base}-panel-${item.id}`}
+              aria-controls={`${base}-panel-${index}`}
               tabIndex={on ? 0 : -1}
               className={cx('pg-tabs__tab', on && 'pg-tabs__tab--on')}
               onClick={() => select(item.id)}
@@ -62,14 +65,14 @@ export function Tabs({ label, items, value, onValueChange, className }: TabsProp
           )
         })}
       </div>
-      {items.map((item) => {
+      {items.map((item, index) => {
         const on = item.id === selected
         return (
           <div
             key={item.id}
             role="tabpanel"
-            id={`${base}-panel-${item.id}`}
-            aria-labelledby={`${base}-tab-${item.id}`}
+            id={`${base}-panel-${index}`}
+            aria-labelledby={`${base}-tab-${index}`}
             hidden={!on}
             tabIndex={0}
             className="pg-tabs__panel"

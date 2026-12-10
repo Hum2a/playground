@@ -55,23 +55,27 @@ export function IconButton({
   ...rest
 }: IconButtonProps) {
   return (
-    <button
-      {...rest}
-      type={type}
-      aria-label={label}
-      className={cx(
-        'pg',
-        'pg-button',
-        'pg-button--icon',
-        `pg-button--${variant}`,
-        `pg-button--${size}`,
-        className,
-      )}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-    >
-      <span aria-hidden="true">{children}</span>
-      {loading ? <span className="pg-sr">Working</span> : null}
-    </button>
+    <>
+      <button
+        {...rest}
+        type={type}
+        aria-label={label}
+        className={cx(
+          'pg',
+          'pg-button',
+          'pg-button--icon',
+          `pg-button--${variant}`,
+          `pg-button--${size}`,
+          className,
+        )}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+      >
+        <span aria-hidden="true">{children}</span>
+      </button>
+      <span className="pg-sr" role="status">
+        {loading ? `${label}, working` : ''}
+      </span>
+    </>
   )
 }

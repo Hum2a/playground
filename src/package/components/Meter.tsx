@@ -34,7 +34,7 @@ export function Meter({
     >
       <span className="pg-meter__row">
         <span className="pg-meter__label">{label}</span>
-        <span className="pg-meter__value">{valueText ?? `${Math.round(pct)}%`}</span>
+        <span className="pg-meter__value">{`${Math.round(pct)}%`}</span>
       </span>
       <span className="pg-meter__track" aria-hidden="true">
         <span className="pg-meter__fill" style={{ width: `${pct}%` }} />

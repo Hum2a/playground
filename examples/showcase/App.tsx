@@ -31,6 +31,7 @@ export function App() {
   const [open, setOpen] = useState(false)
   const [target, setTarget] = useState('scout')
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
+  const [party, setParty] = useState(true)
 
   return (
     <PlaygroundRoot theme={theme}>
@@ -57,18 +58,18 @@ export function App() {
           <Countdown label="Next wave" value="00:12" hint="Hold" />
         </div>
 
-        <Card
+        {party ? <Card
           title="Party"
           eyebrow="Slot 01"
           variant="ticket"
-          action={<IconButton label="Dismiss card" variant="ghost">×</IconButton>}
+          action={<IconButton label="Dismiss card" variant="ghost" onClick={() => setParty(false)}>×</IconButton>}
         >
           <Dialogue speaker="Guide" action={<Button size="sm" onClick={() => setHp((n) => Math.max(0, n - 8))}>Hit</Button>}>
             Hold the line. The meter is the only number that matters.
           </Dialogue>
           <div style={{ height: '0.75rem' }} />
           <Meter label="HP" value={hp} max={100} variant="health" />
-        </Card>
+        </Card> : <Button variant="ghost" onClick={() => setParty(true)}>Show party</Button>}
 
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
           <Button variant="charge" onClick={() => setHp((n) => Math.min(100, n + 10))}>Charge</Button>

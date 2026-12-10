@@ -25,7 +25,7 @@ export function SelectList({
 }: SelectListProps) {
   const base = useId()
   const [internal, setInternal] = useState(options[0]?.value ?? '')
-  const selected = value ?? internal
+  const selected = value ?? (options.some((option) => option.value === internal) ? internal : (options[0]?.value ?? ''))
   const selectedIndex = Math.max(0, options.findIndex((option) => option.value === selected))
   const [active, setActive] = useState(selectedIndex)
   const activeIndex = options[active] ? active : selectedIndex
@@ -68,9 +68,7 @@ export function SelectList({
         role="listbox"
         aria-label={label}
         tabIndex={0}
-        aria-activedescendant={
-          options[activeIndex] ? `${base}-opt-${options[activeIndex].value}` : undefined
-        }
+        aria-activedescendant={options[activeIndex] ? `${base}-opt-${activeIndex}` : undefined}
         onKeyDown={onKeyDown}
       >
         {options.map((option, index) => {
@@ -79,7 +77,7 @@ export function SelectList({
           return (
             <div
               key={option.value}
-              id={`${base}-opt-${option.value}`}
+              id={`${base}-opt-${index}`}
               role="option"
               aria-selected={isSelected}
               className={cx('pg-select__option', isActive && 'pg-select__option--active')}

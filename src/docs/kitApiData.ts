@@ -202,6 +202,63 @@ const propTypes: Array<[string, string]> = [
   ['PlaygroundTheme', "Union: 'dark' | 'light'."],
 ]
 
+const typeDefinitions: Record<string, string> = {
+  PlaygroundRootProps:
+    "export interface PlaygroundRootProps {\n  theme?: 'dark' | 'light'\n  forceReducedMotion?: boolean\n  children?: ReactNode\n}",
+  ButtonProps:
+    "export interface ButtonProps {\n  variant?: 'solid' | 'ghost' | 'danger' | 'charge'\n  size?: 'sm' | 'md'\n  loading?: boolean\n  children: ReactNode\n}",
+  IconButtonProps:
+    "export interface IconButtonProps {\n  label: string\n  variant?: ButtonVariant\n  size?: 'sm' | 'md'\n  loading?: boolean\n  children: ReactNode\n}",
+  CardProps:
+    "export interface CardProps {\n  title?: string\n  eyebrow?: string\n  action?: ReactNode\n  variant?: 'panel' | 'ticket' | 'inset'\n  children: ReactNode\n}",
+  BadgeProps: "export interface BadgeProps {\n  tone?: BadgeTone\n  children: ReactNode\n}",
+  MeterProps:
+    "export interface MeterProps {\n  label: string\n  value: number\n  max?: number\n  variant?: MeterVariant\n  /** Spoken value. The visible readout stays a percentage. */\n  valueText?: string\n}",
+  StatProps:
+    "export interface StatProps {\n  label: string\n  value: string\n  hint?: string\n  tone?: StatTone\n}",
+  DialogueProps:
+    "export interface DialogueProps {\n  speaker?: string\n  action?: ReactNode\n  children: ReactNode\n}",
+  SelectListProps:
+    "export interface SelectListProps {\n  label: string\n  options: readonly SelectListOption[]\n  value?: string\n  onValueChange?: (value: string) => void\n}",
+  SelectListOption:
+    'export interface SelectListOption {\n  value: string\n  label: string\n  hint?: string\n}',
+  TabsProps:
+    "export interface TabsProps {\n  label: string\n  items: readonly TabItem[]\n  value?: string\n  onValueChange?: (id: string) => void\n}",
+  TabItem: 'export interface TabItem {\n  id: string\n  label: string\n  panel: ReactNode\n}',
+  TextFieldProps:
+    'export interface TextFieldProps {\n  label: string\n  hint?: string\n  error?: string\n}',
+  ToggleProps:
+    'export interface ToggleProps {\n  label: string\n  checked: boolean\n  onCheckedChange: (checked: boolean) => void\n}',
+  NoticeProps:
+    "export interface NoticeProps {\n  tone?: 'note' | 'caution' | 'danger'\n  children: ReactNode\n}",
+  DialogProps:
+    'export interface DialogProps {\n  open: boolean\n  title: string\n  onClose: () => void\n  children: ReactNode\n}',
+  ResultBannerProps:
+    "export interface ResultBannerProps {\n  tone?: 'victory' | 'defeat' | 'draw'\n  kicker?: string\n  title: string\n  detail?: string\n}",
+  CountdownProps: 'export interface CountdownProps {\n  label: string\n  value: string\n  hint?: string\n}',
+  ChipProps:
+    'export interface ChipProps {\n  selected?: boolean\n  onClick?: () => void\n  children: ReactNode\n}',
+  KbdProps: 'export interface KbdProps {\n  children: ReactNode\n}',
+  SpinnerProps: 'export interface SpinnerProps {\n  label?: string\n}',
+  TooltipProps: 'export interface TooltipProps {\n  label: string\n  children: ReactNode\n}',
+  LockPlateProps:
+    'export interface LockPlateProps {\n  title: string\n  locked?: boolean\n  detail?: string\n}',
+  PortraitProps:
+    'export interface PortraitProps {\n  name: string\n  caption?: string\n  src?: string\n}',
+  TrayProps: 'export interface TrayProps {\n  title: string\n  open?: boolean\n  children: ReactNode\n}',
+  SpecimenEmbedProps:
+    'export interface SpecimenEmbedProps {\n  id: string\n  forceReducedMotion?: boolean\n}',
+  ButtonVariant: "export type ButtonVariant = 'solid' | 'ghost' | 'danger' | 'charge'",
+  ButtonSize: "export type ButtonSize = 'sm' | 'md'",
+  BadgeTone: "export type BadgeTone = 'neutral' | 'ready' | 'caution' | 'danger' | 'locked'",
+  MeterVariant: "export type MeterVariant = 'neutral' | 'health' | 'charge' | 'caution'",
+  CardVariant: "export type CardVariant = 'panel' | 'ticket' | 'inset'",
+  NoticeTone: "export type NoticeTone = 'note' | 'caution' | 'danger'",
+  ResultTone: "export type ResultTone = 'victory' | 'defeat' | 'draw'",
+  StatTone: "export type StatTone = 'neutral' | 'health' | 'charge' | 'caution'",
+  PlaygroundTheme: "export type PlaygroundTheme = 'dark' | 'light'",
+}
+
 export const KIT_TYPES: readonly TypeExportDoc[] = propTypes.map(([symbol, summary]) =>
-  kitType(symbol, summary, `export type ${symbol}`),
+  kitType(symbol, summary, typeDefinitions[symbol] ?? `export type ${symbol}`),
 )

@@ -1,4 +1,4 @@
-import { act, type ReactNode } from 'react'
+import { act, useState, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
@@ -112,49 +112,43 @@ describe('ui kit', () => {
   })
 
   it('closes a dialog from Escape and names the title', async () => {
-    let open = true
-    const view = await render(
-      <Dialog
-        open={open}
-        title="Leave match"
-        onClose={() => {
-          open = false
-        }}
-      >
-        Progress stays on this device.
-      </Dialog>,
-    )
+    function Harness() {
+      const [open, setOpen] = useState(true)
+      return (
+        <Dialog open={open} title="Leave match" onClose={() => setOpen(false)}>
+          <button type="button">Stay</button>
+        </Dialog>
+      )
+    }
+    const view = await render(<Harness />)
     expect(view.querySelector('[role="dialog"]')?.getAttribute('aria-modal')).toBe('true')
     expect(view.querySelector('h2')?.textContent).toBe('Leave match')
     await act(async () => {
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     })
-    expect(open).toBe(false)
+    expect(view.querySelector('[role="dialog"]')).toBeNull()
   })
 
   it('toggles a switch and marks invalid fields', async () => {
-    let checked = false
-    const view = await render(
-      <div>
-        <Toggle
-          label="Ready"
-          checked={checked}
-          onCheckedChange={(next) => {
-            checked = next
-          }}
-        />
-        <TextField label="Call sign" error="Required" />
-      </div>,
-    )
+    function Harness() {
+      const [checked, setChecked] = useState(false)
+      return (
+        <div>
+          <Toggle label="Ready" checked={checked} onCheckedChange={setChecked} />
+          <TextField label="Call sign" error="Required" aria-describedby="extra-note" />
+        </div>
+      )
+    }
+    const view = await render(<Harness />)
     const toggle = view.querySelector('[role="switch"]') as HTMLButtonElement
     expect(toggle.getAttribute('aria-checked')).toBe('false')
     await act(async () => {
       toggle.click()
     })
-    expect(checked).toBe(true)
+    expect(toggle.getAttribute('aria-checked')).toBe('true')
     const input = view.querySelector('input')
     expect(input?.getAttribute('aria-invalid')).toBe('true')
-    expect(input?.getAttribute('aria-describedby')).toBeTruthy()
+    expect(input?.getAttribute('aria-describedby')).toContain('extra-note')
     expect(view.textContent).toContain('Required')
   })
 

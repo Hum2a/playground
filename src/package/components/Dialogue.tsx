@@ -14,7 +14,7 @@ export function Dialogue({ speaker, action, className, children }: DialogueProps
     <section className={cx('pg', 'pg-dialogue', className)} aria-label={name}>
       {speaker ? <p className="pg-dialogue__speaker">{speaker}</p> : null}
       <div className="pg-dialogue__body">{children}</div>
-      {action ? <div className="pg-dialogue__action">{action}</div> : null}
+      {action != null && action !== false ? <div className="pg-dialogue__action">{action}</div> : null}
     </section>
   )
 }

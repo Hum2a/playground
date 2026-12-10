@@ -51,7 +51,7 @@ export function ResultBanner({
     <section className={cx('pg', 'pg-result', `pg-result--${tone}`, className)} aria-label={title}>
       <p className="pg-result__kicker">
         {resultLabel[tone]}
-        {kicker ? <span className="pg-result__kicker-extra">{kicker}</span> : null}
+        {kicker ? <span className="pg-result__kicker-extra"> {kicker}</span> : null}
       </p>
       <p className="pg-result__title">{title}</p>
       {detail ? <p className="pg-result__detail">{detail}</p> : null}

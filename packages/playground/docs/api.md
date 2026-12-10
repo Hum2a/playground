@@ -104,8 +104,8 @@ Plain files, for an agent that does not execute the package:
 
 The preview helper returns `{ title, sandbox, srcDoc, width, height }`. The sandbox value is always `'allow-scripts'`. Use the provided title and keep isolation intact. The dimensions are defaults, not a promise that every artifact will fit an arbitrary container. Pass `{ forceReducedMotion: true }` to set the archive's reduced-motion override for specimens that honor it. The helper does not execute scripts until a browser renders the resulting document.
 
-Lookup misses are normal and return `undefined`. Import or payload-loading failures are different and can reject; handle them at the caller's loading boundary. An iframe preview can also be restricted by the host's CSP or Trusted Types; prefer the component kit over widening policy.
+Lookup misses are normal and return `undefined`. Import or payload-loading failures are different and can reject; handle them at the caller's loading boundary. An iframe preview, including `SpecimenEmbed`, can be restricted by the host's CSP or Trusted Types. Keep `sandbox="allow-scripts"` and adapt the integration or the host policy if that restriction blocks the preview.
 
 ## Styles
 
-`@hum2a/playground/styles.css` is plain CSS. It does not include Tailwind, a reset of the host page, or webfonts. Components set their own font, background, border, and focus ring so they read clearly with or without Tailwind preflight.
+`@hum2a/playground/styles.css` is plain CSS. It does not include Tailwind, a reset of the host page, or webfonts. Components set their own background, border, and focus ring, and they inherit the host font.

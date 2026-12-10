@@ -2,7 +2,7 @@
 
 ## Supported surface
 
-The Specimen Archive is a static site. It has no accounts and no server API. The npm package `@hum2a/playground` returns React components, source strings, and iframe attributes. Specimen scripts do not execute until a page renders them in a sandboxed frame. Kit components render in the host page and do not load specimen scripts.
+The Specimen Archive is a static site. It has no accounts and no server API. The npm package `@hum2a/playground` returns React components, source strings, and iframe attributes. Specimen scripts do not execute until a page renders them in a sandboxed frame. Native kit components render in the host page and do not load specimen scripts. `SpecimenEmbed` loads them only in its sandboxed frame.
 
 ## Reporting a vulnerability
 

@@ -2,6 +2,8 @@
 description: npm package UI kit and catalogue exports
 globs:
   - src/package/**
+  - src/docs/packageApiData.ts
+  - src/docs/kitApiData.ts
   - packages/playground/**
   - vite.package.config.ts
   - scripts/test-package.mjs
@@ -17,5 +19,5 @@ Source lives in `src/package/`. The archive site does not import these component
 - `src/package/catalog.ts` is the React-free Node catalogue (`@hum2a/playground/catalog`). It reads generated files and must not be imported from the package root or from archive chrome. `scripts/build-catalog.mjs` writes `packages/playground/catalog/` and `llms-full.txt` from the built specimen modules (gitignored). `scripts/check-catalog.mjs` fails the package build when a specimen’s files, spec, contract, or prompts drift from source.
 - Root exports components and the live catalogue modules. Per-slug `./specimens/*` entries stay metadata-only. Per-specimen prompts and source for agents are `catalog/specimens/<slug>.json` and `.md`, not extra JS bundles.
 - Kit CSS keeps both reduced-motion triggers (`prefers-reduced-motion` and `data-force-reduced-motion`).
-- Public API docs: `packages/playground/README.md`, `llms.txt`, `docs/api.md`, `docs/recipes.md`, and `src/docs/packageApiData.ts` stay in sync.
+- Public API docs: `packages/playground/README.md`, `packages/playground/llms.txt`, `packages/playground/docs/api.md`, `packages/playground/docs/recipes.md`, and `src/docs/packageApiData.ts` stay in sync.
 - Do not `npm publish` from an agent task.

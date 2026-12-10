@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
 import { cx } from './cx'
+import { ReducedMotionContext } from './reducedMotion'
 import type { PlaygroundTheme } from './variants'
 
 export type PlaygroundRootProps = ComponentProps<'div'> & {
@@ -22,7 +23,7 @@ export function PlaygroundRoot({
       data-pg-theme={theme}
       data-force-reduced-motion={forceReducedMotion ? 'true' : undefined}
     >
-      {children}
+      <ReducedMotionContext.Provider value={forceReducedMotion}>{children}</ReducedMotionContext.Provider>
     </div>
   )
 }

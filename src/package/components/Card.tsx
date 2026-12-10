@@ -25,7 +25,7 @@ export function Card({
         <header className="pg-card__head">
           <div>
             {eyebrow ? <p className="pg-card__eyebrow">{eyebrow}</p> : null}
-            {title ? <p className="pg-card__title">{title}</p> : null}
+            {title ? <h2 className="pg-card__title">{title}</h2> : null}
           </div>
           {action}
         </header>
