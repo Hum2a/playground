@@ -114,6 +114,55 @@ describe('ui kit', () => {
     expect(view.textContent).toContain('Route')
   })
 
+  it('tracks swap direction and renders gooey/pixel tab transitions while honoring reduced motion', async () => {
+    const items = [
+      { id: 'one', label: 'Gear', panel: 'Pack' },
+      { id: 'two', label: 'Map', panel: 'Route' },
+      { id: 'three', label: 'Notes', panel: 'Log' },
+    ]
+    const view = await render(
+      <div>
+        <Tabs label="Slide" transition="slide" items={items} />
+        <Tabs label="Gooey" transition="gooey" items={items} />
+        <Tabs label="Pixel" transition="pixel" items={items} />
+        <PlaygroundRoot forceReducedMotion>
+          <Tabs label="Still gooey" transition="gooey" items={items} />
+          <Tabs label="Still pixel" transition="pixel" items={items} />
+        </PlaygroundRoot>
+      </div>,
+    )
+    const [slideRoot, gooeyRoot, pixelRoot, stillGooeyRoot, stillPixelRoot] = [
+      ...view.querySelectorAll('.pg-tabs'),
+    ]
+
+    expect(slideRoot.getAttribute('data-transition')).toBe('slide')
+    expect(slideRoot.querySelector('.pg-tabs__indicator')).toBeTruthy()
+
+    const slideTabs = [...slideRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
+    await act(async () => {
+      slideTabs[2].click()
+    })
+    expect(slideRoot.getAttribute('data-direction')).toBe('forward')
+    await act(async () => {
+      slideTabs[0].click()
+    })
+    expect(slideRoot.getAttribute('data-direction')).toBe('backward')
+
+    await act(async () => {
+      gooeyRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]')[1].click()
+      stillGooeyRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]')[1].click()
+    })
+    expect(gooeyRoot.querySelectorAll('.pg-tabs__particle')).toHaveLength(8)
+    expect(stillGooeyRoot.querySelectorAll('.pg-tabs__particle')).toHaveLength(0)
+
+    await act(async () => {
+      pixelRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]')[1].click()
+      stillPixelRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]')[1].click()
+    })
+    expect(pixelRoot.querySelectorAll('.pg-pixel-veil__cell')).toHaveLength(32)
+    expect(stillPixelRoot.querySelector('.pg-pixel-veil')).toBeNull()
+  })
+
   it('closes a dialog from Escape and names the title', async () => {
     function Harness() {
       const [open, setOpen] = useState(true)
@@ -281,6 +330,48 @@ describe('ui kit', () => {
       panelCard.dispatchEvent(new MouseEvent('pointerout', { bubbles: true }))
     })
     expect(panelCard.querySelector('.pg-crosshair')?.getAttribute('data-active')).toBeNull()
+  })
+
+  it('renders cursor animations on PlaygroundRoot and suppresses them under forceReducedMotion', async () => {
+    const view = await render(
+      <div>
+        <PlaygroundRoot cursor="target">
+          <Button>Lock on</Button>
+        </PlaygroundRoot>
+        <PlaygroundRoot cursor="pixel">Pixel field</PlaygroundRoot>
+        <PlaygroundRoot cursor="splash">Splash field</PlaygroundRoot>
+        <PlaygroundRoot cursor="swarm">Swarm field</PlaygroundRoot>
+        <PlaygroundRoot cursor="glow" forceReducedMotion>
+          Still field
+        </PlaygroundRoot>
+      </div>,
+    )
+    const [targetRoot, pixelRoot, splashRoot, swarmRoot, stillRoot] = [
+      ...view.querySelectorAll<HTMLDivElement>('.pg-root'),
+    ]
+    const rootRect = () =>
+      ({ left: 0, top: 0, width: 300, height: 200, right: 300, bottom: 200, x: 0, y: 0, toJSON: () => ({}) })
+    for (const el of [targetRoot, pixelRoot, splashRoot, swarmRoot, stillRoot]) {
+      el.getBoundingClientRect = rootRect
+    }
+
+    const btn = targetRoot.querySelector('button') as HTMLButtonElement
+    btn.getBoundingClientRect = () =>
+      ({ left: 20, top: 30, width: 90, height: 36, right: 110, bottom: 66, x: 20, y: 30, toJSON: () => ({}) })
+
+    await act(async () => {
+      btn.dispatchEvent(new MouseEvent('pointermove', { clientX: 50, clientY: 45, bubbles: true }))
+      pixelRoot.dispatchEvent(new MouseEvent('pointermove', { clientX: 35, clientY: 20, bubbles: true }))
+      splashRoot.dispatchEvent(new MouseEvent('pointerdown', { clientX: 80, clientY: 60, bubbles: true }))
+      swarmRoot.dispatchEvent(new MouseEvent('pointermove', { clientX: 70, clientY: 50, bubbles: true }))
+    })
+
+    expect(targetRoot.querySelector('.pg-cursor__target--locked')).toBeTruthy()
+    expect(pixelRoot.querySelectorAll('.pg-cursor__pixel')).toHaveLength(1)
+    expect(pixelRoot.querySelector<HTMLElement>('.pg-cursor__pixel')?.style.left).toBe('32px')
+    expect(splashRoot.querySelectorAll('.pg-cursor__splash--click')).toHaveLength(1)
+    expect(swarmRoot.querySelectorAll('.pg-cursor__swarm-dot')).toHaveLength(7)
+    expect(stillRoot.querySelector('.pg-cursor')).toBeNull()
   })
 
   it('embeds a real specimen in a sandboxed frame with pixel reveal', async () => {

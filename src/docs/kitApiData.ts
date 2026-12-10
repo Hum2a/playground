@@ -27,11 +27,11 @@ function kitFunction(symbol: string, summary: string, example: string): RuntimeE
 export const KIT_RUNTIME: readonly RuntimeExportDoc[] = [
   kitFunction(
     'PlaygroundRoot',
-    'Optional theme and reduced-motion wrapper. Dark is the default. Components also work without it.',
+    'Optional theme, reduced-motion, and pointer cursor wrapper. Dark is the default. cursor supports none, glow, target, ghost, blob, splash, pixel, swarm, or crosshair.',
     `import { PlaygroundRoot, Button } from '${PACKAGE_NAME}'
 import '${PACKAGE_NAME}/styles.css'
 
-<PlaygroundRoot theme="dark">
+<PlaygroundRoot theme="dark" cursor="target">
   <Button variant="charge">Charge</Button>
 </PlaygroundRoot>`,
   ),
@@ -77,8 +77,8 @@ import '${PACKAGE_NAME}/styles.css'
   ),
   kitFunction(
     'Tabs',
-    'Tab list with arrow, Home, and End keys. The selected tab owns the visible panel.',
-    `<Tabs label="Loadout" items={[{ id: 'gear', label: 'Gear', panel: 'Pack' }]} />`,
+    'Tab list with arrow, Home, and End keys. Supports transition: slide (default), pill, stretch, gooey, pixel, or flip.',
+    `<Tabs label="Loadout" transition="gooey" items={[{ id: 'gear', label: 'Gear', panel: 'Pack' }]} />`,
   ),
   kitFunction(
     'TextField',
@@ -165,7 +165,8 @@ function kitType(symbol: string, summary: string, definition: string): TypeExpor
 }
 
 const propTypes: Array<[string, string]> = [
-  ['PlaygroundRootProps', 'Props for PlaygroundRoot, including theme and forceReducedMotion.'],
+  ['PlaygroundRootProps', 'Props for PlaygroundRoot, including theme, forceReducedMotion, and optional cursor animation.'],
+  ['PlaygroundCursor', "Union: 'none' | 'glow' | 'target' | 'ghost' | 'blob' | 'splash' | 'pixel' | 'swarm' | 'crosshair'."],
   ['ButtonProps', 'Props for Button. variant is ButtonVariant. size is sm or md. loading disables activation.'],
   ['IconButtonProps', 'Props for IconButton. label is required and becomes aria-label.'],
   ['CardProps', 'Props for Card. variant is panel, ticket, or inset.'],
@@ -175,7 +176,8 @@ const propTypes: Array<[string, string]> = [
   ['DialogueProps', 'Props for Dialogue. speaker is optional. action is a React node.'],
   ['SelectListProps', 'Props for SelectList. options are SelectListOption values.'],
   ['SelectListOption', 'One row in a SelectList: value, label, and optional hint.'],
-  ['TabsProps', 'Props for Tabs. items are TabItem values. value is the selected id.'],
+  ['TabsProps', 'Props for Tabs. items are TabItem values. value is the selected id. transition picks the tab-swapping animation.'],
+  ['TabsTransition', "Union: 'slide' | 'pill' | 'stretch' | 'gooey' | 'pixel' | 'flip'."],
   ['TabItem', 'One tab: id, label, and panel content.'],
   ['TextFieldProps', 'Props for TextField, including label, hint, and error plus native input props.'],
   ['ToggleProps', 'Props for Toggle. checked and onCheckedChange.'],
@@ -204,7 +206,9 @@ const propTypes: Array<[string, string]> = [
 
 const typeDefinitions: Record<string, string> = {
   PlaygroundRootProps:
-    "export interface PlaygroundRootProps {\n  theme?: 'dark' | 'light'\n  forceReducedMotion?: boolean\n  children?: ReactNode\n}",
+    "export interface PlaygroundRootProps {\n  theme?: 'dark' | 'light'\n  forceReducedMotion?: boolean\n  cursor?: PlaygroundCursor\n  children?: ReactNode\n}",
+  PlaygroundCursor:
+    "export type PlaygroundCursor = 'none' | 'glow' | 'target' | 'ghost' | 'blob' | 'splash' | 'pixel' | 'swarm' | 'crosshair'",
   ButtonProps:
     "export interface ButtonProps {\n  variant?: 'solid' | 'ghost' | 'danger' | 'charge'\n  size?: 'sm' | 'md'\n  loading?: boolean\n  children: ReactNode\n}",
   IconButtonProps:
@@ -223,7 +227,8 @@ const typeDefinitions: Record<string, string> = {
   SelectListOption:
     'export interface SelectListOption {\n  value: string\n  label: string\n  hint?: string\n}',
   TabsProps:
-    "export interface TabsProps {\n  label: string\n  items: readonly TabItem[]\n  value?: string\n  onValueChange?: (id: string) => void\n}",
+    "export interface TabsProps {\n  label: string\n  items: readonly TabItem[]\n  value?: string\n  onValueChange?: (id: string) => void\n  transition?: TabsTransition\n}",
+  TabsTransition: "export type TabsTransition = 'slide' | 'pill' | 'stretch' | 'gooey' | 'pixel' | 'flip'",
   TabItem: 'export interface TabItem {\n  id: string\n  label: string\n  panel: ReactNode\n}',
   TextFieldProps:
     'export interface TextFieldProps {\n  label: string\n  hint?: string\n  error?: string\n}',

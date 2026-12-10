@@ -42,7 +42,9 @@ export type {
   CardVariant,
   MeterVariant,
   NoticeTone,
+  PlaygroundCursor,
   PlaygroundTheme,
   ResultTone,
   StatTone,
+  TabsTransition,
 } from './variants'

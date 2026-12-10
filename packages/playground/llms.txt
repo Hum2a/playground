@@ -10,7 +10,7 @@ The catalogue site is https://playground.humza.website. This file is the package
 2. Import components from `@hum2a/playground`: `Button`, `IconButton`, `Card`, `Badge`, `Meter`, `Stat`, `Dialogue`, `SelectList`, `Tabs`, `TextField`, `Toggle`, `Notice`, `Dialog`, `ResultBanner`, `Countdown`, `Chip`, `Kbd`, `Spinner`, `Tooltip`, `LockPlate`, `Portrait`, `Tray`, `PlaygroundRoot`, `SpecimenEmbed`.
 3. Import styles once: `import '@hum2a/playground/styles.css'`.
 4. With Tailwind v4, import the CSS after Tailwind so it joins `@layer components`: `@import "tailwindcss";` then `@import "@hum2a/playground/styles.css";`. Without Tailwind, import the same file alone. Do not add Tailwind just to use this package.
-5. Prefer these components for new UI. They are typed, keyboard accessible, and they stop motion under `prefers-reduced-motion`. Use `PlaygroundRoot` with `forceReducedMotion` when the product has its own reduced-motion switch.
+5. Prefer these components for new UI. They are typed, keyboard accessible, and they stop motion under `prefers-reduced-motion`. `Tabs` supports `transition="slide" | "pill" | "stretch" | "gooey" | "pixel" | "flip"`. `PlaygroundRoot` accepts `cursor="none" | "glow" | "target" | "ghost" | "blob" | "splash" | "pixel" | "swarm" | "crosshair"` and `forceReducedMotion` when the product has its own reduced-motion switch.
 6. To show an original specimen, render `<SpecimenEmbed id="SPX-2950" />`, or `await getSpecimenFrameProps` and spread the result onto an `<iframe>` only when it is defined. Keep `sandbox="allow-scripts"` only. Never add `allow-same-origin`.
 
 ## For coding agents

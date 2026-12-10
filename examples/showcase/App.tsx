@@ -25,6 +25,21 @@ import {
   Tray,
 } from '@hum2a/playground'
 
+import type { PlaygroundCursor, TabsTransition } from '@hum2a/playground'
+
+const TAB_TRANSITIONS: readonly TabsTransition[] = ['slide', 'pill', 'stretch', 'gooey', 'pixel', 'flip']
+const CURSOR_MODES: readonly PlaygroundCursor[] = [
+  'none',
+  'glow',
+  'target',
+  'ghost',
+  'blob',
+  'splash',
+  'pixel',
+  'swarm',
+  'crosshair',
+]
+
 export function App() {
   const [hp, setHp] = useState(64)
   const [ready, setReady] = useState(true)
@@ -32,9 +47,11 @@ export function App() {
   const [target, setTarget] = useState('scout')
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [party, setParty] = useState(true)
+  const [tabTransition, setTabTransition] = useState<TabsTransition>('slide')
+  const [cursor, setCursor] = useState<PlaygroundCursor>('target')
 
   return (
-    <PlaygroundRoot theme={theme}>
+    <PlaygroundRoot theme={theme} cursor={cursor}>
       <main style={{ display: 'grid', gap: '1rem', maxWidth: '44rem' }}>
         <header style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'center' }}>
           <div>
@@ -47,6 +64,14 @@ export function App() {
             {theme === 'dark' ? 'Light' : 'Dark'}
           </Button>
         </header>
+
+        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          {CURSOR_MODES.map((mode) => (
+            <Chip key={mode} selected={cursor === mode} onClick={() => setCursor(mode)}>
+              {mode}
+            </Chip>
+          ))}
+        </div>
 
         <ResultBanner tone="victory" kicker="Table 2" title="Round clear" detail="+120" />
 
@@ -90,11 +115,20 @@ export function App() {
           ]}
         />
 
+        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+          {TAB_TRANSITIONS.map((mode) => (
+            <Chip key={mode} selected={tabTransition === mode} onClick={() => setTabTransition(mode)}>
+              {mode}
+            </Chip>
+          ))}
+        </div>
         <Tabs
           label="Loadout"
+          transition={tabTransition}
           items={[
             { id: 'gear', label: 'Gear', panel: <p style={{ margin: 0 }}>Pack is light. Press <Kbd>Enter</Kbd> to confirm.</p> },
             { id: 'map', label: 'Map', panel: <p style={{ margin: 0 }}>Two doors, one charge.</p> },
+            { id: 'notes', label: 'Notes', panel: <p style={{ margin: 0 }}>Watch the indicator and panel swap.</p> },
           ]}
         />
 

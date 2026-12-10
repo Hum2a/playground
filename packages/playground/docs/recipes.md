@@ -78,16 +78,24 @@ Use your app's normal loading and error states. Test the actual iframe on a narr
 Use this in a React app after `import '@hum2a/playground/styles.css'` (or after Tailwind, as CSS `@import`). The components are the native UI. `SpecimenEmbed` is only for showing an original catalogue demo.
 
 ```tsx
-import { Button, Card, Meter, PlaygroundRoot } from '@hum2a/playground'
+import { Button, Card, Meter, PlaygroundRoot, Tabs } from '@hum2a/playground'
 import '@hum2a/playground/styles.css'
 
 export function Board() {
   return (
-    <PlaygroundRoot theme="dark">
+    <PlaygroundRoot theme="dark" cursor="target">
       <Card title="Round" eyebrow="Table 2" variant="panel">
         <Meter label="HP" value={40} max={100} variant="health" />
         <Button variant="charge">Charge</Button>
       </Card>
+      <Tabs
+        label="Loadout"
+        transition="pill"
+        items={[
+          { id: 'gear', label: 'Gear', panel: 'Pack' },
+          { id: 'map', label: 'Map', panel: 'Route' },
+        ]}
+      />
     </PlaygroundRoot>
   )
 }

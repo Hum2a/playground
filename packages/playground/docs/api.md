@@ -10,7 +10,7 @@ All of these are named exports of `@hum2a/playground`.
 
 | Export | Role |
 | --- | --- |
-| `PlaygroundRoot` | Optional dark/light theme and `forceReducedMotion`. |
+| `PlaygroundRoot` | Optional dark/light theme, `forceReducedMotion`, and `cursor` (`none`, `glow`, `target`, `ghost`, `blob`, `splash`, `pixel`, `swarm`, `crosshair`). |
 | `Button` | `variant`: `solid`, `ghost`, `danger`, `charge`. `size`: `sm`, `md`. `loading` sets `aria-busy` and disables the button. |
 | `IconButton` | Square button. `label` is required and becomes `aria-label`. |
 | `Card` | `variant`: `panel`, `ticket`, `inset`. |
@@ -19,7 +19,7 @@ All of these are named exports of `@hum2a/playground`.
 | `Stat` | One figure plus label. `tone`: `neutral`, `health`, `charge`, `caution`. |
 | `Dialogue` | Speaker plate. Accessible name includes the speaker. |
 | `SelectList` | Listbox. Arrows move, Enter/Space commits, click selects. |
-| `Tabs` | Tab semantics. Arrows, Home, and End move the selected tab. |
+| `Tabs` | Tab semantics. Arrows, Home, and End move the selected tab. `transition`: `slide` (default), `pill`, `stretch`, `gooey`, `pixel`, `flip`. |
 | `TextField` | Labelled input. `error` sets `aria-invalid`. |
 | `Toggle` | `role="switch"` with `aria-checked`. |
 | `Notice` | `tone`: `note`, `caution` (`role="status"`), `danger` (`role="alert"`). |
@@ -35,7 +35,7 @@ All of these are named exports of `@hum2a/playground`.
 | `Tray` | Non-modal docked region. |
 | `SpecimenEmbed` | Sandboxed iframe for a slug or SPX reference. Unknown ids render "Specimen unavailable." |
 
-Prop types exported from the root: `PlaygroundRootProps`, `ButtonProps`, `ButtonVariant`, `ButtonSize`, `IconButtonProps`, `CardProps`, `CardVariant`, `BadgeProps`, `BadgeTone`, `MeterProps`, `MeterVariant`, `StatProps`, `StatTone`, `DialogueProps`, `SelectListProps`, `SelectListOption`, `TabsProps`, `TabItem`, `TextFieldProps`, `ToggleProps`, `NoticeProps`, `NoticeTone`, `DialogProps`, `ResultBannerProps`, `ResultTone`, `CountdownProps`, `ChipProps`, `KbdProps`, `SpinnerProps`, `TooltipProps`, `LockPlateProps`, `PortraitProps`, `TrayProps`, `SpecimenEmbedProps`, `PlaygroundTheme`.
+Prop types exported from the root: `PlaygroundRootProps`, `ButtonProps`, `ButtonVariant`, `ButtonSize`, `IconButtonProps`, `CardProps`, `CardVariant`, `BadgeProps`, `BadgeTone`, `MeterProps`, `MeterVariant`, `StatProps`, `StatTone`, `DialogueProps`, `SelectListProps`, `SelectListOption`, `TabsProps`, `TabItem`, `TabsTransition`, `TextFieldProps`, `ToggleProps`, `NoticeProps`, `NoticeTone`, `DialogProps`, `ResultBannerProps`, `ResultTone`, `CountdownProps`, `ChipProps`, `KbdProps`, `SpinnerProps`, `TooltipProps`, `LockPlateProps`, `PortraitProps`, `TrayProps`, `SpecimenEmbedProps`, `PlaygroundCursor`, `PlaygroundTheme`.
 
 Styles use `@layer components` and the `pg-` prefix. In Tailwind v4, import this file after `tailwindcss`. The export sets the `style` condition so Tailwind's CSS resolver accepts it. Without Tailwind, import the same file alone. `sideEffects` is `["**/*.css"]`.
 
