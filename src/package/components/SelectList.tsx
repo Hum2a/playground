@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { cx } from './cx'
+import { useCrosshair } from './useCrosshair'
 
 export type SelectListOption = {
   value: string
@@ -29,6 +30,7 @@ export function SelectList({
   const selectedIndex = Math.max(0, options.findIndex((option) => option.value === selected))
   const [active, setActive] = useState(selectedIndex)
   const activeIndex = options[active] ? active : selectedIndex
+  const crosshair = useCrosshair<HTMLDivElement>(true)
 
   const commit = (next: string) => {
     setInternal(next)
@@ -69,8 +71,16 @@ export function SelectList({
         aria-label={label}
         tabIndex={0}
         aria-activedescendant={options[activeIndex] ? `${base}-opt-${activeIndex}` : undefined}
+        style={crosshair.style}
         onKeyDown={onKeyDown}
+        onPointerMove={crosshair.onPointerMove}
+        onPointerLeave={crosshair.onPointerLeave}
       >
+        <span
+          className="pg-crosshair"
+          data-active={crosshair.active ? 'true' : undefined}
+          aria-hidden="true"
+        />
         {options.map((option, index) => {
           const isSelected = option.value === selected
           const isActive = index === activeIndex

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { cx } from './cx'
-import { usePlaygroundReducedMotion } from './reducedMotion'
+import { PixelVeil } from './PixelVeil'
+import { prefersReducedMotion, usePlaygroundReducedMotion } from './reducedMotion'
 import { getSpecimenFrameProps, type SpecimenFrameProps } from '../data'
 
 export type SpecimenEmbedProps = {
@@ -50,7 +51,15 @@ export function SpecimenEmbed({ id, forceReducedMotion = false, className }: Spe
       className={cx('pg', 'pg-embed', className)}
       data-force-reduced-motion={motion ? 'true' : undefined}
     >
-      <iframe {...ready.frame} loading="lazy" />
+      <div className="pg-embed__stage">
+        <iframe {...ready.frame} loading="lazy" />
+        <PixelVeil
+          triggerKey={`${id}:${motion ? 'reduced' : 'live'}`}
+          playOnMount
+          reducedMotion={prefersReducedMotion(motion)}
+          className="pg-pixel-veil--embed"
+        />
+      </div>
     </div>
   )
 }

@@ -3,11 +3,14 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   Button,
+  Card,
   Dialog,
+  IconButton,
   LockPlate,
   Meter,
   Notice,
   PlaygroundRoot,
+  Portrait,
   SelectList,
   SpecimenEmbed,
   Tabs,
@@ -166,16 +169,138 @@ describe('ui kit', () => {
     expect(view.querySelector('[data-force-reduced-motion="true"]')).toBeTruthy()
   })
 
-  it('embeds a real specimen in a sandboxed frame', async () => {
-    const view = await render(<SpecimenEmbed id="blink-selection" />)
-    for (let attempt = 0; attempt < 40 && !view.querySelector('iframe'); attempt += 1) {
+  it('emits click sparks on Button and suppresses them under forceReducedMotion', async () => {
+    const view = await render(
+      <div>
+        <Button>Strike</Button>
+        <PlaygroundRoot forceReducedMotion>
+          <Button>Still</Button>
+        </PlaygroundRoot>
+      </div>,
+    )
+    const [activeBtn, stillBtn] = [...view.querySelectorAll('button')]
+    await act(async () => {
+      activeBtn.click()
+      stillBtn.click()
+    })
+    expect(activeBtn.querySelectorAll('.pg-button__spark')).toHaveLength(8)
+    expect(stillBtn.querySelectorAll('.pg-button__spark')).toHaveLength(0)
+  })
+
+  it('applies magnetic offset to IconButton on pointer move and clears on leave', async () => {
+    const view = await render(
+      <div>
+        <IconButton label="Close">×</IconButton>
+        <PlaygroundRoot forceReducedMotion>
+          <IconButton label="Still close">×</IconButton>
+        </PlaygroundRoot>
+      </div>,
+    )
+    const [magBtn, stillBtn] = [...view.querySelectorAll('button')]
+    magBtn.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 40, height: 40, right: 40, bottom: 40, x: 0, y: 0, toJSON: () => ({}) })
+    stillBtn.getBoundingClientRect = magBtn.getBoundingClientRect
+
+    await act(async () => {
+      magBtn.dispatchEvent(new MouseEvent('pointermove', { clientX: 36, clientY: 36, bubbles: true }))
+      stillBtn.dispatchEvent(new MouseEvent('pointermove', { clientX: 36, clientY: 36, bubbles: true }))
+    })
+    expect(magBtn.style.getPropertyValue('--pg-mag-x')).toBe('4px')
+    expect(magBtn.style.getPropertyValue('--pg-mag-y')).toBe('4px')
+    expect(stillBtn.style.getPropertyValue('--pg-mag-x')).toBe('')
+
+    await act(async () => {
+      magBtn.dispatchEvent(new MouseEvent('pointerout', { bubbles: true }))
+    })
+    expect(magBtn.style.getPropertyValue('--pg-mag-x')).toBe('')
+  })
+
+  it('keeps Portrait frame decorative while exposing name in caption', async () => {
+    const view = await render(<Portrait name="Ace Vale" caption="Ready" />)
+    expect(view.querySelector('.pg-portrait__frame')?.getAttribute('aria-hidden')).toBe('true')
+    expect(view.querySelector('.pg-portrait__name')?.textContent).toBe('Ace Vale')
+  })
+
+  it('plays a pixel transition when LockPlate toggles unless reduced motion is forced', async () => {
+    function Harness() {
+      const [locked, setLocked] = useState(true)
+      return (
+        <div>
+          <button type="button" onClick={() => setLocked((v) => !v)}>Toggle lock</button>
+          <LockPlate title="Gate A" locked={locked} />
+          <PlaygroundRoot forceReducedMotion>
+            <LockPlate title="Gate B" locked={locked} />
+          </PlaygroundRoot>
+        </div>
+      )
+    }
+    const view = await render(<Harness />)
+    expect(view.querySelectorAll('.pg-pixel-veil')).toHaveLength(0)
+
+    await act(async () => {
+      view.querySelector('button')?.click()
+    })
+    const plates = [...view.querySelectorAll('.pg-lock')]
+    expect(plates[0]?.querySelectorAll('.pg-pixel-veil__cell')).toHaveLength(32)
+    expect(plates[0]?.querySelector('.pg-pixel-veil--open')).toBeTruthy()
+    expect(plates[1]?.querySelector('.pg-pixel-veil')).toBeNull()
+  })
+
+  it('tracks pointer crosshair on Card and SelectList and skips inset cards or reduced motion', async () => {
+    const view = await render(
+      <div>
+        <Card title="Panel">Body</Card>
+        <Card title="Inset" variant="inset">Body</Card>
+        <SelectList label="Target" options={[{ value: 'a', label: 'Scout' }]} />
+        <PlaygroundRoot forceReducedMotion>
+          <Card title="Still">Body</Card>
+        </PlaygroundRoot>
+      </div>,
+    )
+    const [panelCard, insetCard, stillCard] = [...view.querySelectorAll('article')]
+    const listbox = view.querySelector('[role="listbox"]') as HTMLElement
+    const rect = () => ({ left: 10, top: 20, width: 200, height: 100, right: 210, bottom: 120, x: 10, y: 20, toJSON: () => ({}) })
+    panelCard.getBoundingClientRect = rect
+    stillCard.getBoundingClientRect = rect
+    listbox.getBoundingClientRect = rect
+
+    expect(insetCard.querySelector('.pg-crosshair')).toBeNull()
+
+    await act(async () => {
+      panelCard.dispatchEvent(new MouseEvent('pointermove', { clientX: 60, clientY: 50, bubbles: true }))
+      listbox.dispatchEvent(new MouseEvent('pointermove', { clientX: 40, clientY: 35, bubbles: true }))
+      stillCard.dispatchEvent(new MouseEvent('pointermove', { clientX: 60, clientY: 50, bubbles: true }))
+    })
+    expect(panelCard.style.getPropertyValue('--pg-cx')).toBe('50px')
+    expect(panelCard.style.getPropertyValue('--pg-cy')).toBe('30px')
+    expect(panelCard.querySelector('.pg-crosshair')?.getAttribute('data-active')).toBe('true')
+    expect(listbox.querySelector('.pg-crosshair')?.getAttribute('data-active')).toBe('true')
+    expect(stillCard.querySelector('.pg-crosshair')?.getAttribute('data-active')).toBeNull()
+
+    await act(async () => {
+      panelCard.dispatchEvent(new MouseEvent('pointerout', { bubbles: true }))
+    })
+    expect(panelCard.querySelector('.pg-crosshair')?.getAttribute('data-active')).toBeNull()
+  })
+
+  it('embeds a real specimen in a sandboxed frame with pixel reveal', async () => {
+    const view = await render(
+      <div>
+        <SpecimenEmbed id="blink-selection" />
+        <SpecimenEmbed id="blink-selection" forceReducedMotion />
+      </div>,
+    )
+    for (let attempt = 0; attempt < 40 && view.querySelectorAll('iframe').length < 2; attempt += 1) {
       await act(async () => {
         await new Promise((resolve) => setTimeout(resolve, 20))
       })
     }
-    const frame = view.querySelector('iframe')
+    const [liveEmbed, stillEmbed] = [...view.querySelectorAll('.pg-embed')]
+    const frame = liveEmbed?.querySelector('iframe')
     expect(frame?.getAttribute('sandbox')).toBe('allow-scripts')
     expect(frame?.getAttribute('sandbox')).not.toContain('allow-same-origin')
     expect(frame?.getAttribute('title')).toBeTruthy()
+    expect(liveEmbed?.querySelectorAll('.pg-pixel-veil__cell')).toHaveLength(32)
+    expect(stillEmbed?.querySelector('.pg-pixel-veil')).toBeNull()
   })
 })

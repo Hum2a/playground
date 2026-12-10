@@ -55,7 +55,7 @@ export function Stat({ label, value, hint, tone = 'neutral', className }: StatPr
   return (
     <div className={cx('pg', 'pg-stat', `pg-stat--${tone}`, className)}>
       <span className="pg-stat__label">{label}</span>
-      <strong className="pg-stat__value">{value}</strong>
+      <strong key={value} className="pg-stat__value">{value}</strong>
       {hint ? <span className="pg-stat__hint">{hint}</span> : null}
     </div>
   )

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { cx } from './cx'
+import { PixelVeil } from './PixelVeil'
+import { prefersReducedMotion, usePlaygroundReducedMotion } from './reducedMotion'
 
 export type ChipProps = {
   children: ReactNode
@@ -46,7 +48,7 @@ export function Countdown({ label, value, hint, className }: CountdownProps) {
   return (
     <div className={cx('pg', 'pg-countdown', className)} role="group" aria-label={label}>
       <span className="pg-countdown__label">{label}</span>
-      <span className="pg-countdown__value">{value}</span>
+      <span key={value} className="pg-countdown__value">{value}</span>
       {hint ? <span className="pg-countdown__hint">{hint}</span> : null}
     </div>
   )
@@ -60,12 +62,18 @@ export type LockPlateProps = {
 }
 
 export function LockPlate({ title, detail, locked = true, className }: LockPlateProps) {
+  const forcedReduced = usePlaygroundReducedMotion()
   const state = locked ? 'Locked' : 'Open'
   return (
     <div className={cx('pg', 'pg-lock', locked && 'pg-lock--locked', className)} role="group" aria-label={`${title}, ${state}`}>
       <span className="pg-lock__state">{state}</span>
       <p className="pg-lock__title">{title}</p>
       {detail ? <p className="pg-lock__detail">{detail}</p> : null}
+      <PixelVeil
+        triggerKey={locked ? 'locked' : 'open'}
+        reducedMotion={prefersReducedMotion(forcedReduced)}
+        className={locked ? 'pg-pixel-veil--locked' : 'pg-pixel-veil--open'}
+      />
     </div>
   )
 }
@@ -86,11 +94,13 @@ export function Portrait({ name, caption, src, className }: PortraitProps) {
     .join('')
   return (
     <figure className={cx('pg', 'pg-portrait', className)}>
-      {src ? (
-        <img className="pg-portrait__img" src={src} alt="" />
-      ) : (
-        <span className="pg-portrait__fallback" aria-hidden="true">{letters}</span>
-      )}
+      <span className="pg-portrait__frame" aria-hidden="true">
+        {src ? (
+          <img className="pg-portrait__img" src={src} alt="" />
+        ) : (
+          <span className="pg-portrait__fallback">{letters}</span>
+        )}
+      </span>
       <figcaption className="pg-portrait__caption">
         <span className="pg-portrait__name">{name}</span>
         {caption ? <span className="pg-portrait__detail">{caption}</span> : null}

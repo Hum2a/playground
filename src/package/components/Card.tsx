@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cx } from './cx'
+import { useCrosshair } from './useCrosshair'
 import type { BadgeTone, CardVariant } from './variants'
 
 export type CardProps = {
@@ -19,8 +20,14 @@ export function Card({
   className,
   children,
 }: CardProps) {
+  const crosshair = useCrosshair<HTMLElement>(variant !== 'inset')
   return (
-    <article className={cx('pg', 'pg-card', `pg-card--${variant}`, className)}>
+    <article
+      className={cx('pg', 'pg-card', `pg-card--${variant}`, className)}
+      style={crosshair.style}
+      onPointerMove={crosshair.onPointerMove}
+      onPointerLeave={crosshair.onPointerLeave}
+    >
       {title || eyebrow || action ? (
         <header className="pg-card__head">
           <div>
@@ -31,6 +38,13 @@ export function Card({
         </header>
       ) : null}
       <div className="pg-card__body">{children}</div>
+      {variant !== 'inset' ? (
+        <span
+          className="pg-crosshair"
+          data-active={crosshair.active ? 'true' : undefined}
+          aria-hidden="true"
+        />
+      ) : null}
     </article>
   )
 }
