@@ -104,7 +104,7 @@ Check keyboard focus, a narrow viewport, and `prefers-reduced-motion`. `Playgrou
 
 ## 5. Read one specimen’s prompt without loading the catalogue
 
-Save as `prompt.mjs` and run `node prompt.mjs`. This uses `@hum2a/playground/catalog`, which does not import React. `getSpecimenPrompt` reads that specimen’s file only.
+Save as `prompt.mjs` and run `node prompt.mjs`. This uses `@hum2a/playground/catalog`, which does not import React. `getSpecimenPrompt` reads the catalogue index and that specimen’s file. It does not load the other specimen records.
 
 ```js node-smoke
 import { getSpecimenPrompt, searchSpecimens } from '@hum2a/playground/catalog'

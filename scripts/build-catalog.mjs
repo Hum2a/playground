@@ -6,11 +6,10 @@ import { pathToFileURL } from 'node:url'
 import { buildAdaptPrompt } from '../src/package/adaptPrompt.ts'
 import { renderSpecimenMarkdown } from '../src/package/catalogQuery.ts'
 import { buildPrompt } from '../src/prompt/buildPrompt.ts'
+import { specimenOrder as order } from '../src/specimens/registry/order.ts'
 import { checkCatalog } from './check-catalog.mjs'
 
 const root = resolve(import.meta.dirname, '..')
-const orderSource = readFileSync(join(root, 'src/specimens/registry/order.ts'), 'utf8')
-const order = [...orderSource.matchAll(/^\s+'([^']+)',/gm)].map((match) => match[1])
 if (order.length === 0) throw new Error('specimen order is empty')
 
 const pkg = JSON.parse(readFileSync(join(root, 'packages/playground/package.json'), 'utf8'))

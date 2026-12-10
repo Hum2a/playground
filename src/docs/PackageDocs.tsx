@@ -398,7 +398,7 @@ export function PackageDocs() {
                     <CopyButton
                       text={entry.importStatement}
                       mode="text"
-                      label="Copy import"
+                      label={entry.copyLabel ?? 'Copy import'}
                     />
                   </div>
                 </div>
@@ -554,6 +554,35 @@ const payload = await blink.loadPayload()`}
               </section>
             ))}
           </div>
+        </section>
+
+        <section className="docs-section">
+          <div className="docs-section__head">
+            <p className="mono-label">Files and a Node API</p>
+            <h2 id="subpath-catalog" className="display docs-section__title">
+              Catalogue prompts
+            </h2>
+            <p className="docs-section__desc">
+              <code>{PACKAGE_NAME}/catalog</code> is React-free. <code>searchSpecimens</code>,{' '}
+              <code>getSpecimenPrompt</code>, and <code>getSpecimenSource</code> read the search
+              index and, for one specimen, that specimen’s JSON. They do not load the other records.
+            </p>
+          </div>
+          <h3 id="subpath-catalog-index" className="docs-api-card__symbol">
+            <code>catalog/index.json</code>
+          </h3>
+          <p className="docs-section__desc">
+            Search rows only: id, ref, title, blurb, tags, facets, inspiredBy, deps, and motion.
+            Path: <code>node_modules/{PACKAGE_NAME}/catalog/index.json</code>.
+          </p>
+          <h3 id="subpath-catalog-specimen" className="docs-api-card__symbol">
+            <code>catalog/specimens/&lt;slug&gt;</code>
+          </h3>
+          <p className="docs-section__desc">
+            <code>&lt;slug&gt;.json</code> is the full record. <code>&lt;slug&gt;.md</code> is the
+            adapt prompt followed by the recreate prompt. Example:{' '}
+            <code>node_modules/{PACKAGE_NAME}/catalog/specimens/ki-charge-meter.md</code>.
+          </p>
         </section>
 
         {/* Section 4: Subpath Imports */}

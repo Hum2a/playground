@@ -89,7 +89,7 @@ Every specimen ships inside the package: metadata, source, spec, contract, the r
 | One prompt and its source | `catalog/specimens/<slug>.md` or `getSpecimenPrompt(slug)` |
 | Structured source | `catalog/specimens/<slug>.json` or `getSpecimenSource(slug)` |
 | Listing | `llms-full.txt` |
-| Shell | `npx playground specimen search <text>` · `prompt <slug> --adapt` · `copy <slug> <dir>` |
+| Shell | `npx playground specimen search <text>` · `npx playground specimen prompt <slug> --adapt` · `npx playground specimen copy <slug> <dir>` |
 
 ```js
 import { getSpecimenPrompt, searchSpecimens } from '@hum2a/playground/catalog'

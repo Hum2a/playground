@@ -29,6 +29,8 @@ export interface ImportIndexEntry {
   badge: ImportBadge
   summary: string
   importStatement: string
+  /** Button label when the copied value is not an import. */
+  copyLabel?: string
 }
 
 export interface ParamDoc {
@@ -550,7 +552,8 @@ export const ALL_IMPORT_INDEX: readonly ImportIndexEntry[] = [
     badge: 'const',
     summary:
       'Search index shipped as a file: id, ref, title, blurb, tags, facets, inspiredBy, deps, and motion for every specimen. No HTML, CSS, or prompts.',
-    importStatement: `Read node_modules/${PACKAGE_NAME}/catalog/index.json`,
+    importStatement: `node_modules/${PACKAGE_NAME}/catalog/index.json`,
+    copyLabel: 'Copy path',
   },
   {
     id: 'subpath-catalog-specimen',
@@ -559,8 +562,9 @@ export const ALL_IMPORT_INDEX: readonly ImportIndexEntry[] = [
     category: 'subpath',
     badge: 'const',
     summary:
-      'One specimen as JSON and Markdown: metadata, source, spec, contract, recreate prompt, and adapt prompt. Open specimens/<slug>.md or .json.',
-    importStatement: `Read node_modules/${PACKAGE_NAME}/catalog/specimens/ki-charge-meter.md`,
+      'One specimen as JSON (metadata, source, spec, contract, and prompts) or Markdown (the adapt prompt and the recreate prompt, which include the source). Open specimens/<slug>.json or .md.',
+    importStatement: `node_modules/${PACKAGE_NAME}/catalog/specimens/ki-charge-meter.md`,
+    copyLabel: 'Copy path',
   },
   ...TYPE_EXPORTS.map((item) => ({
     id: item.id,

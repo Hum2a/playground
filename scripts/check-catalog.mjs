@@ -2,13 +2,9 @@
 import assert from 'node:assert/strict'
 import { globSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
+import { specimenOrder as order } from '../src/specimens/registry/order.ts'
 
 export function checkCatalog(root = resolve(import.meta.dirname, '..')) {
-  const order = [
-    ...readFileSync(join(root, 'src/specimens/registry/order.ts'), 'utf8').matchAll(
-      /^\s+'([^']+)',/gm,
-    ),
-  ].map((match) => match[1])
   const folders = new Map()
   for (const entry of globSync('src/specimens/library/*/*/entry.ts', { cwd: root })) {
     folders.set(basename(dirname(entry)), join(root, dirname(entry)))
@@ -27,11 +23,29 @@ export function checkCatalog(root = resolve(import.meta.dirname, '..')) {
   const expected = new Set(order.flatMap((id) => [`${id}.json`, `${id}.md`]))
   assert.deepStrictEqual(new Set(files), expected, 'catalog/specimens has extra or missing files')
 
+  const summaries = new Map(index.specimens.map((specimen) => [specimen.id, specimen]))
   const missingPrompts = []
   for (const id of order) {
     const folder = folders.get(id)
     assert.ok(folder, `No library folder for ${id}`)
     const record = JSON.parse(readFileSync(join(specimenDir, `${id}.json`), 'utf8'))
+    const summary = summaries.get(id)
+    assert.ok(summary, `index is missing ${id}`)
+    assert.equal(summary.ref, record.ref)
+    assert.equal(summary.title, record.title)
+    assert.equal(summary.blurb, record.blurb)
+    assert.deepEqual(summary.tags, record.tags)
+    assert.deepEqual(summary.facets, record.facets)
+    assert.deepEqual(summary.origin, record.origin)
+    assert.deepEqual(summary.deps, record.deps)
+    assert.deepEqual(summary.motion, record.motion)
+    assert.deepEqual(summary.inspiredBy ?? null, record.inspiredBy ?? null)
+    assert.deepEqual(summary.preview, {
+      width: record.preview.width,
+      height: record.preview.height,
+      background: record.preview.background,
+      label: record.preview.label,
+    })
     const markdown = readFileSync(join(specimenDir, `${id}.md`), 'utf8')
     assert.equal(record.id, id)
     assert.equal(record.files.html, readFileSync(join(folder, 'demo.html'), 'utf8'), `${id} html`)
@@ -67,8 +81,17 @@ export function checkCatalog(root = resolve(import.meta.dirname, '..')) {
   }
 
   const listing = readFileSync(join(root, 'packages/playground/llms-full.txt'), 'utf8')
-  assert.match(listing, new RegExp(`${order.length} specimens`))
-  assert.match(listing, new RegExp(order[0]))
+  const rows = [...listing.matchAll(/^- (\S+) `([^`]+)` — /gm)]
+  assert.deepEqual(
+    rows.map((match) => match[2]),
+    order,
+    'llms-full.txt specimen ids drifted from the registry',
+  )
+  assert.deepEqual(
+    rows.map((match) => match[1]),
+    index.specimens.map((specimen) => specimen.ref),
+    'llms-full.txt refs drifted from the catalogue index',
+  )
 
   let bytes = statSync(join(catalogDir, 'index.json')).size + statSync(join(root, 'packages/playground/llms-full.txt')).size
   for (const file of files) bytes += statSync(join(specimenDir, file)).size

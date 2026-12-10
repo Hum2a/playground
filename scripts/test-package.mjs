@@ -66,7 +66,7 @@ try {
     /^dist\/(?:index\.js|specimens\.js|catalog\.js|styles\.css|(?:chunks|specimens)\/[\w.-]+\.js|types\/.+\.d\.ts)$/.test(path)
   const unexpected = pack.files.map(({ path }) => path).filter((path) => !allowed(path))
   assert.deepEqual(unexpected, [], 'Unexpected files in the package tarball')
-  assert(pack.size < 30_000_000, `Packed size ${pack.size} exceeds 30 MB`)
+  assert(pack.size < 10_000_000, `Packed size ${pack.size} exceeds 10 MB`)
 
   const installed = join(temp, 'node_modules', '@hum2a', 'playground')
   const recipes = await readFile(join(installed, 'docs/recipes.md'), 'utf8')

@@ -1,6 +1,6 @@
 ---
 description: Unit, e2e, specimen check, and Lighthouse expectations
-globs: "**/*.{test,spec}.{ts,tsx},e2e/**,scripts/spec-*.mjs,scripts/lighthouse-*.mjs"
+globs: "**/*.{test,spec}.{ts,tsx},e2e/**,scripts/spec-*.mjs,scripts/lighthouse-*.mjs,scripts/build-catalog.mjs,scripts/check-catalog.mjs"
 alwaysApply: false
 ---
 
@@ -9,7 +9,7 @@ alwaysApply: false
 ## Vitest
 
 - UI kit: render tests in `src/package/components.test.tsx` (roles, keyboard). Packed `styles.css` reduced-motion rules are checked in `test:package`.
-- Catalogue files: `scripts/check-catalog.mjs` (via `build:package`) compares every generated specimen to its `demo.html`, `demo.css`, `demo.js`, `spec.md`, and `contract.json`, and requires a recreate prompt and an adapt prompt.
+- Catalogue files: `scripts/check-catalog.mjs` (via `build:package`) compares each generated specimen to `demo.html`, `demo.css`, `spec.md`, and `contract.json`, compares `demo.js` when that file exists, and requires a recreate prompt and an adapt prompt.
 - `composeSrcDoc`: CSS fidelity, force attribute, no over-escaping
 - `buildPrompt`: no “playground”, fence escalation, RM clause, snapshot SPX-001
 - Prefer `demo.style.txt?raw` in specimen imports (see `30_specimens`)

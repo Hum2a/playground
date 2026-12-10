@@ -66,6 +66,12 @@ describe('adapt prompt', () => {
     expect(prompt).toContain('Reduced motion fills the vessel immediately.')
     expect(prompt).toContain('Mount inside a relative host.')
     expect(prompt).not.toMatch(/playground/i)
+    const hosted = buildAdaptPrompt({
+      ...specimen,
+      preview: { ...specimen.preview, scaffold: '<div class="host">{{specimen}}</div>' },
+    })
+    expect(hosted).toContain('## Host scaffold')
+    expect(hosted).toContain('{{specimen}}')
     expect(prompt).not.toContain('humza.website')
   })
 

@@ -9,6 +9,17 @@ function fenceFor(content: string, language: string): string {
   return `${ticks}${language}\n${content.trimEnd()}\n${ticks}`
 }
 
+function scaffoldBlock(specimen: SpecimenResolved): string {
+  const scaffold = specimen.scaffold ?? specimen.preview.scaffold
+  if (!scaffold?.trim()) return ''
+  return [
+    '## Host scaffold',
+    'The markup is a fragment. Mount it where {{specimen}} appears in this wrapper.',
+    fenceFor(scaffold, 'html'),
+    '',
+  ].join('\n')
+}
+
 function depsLine(specimen: SpecimenResolved): string {
   if (specimen.deps === 'none') return 'None. Plain HTML, CSS, and optional JavaScript.'
   return specimen.deps.map((dep) => `- ${dep}`).join('\n')
@@ -64,6 +75,7 @@ export function buildAdaptPrompt(specimen: SpecimenResolved): string {
     '',
     integration,
     acceptance,
+    scaffoldBlock(specimen),
     '## Markup',
     fenceFor(specimen.files.html, 'html'),
     '',

@@ -32,7 +32,7 @@ const prompt = getSpecimenPrompt(hits[0].id, 'adapt')
 const source = getSpecimenSource('SPX-2950')
 ```
 
-`getSpecimenPrompt(slug)` reads that specimen’s file only. `full` (default) is the recreate prompt. `adapt` is the port-into-this-codebase prompt. `code` and `contract` match the archive copy-button modes.
+`getSpecimenPrompt(slug)` reads the catalogue index and that specimen’s file. It does not load the other specimen records. `full` (default) is the recreate prompt. `adapt` is the port-into-this-codebase prompt. `code` and `contract` match the archive copy-button modes.
 
 5. Shell: `npx playground specimen search <text>`, `npx playground specimen prompt <slug> --adapt`, `npx playground specimen copy <slug> <dir>`.
 6. Use the result in one of two ways:

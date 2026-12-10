@@ -117,7 +117,9 @@ export function getSpecimenSource(idOrRef: string): SpecimenSource | undefined {
     ...(record.files.js ? { js: record.files.js } : {}),
     spec: record.spec,
     contract: record.contract,
-    ...(record.scaffold ? { scaffold: record.scaffold } : {}),
+    ...(record.scaffold ?? record.preview.scaffold
+      ? { scaffold: record.scaffold ?? record.preview.scaffold }
+      : {}),
     ...(record.integration ? { integration: record.integration } : {}),
     ...(record.acceptance ? { acceptance: record.acceptance } : {}),
   }
