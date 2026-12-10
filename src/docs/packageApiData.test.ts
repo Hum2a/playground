@@ -1,7 +1,6 @@
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import * as pkg from '../package/index'
+import source from '../package/index.ts?raw'
 import {
   ALL_IMPORT_INDEX,
   RUNTIME_EXPORTS,
@@ -16,11 +15,6 @@ describe('packageApiData completeness', () => {
   })
 
   it('documents every exported TypeScript type/interface from src/package/index.ts', () => {
-    const source = readFileSync(
-      fileURLToPath(new URL('../package/index.ts', import.meta.url)),
-      'utf8',
-    )
-
     const typeBlockMatches = [...source.matchAll(/export\s+type\s*\{([^}]+)\}/g)]
     const reExportedTypes = typeBlockMatches.flatMap((m) =>
       m[1]

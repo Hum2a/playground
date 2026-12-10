@@ -29,7 +29,7 @@ The Cloudflare Pages project is `playground`. `wrangler.toml` also records `play
 
 ## Install
 
-The website is a private npm project. Node 22.12 or newer.
+The website is a private npm project. Node 22.22.2 or newer. Node 24.15+ and Node 26+ also work.
 
 ```bash
 git clone https://github.com/Hum2a/playground.git

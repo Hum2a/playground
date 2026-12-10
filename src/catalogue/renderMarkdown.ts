@@ -1,17 +1,27 @@
 /** Minimal markdown → HTML for specimen specs (headings, lists, code, tables, paragraphs). */
+const FENCE_MARK = '\uE000FENCE'
+
+/** A marker that does not occur in `source`, so fence placeholders cannot collide with it. */
+function absentMark(source: string): string {
+  let mark = FENCE_MARK
+  while (source.includes(mark)) mark += 'X'
+  return mark
+}
+
 export function renderMarkdown(md: string): string {
   const escaped = md
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
 
+  const mark = absentMark(escaped)
   const fences: string[] = []
   let html = escaped.replace(/```(\w*)\n([\s\S]*?)```/g, (_m, lang: string, code: string) => {
     const i = fences.length
     fences.push(
       `<pre class="md-pre"><code class="language-${lang || 'text'}">${code.trimEnd()}</code></pre>`,
     )
-    return `\u0000FENCE${i}\u0000`
+    return `${mark}${i}${mark}`
   })
 
   html = html.replace(
@@ -44,11 +54,16 @@ export function renderMarkdown(md: string): string {
     .replace(/^### (.+)$/gm, '<h3>$1</h3>')
     .replace(/^## (.+)$/gm, '<h2>$1</h2>')
     .replace(/^# (.+)$/gm, '<h1>$1</h1>')
-    .replace(/^\- (.+)$/gm, '<li>$1</li>')
+    .replace(/^- (.+)$/gm, '<li>$1</li>')
     .replace(/(<li>.*<\/li>\n?)+/g, (block) => `<ul>${block}</ul>`)
-    .replace(/^(?!<[huplo]|<table|\u0000)(.+)$/gm, '<p>$1</p>')
+    .replace(/^(?!<[huplo]|<table)(.+)$/gm, (line) =>
+      line.startsWith(mark) ? line : `<p>${line}</p>`,
+    )
 
-  html = html.replace(/\u0000FENCE(\d+)\u0000/g, (_m, i) => fences[Number(i)] ?? '')
+  html = html
+    .split(mark)
+    .map((part, index) => (index % 2 === 1 ? (fences[Number(part)] ?? '') : part))
+    .join('')
 
   return html
     .split('\n')
