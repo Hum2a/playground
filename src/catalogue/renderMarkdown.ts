@@ -11,7 +11,7 @@ export function renderMarkdown(md: string): string {
     fences.push(
       `<pre class="md-pre"><code class="language-${lang || 'text'}">${code.trimEnd()}</code></pre>`,
     )
-    return `\u0000FENCE${i}\u0000`
+    return `\uE000FENCE${i}\uE000`
   })
 
   html = html.replace(
@@ -44,11 +44,11 @@ export function renderMarkdown(md: string): string {
     .replace(/^### (.+)$/gm, '<h3>$1</h3>')
     .replace(/^## (.+)$/gm, '<h2>$1</h2>')
     .replace(/^# (.+)$/gm, '<h1>$1</h1>')
-    .replace(/^\- (.+)$/gm, '<li>$1</li>')
+    .replace(/^- (.+)$/gm, '<li>$1</li>')
     .replace(/(<li>.*<\/li>\n?)+/g, (block) => `<ul>${block}</ul>`)
-    .replace(/^(?!<[huplo]|<table|\u0000)(.+)$/gm, '<p>$1</p>')
+    .replace(/^(?!<[huplo]|<table|\uE000)(.+)$/gm, '<p>$1</p>')
 
-  html = html.replace(/\u0000FENCE(\d+)\u0000/g, (_m, i) => fences[Number(i)] ?? '')
+  html = html.replace(/\uE000FENCE(\d+)\uE000/g, (_m, i) => fences[Number(i)] ?? '')
 
   return html
     .split('\n')

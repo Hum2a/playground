@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useEffectEvent, useRef } from 'react'
 import { basicSetup } from 'codemirror'
 import { EditorState } from '@codemirror/state'
 import { EditorView, keymap } from '@codemirror/view'
@@ -31,8 +31,9 @@ function languageExtension(language: EditorLanguage) {
 export function CodeEditor({ language, value, onChange }: CodeEditorProps) {
   const parentRef = useRef<HTMLDivElement>(null)
   const viewRef = useRef<EditorView | null>(null)
-  const onChangeRef = useRef(onChange)
-  onChangeRef.current = onChange
+  const onDocChange = useEffectEvent((next: string) => {
+    onChange(next)
+  })
 
   useEffect(() => {
     if (!parentRef.current) return
@@ -47,7 +48,7 @@ export function CodeEditor({ language, value, onChange }: CodeEditorProps) {
         oneDark,
         EditorView.updateListener.of((update) => {
           if (update.docChanged) {
-            onChangeRef.current(update.state.doc.toString())
+            onDocChange(update.state.doc.toString())
           }
         }),
         EditorView.theme({
