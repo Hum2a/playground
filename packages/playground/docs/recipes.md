@@ -73,7 +73,36 @@ export function SpecimenPreview({ preview }: { preview?: SpecimenFrameProps }) {
 
 Use your app's normal loading and error states. Test the actual iframe on a narrow viewport and with reduced motion. Never grant `allow-same-origin` just to work around a blocked preview.
 
-## 4. Give a coding agent a concrete task
+## 4. Render kit components
+
+Use this in a React app after `import '@hum2a/playground/styles.css'` (or after Tailwind, as CSS `@import`). The components are the native UI. `SpecimenEmbed` is only for showing an original catalogue demo.
+
+```tsx
+import { Button, Card, Meter, PlaygroundRoot } from '@hum2a/playground'
+import '@hum2a/playground/styles.css'
+
+export function Board() {
+  return (
+    <PlaygroundRoot theme="dark">
+      <Card title="Round" eyebrow="Table 2" variant="panel">
+        <Meter label="HP" value={40} max={100} variant="health" />
+        <Button variant="charge">Charge</Button>
+      </Card>
+    </PlaygroundRoot>
+  )
+}
+```
+
+With Tailwind v4, skip the JavaScript CSS import and put both imports in your global CSS, kit last:
+
+```css
+@import "tailwindcss";
+@import "@hum2a/playground/styles.css";
+```
+
+Check keyboard focus, a narrow viewport, and `prefers-reduced-motion`. `PlaygroundRoot` with `forceReducedMotion` sets `data-force-reduced-motion="true"`.
+
+## 5. Give a coding agent a concrete task
 
 Replace the bracketed parts with your app's actual surface and constraints. Reference the docs in the installed package when they differ from this repository.
 

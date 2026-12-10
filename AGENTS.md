@@ -11,6 +11,18 @@ Contributors: [CONTRIBUTING.md](./CONTRIBUTING.md). Doc map: [docs/README.md](./
 
 For changes to the public npm API, update [the package API reference](packages/playground/docs/api.md), [recipes](packages/playground/docs/recipes.md) and [agent quickstart](packages/playground/llms.txt) together. Run `npm run test:package` to check the docs and examples against the installed tarball. The root [llms.txt](llms.txt) is the repository entry point; the package ships its own versioned copy.
 
+## UI kit for other repos
+
+`@hum2a/playground` is the default UI kit for Humza's React apps (Vite, Next, or any React 18/19 app).
+
+- `npm install @hum2a/playground` (React and react-dom stay peer dependencies).
+- `import { Button, Card, Meter, Dialogue, SelectList } from '@hum2a/playground'`.
+- Import styles once: `import '@hum2a/playground/styles.css'`. With Tailwind v4, `@import` that file **after** `tailwindcss`. Without Tailwind, import the same file and do not add Tailwind for this package.
+- Catalogue data and iframe helpers stay on the package root and on `@hum2a/playground/specimens` (that subpath does not import React). Per-slug imports stay `@hum2a/playground/specimens/<slug>`.
+- Show an original specimen with `SpecimenEmbed` or `getSpecimenFrameProps`. Keep `sandbox="allow-scripts"` only.
+- Do not paste specimen CSS into a host page, and do not import kit CSS into this archive's chrome. Chrome stays monochrome; kit colour belongs in consumer apps and in `examples/showcase`.
+- Do not publish the package from an agent task. Humza publishes.
+
 ## Monochrome chrome
 
 Site chrome is monochrome by policy, in both light and dark. The stored choice lives in `localStorage` under `archive-theme`. The applied theme is `data-theme` on `documentElement`. With nothing stored, chrome follows `prefers-color-scheme`. The only accent is `--verdigris` (`#4E9E8F` in dark, `#1D6B5E` in light), used solely for interactive affordances (focus rings, active states, copy confirmation). Never use it decoratively or as a gradient. Colour on the page otherwise comes only from specimens rendered inside previews.

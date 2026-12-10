@@ -1,6 +1,6 @@
 # Specimen Archive / @hum2a/playground
 
-> A catalogue of portable HTML, CSS, and JavaScript UI and motion specimens. The npm package is ESM, includes TypeScript declarations, and needs no runtime dependencies.
+> A catalogue of portable UI specimens and the `@hum2a/playground` React kit. The npm package is ESM, includes TypeScript declarations, and peers React instead of bundling it.
 
 Live catalogue: https://playground.humza.website
 
@@ -8,7 +8,7 @@ Use the installed package's llms.txt and docs when available: they match the ins
 
 ## Package documentation
 
-- [Agent quickstart](packages/playground/llms.txt): How to choose between lookup, a single-specimen import, embedding, and adapting a pattern.
+- [Agent quickstart](packages/playground/llms.txt): How consumer apps import components, styles, catalogue data, and sandboxed specimens.
 - [Install and quickstart](packages/playground/README.md): Registry and local tarball installation.
 - [API reference](packages/playground/docs/api.md): Exact exports, data shapes, facet values, and failure cases.
 - [Recipes](packages/playground/docs/recipes.md): Runnable discovery, browser, React, and extraction examples, plus a copyable prompt for coding agents.

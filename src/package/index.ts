@@ -1,16 +1,21 @@
-// Public npm API. Keep app-only React, editor, routing, and CSS out of this entry.
+// Public npm API. Catalogue data stays importable here and from
+// `@hum2a/playground/specimens` (that entry does not import React).
+// Components require the React peer. Styles are a separate CSS entry.
 export {
   getSpecimen,
-  specimens,
+  getSpecimenFrameProps,
   resolvePayload,
   resolveSpecimen,
-} from '../specimens/index'
+  specimens,
+} from './data'
 export type {
   FacetKey,
   InspirationFranchiseId,
   InspirationWorkId,
   Specimen,
   SpecimenFacets,
+  SpecimenFrameOptions,
+  SpecimenFrameProps,
   SpecimenInspiration,
   SpecimenIntensity,
   SpecimenKind,
@@ -18,44 +23,68 @@ export type {
   SpecimenResolved,
   SpecimenScope,
   SpecimenTech,
-} from '../specimens/index'
+} from './data'
 
-import { composeSrcDoc } from '../harness/composeSrcDoc'
-import { getSpecimen, resolvePayload } from '../specimens/index'
-import type { Specimen } from '../specimens/types'
-
-export interface SpecimenFrameOptions {
-  /** Enable the specimen's reduced-motion override in addition to OS preferences. */
-  forceReducedMotion?: boolean
-}
-
-export interface SpecimenFrameProps {
-  title: string
-  sandbox: 'allow-scripts'
-  srcDoc: string
-  width: number
-  height: number
-}
-
-/** Build iframe attributes for a trusted, bundled specimen; returns undefined if not found. */
-export async function getSpecimenFrameProps(
-  idOrRef: string,
-  options: SpecimenFrameOptions = {},
-): Promise<SpecimenFrameProps | undefined> {
-  const specimen: Specimen | undefined = getSpecimen(idOrRef)
-  if (!specimen) return undefined
-
-  const payload = await resolvePayload(specimen)
-  return {
-    title: specimen.preview.label,
-    sandbox: 'allow-scripts',
-    width: specimen.preview.width,
-    height: specimen.preview.height,
-    srcDoc: composeSrcDoc({
-      ...payload.files,
-      background: specimen.preview.background,
-      scaffold: payload.scaffold ?? specimen.preview.scaffold,
-      forceReducedMotion: options.forceReducedMotion,
-    }),
-  }
-}
+export {
+  Badge,
+  Button,
+  Card,
+  Chip,
+  Countdown,
+  Dialog,
+  Dialogue,
+  IconButton,
+  Kbd,
+  LockPlate,
+  Meter,
+  Notice,
+  PlaygroundRoot,
+  Portrait,
+  ResultBanner,
+  SelectList,
+  SpecimenEmbed,
+  Spinner,
+  Stat,
+  Tabs,
+  TextField,
+  Toggle,
+  Tooltip,
+  Tray,
+} from './components/index'
+export type {
+  BadgeProps,
+  BadgeTone,
+  ButtonProps,
+  ButtonSize,
+  ButtonVariant,
+  CardProps,
+  CardVariant,
+  ChipProps,
+  CountdownProps,
+  DialogProps,
+  DialogueProps,
+  IconButtonProps,
+  KbdProps,
+  LockPlateProps,
+  MeterProps,
+  MeterVariant,
+  NoticeProps,
+  NoticeTone,
+  PlaygroundRootProps,
+  PlaygroundTheme,
+  PortraitProps,
+  ResultBannerProps,
+  ResultTone,
+  SelectListOption,
+  SelectListProps,
+  SpecimenEmbedProps,
+  SpinnerProps,
+  StatProps,
+  StatTone,
+  TabItem,
+  TabsProps,
+  TextFieldProps,
+  ToggleProps,
+  TooltipProps,
+  TrayProps,
+} from './components/index'

@@ -22,3 +22,7 @@ Every new specimen CSS must include **both** triggers:
 ```
 
 Keep the static effect visible when motion stops. Playground starter seed already satisfies this — preserve it on export.
+
+## UI kit
+
+`src/package/styles.css` uses the same two triggers for component motion. Do not leave a kit animation running when either one matches.

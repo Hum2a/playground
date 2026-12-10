@@ -24,7 +24,8 @@
     "deploy:prod": "npm run build && wrangler pages deploy",
     "build:package": "vite build --config vite.package.config.ts && tsc -p tsconfig.package.json && node scripts/finalize-package-types.mjs",
     "pack:package": "npm run build:package && npm pack ./packages/playground",
-    "test:package": "npm run build:package && node scripts/test-package.mjs"
+    "test:package": "npm run build:package && node scripts/test-package.mjs",
+    "dev:showcase": "vite --config examples/showcase/vite.config.ts"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",

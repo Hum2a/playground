@@ -4,6 +4,7 @@ Site and repository notes. Package releases are recorded in [packages/playground
 
 ## Unreleased
 
+- `@hum2a/playground` 0.2.0 adds React components and `@hum2a/playground/styles.css`. This repository change does not publish to npm.
 - The repository and `@hum2a/playground` are MIT, copyright Humza Butt, 2026.
 - Production deploys run on push to `master`.
 - Chrome supports light and dark, a real 404, About, and a phone catalogue that reaches a plate on the first screen.

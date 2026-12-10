@@ -1,5 +1,6 @@
-import { globSync } from 'node:fs'
+import { readFileSync, writeFileSync, globSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
+import react from '@vitejs/plugin-react'
 import { defineConfig, normalizePath } from 'vite'
 import { specimenOrder } from './src/specimens/registry/order.ts'
 
@@ -13,7 +14,10 @@ for (const path of globSync('src/specimens/library/*/*/entry.ts')) {
 }
 
 const prefix = 'playground-specimen:'
-const entries: Record<string, string> = { index: resolve('src/package/index.ts') }
+const entries: Record<string, string> = {
+  index: resolve('src/package/index.ts'),
+  specimens: resolve('src/package/specimens.ts'),
+}
 for (const slug of specimenOrder) {
   if (!entryPaths.has(slug)) throw new Error(`No npm specimen entry for ${slug}`)
   entries[`specimens/${slug}`] = prefix + slug
@@ -22,7 +26,19 @@ for (const slug of specimenOrder) {
 // Separate from the Cloudflare Pages build. No HTML app or public media goes into npm.
 export default defineConfig({
   publicDir: false,
-  plugins: [{
+  plugins: [
+    react({ jsxRuntime: 'automatic' }),
+    {
+      name: 'playground-package-styles',
+      generateBundle() {
+        const source = readFileSync(resolve('src/package/styles.css'), 'utf8')
+        // Package-root file so CSS @import resolvers that look up the path
+        // (Tailwind v4) find it, not only Node's exports map.
+        writeFileSync(resolve('packages/playground/styles.css'), source)
+        this.emitFile({ type: 'asset', fileName: 'styles.css', source })
+      },
+    },
+    {
     name: 'playground-specimen-entries',
     resolveId(id) {
       if (id.startsWith(prefix)) return '\0' + id
@@ -47,6 +63,7 @@ export default defineConfig({
     reportCompressedSize: false,
     rolldownOptions: {
       input: entries,
+      external: [/^react($|\/)/, /^react-dom($|\/)/],
       output: { chunkFileNames: 'chunks/[name]-[hash].js' },
     },
   },

@@ -68,11 +68,26 @@ Light and dark follow the system until you choose. The choice is stored in this 
 
 ## npm usage
 
-The library is ESM, has no runtime dependencies, and does not ship the editor or React. It is not on the registry until the first publish. Until then, build a tarball with `npm run pack:package`.
+The library is ESM. React and react-dom are peer dependencies of the component kit and are not bundled. Catalogue data is also available from `@hum2a/playground/specimens` without importing React. Build a tarball with `npm run pack:package` to try a version that is not published yet.
 
 ```bash
 npm install @hum2a/playground
 ```
+
+```tsx
+import { Button, Card } from '@hum2a/playground'
+import '@hum2a/playground/styles.css'
+
+export function Panel() {
+  return (
+    <Card title="Party">
+      <Button variant="charge">Charge</Button>
+    </Card>
+  )
+}
+```
+
+With Tailwind v4, import the stylesheet after Tailwind. Without Tailwind, the same CSS file is enough. See the package README.
 
 ```ts
 import { getSpecimen, resolvePayload, specimens } from '@hum2a/playground'
@@ -98,7 +113,7 @@ Keep specimen previews in an iframe with `sandbox="allow-scripts"` only. The pac
 | [docs/README.md](./docs/README.md) | Map of the docs folder |
 | [docs/releasing.md](./docs/releasing.md) | Versioning, trusted publishing, secrets |
 
-The public API is unchanged in `0.1.0`. Publishing is a separate workflow and does not run from this README.
+The package version in this repo is `0.2.0`. Publishing is a separate workflow and does not run from this README.
 
 ## Specimens
 

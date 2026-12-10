@@ -7,5 +7,5 @@
     "rootDir": "src",
     "outDir": "packages/playground/dist/types"
   },
-  "include": ["src/package/*.ts"]
+  "include": ["src/package/**/*.ts", "src/package/**/*.tsx"]
 }

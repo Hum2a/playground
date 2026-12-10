@@ -241,10 +241,10 @@ export function PackageDocs() {
           </h1>
 
           <p className="docs-hero__lead">
-            Portable HTML, CSS, and JavaScript UI specimens from the Specimen Archive.
-            Browse catalogue metadata synchronously, load original source payloads on demand,
-            or generate sandboxed iframe props — with zero runtime dependencies and no React
-            or global stylesheet required.
+            Portable UI specimens and a React component kit from the Specimen Archive.
+            Import components from the package root and the stylesheet once.
+            Catalogue lookup and sandboxed iframe props stay on the root and on the
+            specimens entry, which does not import React.
           </p>
 
           {/* Package manager install bar */}
@@ -291,7 +291,7 @@ export function PackageDocs() {
             </div>
             <div className="docs-facts__item">
               <dt className="mono-label">Runtime deps</dt>
-              <dd>None (0)</dd>
+              <dd>React peers for components</dd>
             </div>
             <div className="docs-facts__item">
               <dt className="mono-label">Module format</dt>

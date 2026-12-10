@@ -1,24 +1,58 @@
 # @hum2a/playground
 
-Portable UI and motion specimens from the [Specimen Archive](https://playground.humza.website). Install the package to browse metadata, load a specimen's original HTML/CSS/JS, or embed it in an iframe. It has no runtime dependencies and does not bundle the archive site, its editor, or React.
+Humza's UI kit, plus the portable specimens from the [Specimen Archive](https://playground.humza.website). Install it in a React, Vite, or Next app and import real components, or keep using the catalogue data and sandboxed iframes.
 
 - [Coding agent quickstart](llms.txt)
 - [API reference](docs/api.md)
-- [Integration recipes and copyable agent prompt](docs/recipes.md)
+- [Integration recipes](docs/recipes.md)
 
-The docs ship in the tarball. In an npm install, point your coding agent at `node_modules/@hum2a/playground/llms.txt` to start with the docs for the exact installed version. Read this as a file, not as a JavaScript import.
+The docs ship in the tarball. Point a coding agent at `node_modules/@hum2a/playground/llms.txt` and read it as a file, not as a JavaScript import.
 
 ## Install
-
-After the first public release:
 
 ```bash
 npm install @hum2a/playground
 ```
 
-Before release, build a tarball from the repository with `npm run pack:package`, then run `npm install /path/to/hum2a-playground-0.1.0.tgz` in your app.
+React 18 or 19 and `react-dom` are peer dependencies. This package does not bundle them. Before a release is on npm, build a tarball with `npm run pack:package` in the archive repo and install that file.
 
-## Find and load a specimen
+## Components
+
+```tsx
+import { Button, Card, Dialogue, Meter } from '@hum2a/playground'
+import '@hum2a/playground/styles.css'
+
+export function Party() {
+  return (
+    <Card title="Party" eyebrow="Slot 01" variant="ticket">
+      <Dialogue speaker="Guide">Hold the line.</Dialogue>
+      <Meter label="HP" value={40} max={100} variant="health" />
+      <Button variant="charge">Charge</Button>
+    </Card>
+  )
+}
+```
+
+Import the stylesheet once. Class names start with `pg-`. The default theme is dark. Wrap with `PlaygroundRoot` for `theme="light"` or `forceReducedMotion`.
+
+### Tailwind v4
+
+The stylesheet is written in `@layer components`, so utilities can override a component and the rules still beat Tailwind preflight. Import the kit **after** Tailwind:
+
+```css
+@import "tailwindcss";
+@import "@hum2a/playground/styles.css";
+```
+
+### Without Tailwind
+
+Import `@hum2a/playground/styles.css` from JavaScript, or `@import "@hum2a/playground/styles.css"` from your own CSS. No Tailwind package is required. Avoid unlayered element selectors (`button { background: … }`) if they fight the kit; component rules are layered so unlayered CSS wins.
+
+`sideEffects` is set for CSS only, so JavaScript exports can still be tree-shaken when a bundler sees them as separate modules. The root entry includes the component kit and the catalogue metadata.
+
+## Catalogue data
+
+These exports are unchanged. They also live on `@hum2a/playground/specimens`, which does not import React. Use that subpath from Node scripts that only search the catalogue.
 
 ```ts
 import { getSpecimen, resolvePayload, specimens } from '@hum2a/playground'
@@ -26,66 +60,31 @@ import { getSpecimen, resolvePayload, specimens } from '@hum2a/playground'
 const specimen = getSpecimen('SPX-2950') // or 'blink-selection'
 if (specimen) {
   const { files, spec, contract } = await resolvePayload(specimen)
-  // files.html, files.css and optional files.js are standalone source strings.
-  // spec is Markdown. contract contains the specimen's integration metadata.
 }
 ```
 
-- `specimens`: the catalogue in display order. Inspect properties such as `title`, `facets` and `inspiredBy` to filter without loading payloads.
+```ts
+import { specimens } from '@hum2a/playground/specimens'
+```
 
-  ```ts
-  import { specimens } from '@hum2a/playground'
-
-  const loops = specimens.filter((specimen) => specimen.facets.kind === 'loop')
-  ```
-
-- `getSpecimen(idOrRef)`: look up a slug or a case-insensitive SPX reference; returns `undefined` for an unknown value.
-- `resolvePayload(specimen)`: load the original files, spec, contract and any payload-specific scaffold. `resolveSpecimen(specimen)` combines the metadata and payload.
-- `getSpecimenFrameProps(idOrRef, options?)`: load a specimen and return iframe attributes. Unknown IDs return `undefined`. Pass `{ forceReducedMotion: true }` to also enable the archive's reduced-motion override. Supported motion behavior varies by specimen.
-
-The package is ESM-only and includes TypeScript types. HTML/CSS/JS payloads load on demand; the initial import contains catalogue metadata. Specimen JavaScript is returned as source and only executes if you render it. Keep specimen CSS out of your host page unless you deliberately adapt it.
-
-When you already know the specimen slug, import it directly to avoid including the catalogue metadata:
+- `specimens`: catalogue metadata in display order.
+- `getSpecimen(idOrRef)`: slug or case-insensitive SPX reference. Unknown values return `undefined`.
+- `resolvePayload(specimen)` / `resolveSpecimen(specimen)`: original files, spec, and contract.
+- `getSpecimenFrameProps(idOrRef, options?)`: iframe attributes. `{ forceReducedMotion: true }` enables the archive override.
+- `@hum2a/playground/specimens/<slug>`: one specimen, without the full catalogue. Slugs only, not SPX references.
 
 ```ts
 import blink from '@hum2a/playground/specimens/blink-selection'
-
-const { files } = await blink.loadPayload()
 ```
 
-Subpaths use exact slugs, not SPX references.
+`SpecimenEmbed` is the React wrapper around the same sandboxed frame. Keep `sandbox` at `allow-scripts` only. Do not add `allow-same-origin`. Do not paste specimen CSS into the host page; the component kit is the supported way to build native UI.
 
-## Embed a specimen
+The root import needs React even if you only call `getSpecimen`, because the component modules are on that entry. Data-only callers should use `@hum2a/playground/specimens`.
 
-In React (no package-specific component or stylesheet needed):
+## Reduced motion and accessibility
 
-```tsx
-import { getSpecimenFrameProps } from '@hum2a/playground'
-
-// Load this once in your route, server render, or a client effect.
-const preview = await getSpecimenFrameProps('SPX-2950')
-const example = preview ? <iframe {...preview} loading="lazy" /> : null
-```
-
-In the browser without React:
-
-```js
-import { getSpecimenFrameProps } from '@hum2a/playground'
-
-const preview = await getSpecimenFrameProps('SPX-2950')
-if (preview) {
-  const frame = document.createElement('iframe')
-  frame.setAttribute('sandbox', preview.sandbox)
-  frame.title = preview.title
-  frame.width = String(preview.width)
-  frame.height = String(preview.height)
-  frame.srcdoc = preview.srcDoc
-  document.body.append(frame)
-}
-```
-
-Keep the sandbox at `allow-scripts` only. Don't add `allow-same-origin` or render specimen HTML and scripts directly into your app DOM. Only embed trusted specimens. Site CSP and Trusted Types settings may restrict inline scripts or assigning `srcdoc`; don't loosen your app's policy just to show a demo.
+Kit motion stops under `prefers-reduced-motion: reduce` and under `[data-force-reduced-motion="true"]` (set by `PlaygroundRoot`). Buttons, tabs, switches, dialogs, meters, and fields are keyboard accessible and expose names or values in text, not colour alone.
 
 ## License
 
-[MIT](https://github.com/Hum2a/playground/blob/master/LICENSE), copyright Humza Butt, 2026. Franchise names identify inspirations; they don't imply affiliation or grant rights to third-party material.
+[MIT](https://github.com/Hum2a/playground/blob/master/LICENSE), copyright Humza Butt, 2026. Franchise names on specimens identify inspirations. They do not imply affiliation or grant rights to third-party material.

@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules/
 dist/
 dist-ssr/
+# Written by the package build from src/package/styles.css
+packages/playground/styles.css
 coverage/
 .vite/
 *.tsbuildinfo

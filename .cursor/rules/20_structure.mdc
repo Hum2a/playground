@@ -20,6 +20,7 @@ src/
       shards/<franchise>.ts  # explicit imports per franchise
       assemble.ts            # merges shards → specimens + Maps
     library/<franchise>/<id>/  # demo files (entry, payload, …)
+  package/      npm entry, React kit, styles.css (not archive chrome)
   styles/       tokens.css, base.css
 docs/           design-spec.md, ideation/, catalogue/
 public/         _redirects, _headers, favicon

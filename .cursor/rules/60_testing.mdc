@@ -8,6 +8,7 @@ alwaysApply: false
 
 ## Vitest
 
+- UI kit: render tests in `src/package/components.test.tsx` (roles, keyboard). Packed `styles.css` reduced-motion rules are checked in `test:package`.
 - `composeSrcDoc`: CSS fidelity, force attribute, no over-escaping
 - `buildPrompt`: no “playground”, fence escalation, RM clause, snapshot SPX-001
 - Prefer `demo.style.txt?raw` in specimen imports (see `30_specimens`)

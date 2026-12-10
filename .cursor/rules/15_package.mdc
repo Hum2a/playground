@@ -1,0 +1,20 @@
+---
+description: npm package UI kit and catalogue exports
+globs:
+  - src/package/**
+  - packages/playground/**
+  - vite.package.config.ts
+  - scripts/test-package.mjs
+---
+
+# @hum2a/playground
+
+Source lives in `src/package/`. The archive site does not import these components into chrome.
+
+- Components are React. `react` and `react-dom` are peer dependencies and must stay external in `vite.package.config.ts`.
+- Styles are `src/package/styles.css`, copied to `packages/playground/styles.css` on build (gitignored) and shipped as `@hum2a/playground/styles.css`. The export includes the `style` condition so Tailwind v4 can load it. Rules live in `@layer components`. Do not import that file from archive chrome.
+- `src/package/specimens.ts` is the React-free data entry (`@hum2a/playground/specimens`). Do not import React from it.
+- Root exports components and the catalogue. Per-slug `./specimens/*` entries stay metadata-only.
+- Kit CSS keeps both reduced-motion triggers (`prefers-reduced-motion` and `data-force-reduced-motion`).
+- Public API docs: `packages/playground/README.md`, `llms.txt`, `docs/api.md`, `docs/recipes.md`, and `src/docs/packageApiData.ts` stay in sync.
+- Do not `npm publish` from an agent task.
