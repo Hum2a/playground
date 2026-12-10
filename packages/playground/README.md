@@ -77,7 +77,30 @@ import { specimens } from '@hum2a/playground/specimens'
 import blink from '@hum2a/playground/specimens/blink-selection'
 ```
 
-`SpecimenEmbed` is the React wrapper around the same sandboxed frame. Keep `sandbox` at `allow-scripts` only. Do not add `allow-same-origin`. Do not paste specimen CSS into the host page; the component kit is the supported way to build native UI.
+`SpecimenEmbed` is the React wrapper around the same sandboxed frame. Keep `sandbox` at `allow-scripts` only. Do not add `allow-same-origin`.
+
+## For coding agents
+
+Every specimen ships inside the package: metadata, source, spec, contract, the recreate prompt, and an adapt prompt. Nothing in that catalogue is hand-copied; the package build writes it from the registry.
+
+| Need | Where |
+| --- | --- |
+| Search (no source) | `catalog/index.json` or `listSpecimens` / `searchSpecimens` from `@hum2a/playground/catalog` |
+| One prompt and its source | `catalog/specimens/<slug>.md` or `getSpecimenPrompt(slug)` |
+| Structured source | `catalog/specimens/<slug>.json` or `getSpecimenSource(slug)` |
+| Listing | `llms-full.txt` |
+| Shell | `npx playground specimen search <text>` · `prompt <slug> --adapt` · `copy <slug> <dir>` |
+
+```js
+import { getSpecimenPrompt, searchSpecimens } from '@hum2a/playground/catalog'
+
+const [hit] = searchSpecimens('charge')
+const adapt = getSpecimenPrompt(hit.id, 'adapt')
+```
+
+`@hum2a/playground/catalog` does not import React and does not load every specimen to read one. The default prompt is the exact recreate text. Pass `'adapt'` to port the effect into the host app.
+
+Embed an original with `SpecimenEmbed` or `getSpecimenFrameProps` (`sandbox="allow-scripts"` only). For native UI, follow the adapt prompt and keep franchise branding out of the product. The React kit is the supported way to build new chrome; specimen CSS stays portable and is not edited to match a host.
 
 The root import needs React even if you only call `getSpecimen`, because the component modules are on that entry. Data-only callers should use `@hum2a/playground/specimens`.
 

@@ -42,16 +42,22 @@ try {
   assert(pack.files.some(({ path }) => path === 'styles.css'))
   assert(pack.files.some(({ path }) => path === 'dist/styles.css'))
   assert(pack.files.some(({ path }) => path === 'dist/types/package/index.d.ts'))
+  assert(pack.files.some(({ path }) => path === 'dist/types/package/catalog.d.ts'))
+  assert(pack.files.some(({ path }) => path === 'dist/catalog.js'))
+  assert(pack.files.some(({ path }) => path === 'catalog/index.json'))
+  assert(pack.files.some(({ path }) => path === 'bin/playground.mjs'))
   assert(pack.files.some(({ path }) => path.startsWith('dist/chunks/')))
-  const docs = ['README.md', 'llms.txt', 'docs/api.md', 'docs/recipes.md']
+  const docs = ['README.md', 'llms.txt', 'llms-full.txt', 'docs/api.md', 'docs/recipes.md']
   for (const doc of docs) {
     assert(pack.files.some(({ path }) => path === doc), `Missing package documentation: ${doc}`)
   }
-  assert(pack.files.every(({ path }) =>
-    [...docs, 'package.json', 'CHANGELOG.md', 'LICENSE', 'LICENSE.md', 'styles.css'].includes(path) ||
-    /^dist\/(?:index\.js|specimens\.js|styles\.css|(?:chunks|specimens)\/[\w-]+\.js|types\/.+\.d\.ts)$/.test(path),
-  ), 'Only built modules, types and package documentation should ship')
-  assert(pack.size < 8_000_000, 'Packed size exceeds 8 MB; review unusually large additions')
+  const allowed = (path) =>
+    [...docs, 'package.json', 'CHANGELOG.md', 'LICENSE', 'LICENSE.md', 'styles.css', 'bin/playground.mjs', 'catalog/index.json'].includes(path) ||
+    /^catalog\/specimens\/[a-z0-9-]+\.(json|md)$/.test(path) ||
+    /^dist\/(?:index\.js|specimens\.js|catalog\.js|styles\.css|(?:chunks|specimens)\/[\w.-]+\.js|types\/.+\.d\.ts)$/.test(path)
+  const unexpected = pack.files.map(({ path }) => path).filter((path) => !allowed(path))
+  assert.deepEqual(unexpected, [], 'Unexpected files in the package tarball')
+  assert(pack.size < 30_000_000, `Packed size ${pack.size} exceeds 30 MB`)
 
   const installed = join(temp, 'node_modules', '@hum2a', 'playground')
   const recipes = await readFile(join(installed, 'docs/recipes.md'), 'utf8')
@@ -67,9 +73,22 @@ try {
     [...recipes.matchAll(new RegExp('^```js ' + marker + '\\r?\\n([\\s\\S]*?)^```', 'gm'))]
       .map((match) => match[1])
   const nodeSnippets = snippets('node-smoke')
-  assert.equal(nodeSnippets.length, 2, 'Expected discovery and inspection recipes')
+  assert.equal(nodeSnippets.length, 3, 'Expected discovery, inspection, and catalogue prompt recipes')
   assert.match(run(['--input-type=module', '-e', nodeSnippets[0]]), /SPX-/)
   assert.match(run(['--input-type=module', '-e', nodeSnippets[1]]), /SPX-2950/)
+  assert.match(run(['--input-type=module', '-e', nodeSnippets[2]]), /SPX-/)
+  const cli = join(installed, 'bin/playground.mjs')
+  assert.match(run([cli, 'specimen', 'prompt', 'SPX-966']), /# Recreate: Ki Charge Meter/)
+  assert.match(run([cli, 'specimen', 'prompt', 'ki-charge-meter', '--adapt']), /# Adapt: Ki Charge Meter/)
+  assert.match(run([cli, 'specimen', 'search', 'ki charge']), /ki-charge-meter/)
+  const copied = join(temp, 'copied-specimen')
+  run([cli, 'specimen', 'copy', 'ki-charge-meter', copied])
+  assert.match(await readFile(join(copied, 'ADAPT.md'), 'utf8'), /# Adapt: Ki Charge Meter/)
+  assert.match(await readFile(join(copied, 'PROMPT.md'), 'utf8'), /# Recreate: Ki Charge Meter/)
+  assert.match(await readFile(join(copied, 'demo.html'), 'utf8'), /\S/)
+  const catalogJs = await readFile(join(installed, 'dist/catalog.js'))
+  assert.match(catalogJs.toString(), /node:fs/)
+  assert(catalogJs.length < 80_000, `catalog.js is ${catalogJs.length} bytes; it should not inline specimen source`)
   const browserSnippets = snippets('browser-smoke')
   assert.equal(browserSnippets.length, 1, 'Expected one standalone browser recipe')
 
@@ -106,6 +125,10 @@ try {
     import { getSpecimen, resolvePayload, getSpecimenFrameProps } from '@hum2a/playground'
     import single from '@hum2a/playground/specimens/blink-selection'
     import type { Specimen, SpecimenFrameProps, SpecimenPayload } from '@hum2a/playground'
+    import { getSpecimenPrompt, searchSpecimens, type CatalogSummary } from '@hum2a/playground/catalog'
+    const hit: CatalogSummary | undefined = searchSpecimens('charge')[0]
+    const adapt: string | undefined = getSpecimenPrompt('SPX-966', 'adapt')
+    console.log(hit?.id, adapt)
     const singleSpecimen: Specimen = single
     await singleSpecimen.loadPayload()
     const specimen: Specimen | undefined = getSpecimen('blink-selection')
@@ -266,7 +289,7 @@ try {
   await twPage.close()
   await new Promise((resolve) => twServer.httpServer.close(resolve))
 
-  console.log(`Verified npm tarball (${Math.round(pack.size / 1024)} KiB), TypeScript imports, packaged documentation, Node, Chromium, and Vite apps with and without Tailwind.`)
+  console.log(`Verified npm tarball (${Math.round(pack.size / 1024)} KiB), TypeScript imports, catalogue prompts, CLI, packaged documentation, Node, Chromium, and Vite apps with and without Tailwind.`)
 } finally {
   try {
     await browser?.close()

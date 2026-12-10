@@ -45,6 +45,11 @@ test('/docs renders every npm package import and interactive subpath explorer', 
     ).toBeVisible()
   }
 
+  await page.getByRole('button', { name: /^Subpath \(/ }).click()
+  await expect(
+    page.locator('.docs-index-list').getByRole('link', { name: 'getSpecimenPrompt', exact: true }),
+  ).toBeVisible()
+
   // Filter index by types
   await page.getByRole('button', { name: /^Types \(/ }).click()
   await expect(

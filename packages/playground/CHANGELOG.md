@@ -2,6 +2,9 @@
 
 ## 0.2.0
 
+- The package ships the whole specimen catalogue for humans and coding agents: `catalog/index.json`, `catalog/specimens/<slug>.json`, `catalog/specimens/<slug>.md`, and `llms-full.txt`, generated from the registry at build time. Each record includes metadata, source, spec, contract, dependencies, the recreate prompt, and an adapt prompt.
+- `@hum2a/playground/catalog` is a React-free Node API: `listSpecimens`, `searchSpecimens`, `getCatalogSpecimen`, `getSpecimenRecord`, `getSpecimenPrompt`, `getSpecimenSource`, `readCatalogIndex`. One specimen read does not load the rest. Per-slug `@hum2a/playground/specimens/<slug>` is unchanged.
+- CLI: `playground specimen list|search|show|prompt|source|copy`.
 - React components for games and apps: Button, IconButton, Card, Badge, Meter, Stat, Dialogue, SelectList, Tabs, TextField, Toggle, Notice, Dialog, ResultBanner, Countdown, Chip, Kbd, Spinner, Tooltip, LockPlate, Portrait, Tray, PlaygroundRoot, and SpecimenEmbed. Props and variants are typed.
 - React and react-dom are peer dependencies and are not bundled. The package stays ESM, with declarations and an exports map.
 - Styles ship as `@hum2a/playground/styles.css` (`sideEffects` covers CSS). The file uses `@layer components`, so import it on its own or after Tailwind v4.

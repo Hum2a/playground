@@ -19,7 +19,7 @@ The Cloudflare Pages project is `playground`. `wrangler.toml` also records `play
 - Detail page with a live preview, playback controls, and Spec / Markup / Styles / Contract / Prompt.
 - Playground for HTML, CSS, and JS, with local drafts, a share link, and a zip export.
 - Reduced motion: previews stay still until Play, and chrome transitions drop out.
-- npm package `@hum2a/playground` for the same registry, without the site or React.
+- npm package `@hum2a/playground`: React kit, catalogue data, and every specimen’s source and prompts.
 
 ## Screenshots
 
@@ -102,6 +102,8 @@ const loops = specimens.filter((entry) => entry.facets.kind === 'loop')
 ```
 
 Keep specimen previews in an iframe with `sandbox="allow-scripts"` only. The package README has the embed snippet.
+
+Coding agents in a consumer repo should read `node_modules/@hum2a/playground/llms.txt`, search `catalog/index.json`, and open `catalog/specimens/<slug>.md` for that specimen’s adapt prompt and source. `@hum2a/playground/catalog` exposes `searchSpecimens` and `getSpecimenPrompt` without React. `npx playground specimen prompt <slug> --adapt` prints the same prompt.
 
 | Doc | Who it is for |
 | --- | --- |

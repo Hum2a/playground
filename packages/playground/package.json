@@ -36,6 +36,9 @@
     "react-dom": ">=18"
   },
   "types": "./dist/types/package/index.d.ts",
+  "bin": {
+    "playground": "./bin/playground.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/types/package/index.d.ts",
@@ -53,9 +56,16 @@
     "./specimens/*": {
       "types": "./dist/types/package/specimen.d.ts",
       "import": "./dist/specimens/*.js"
-    }
+    },
+    "./catalog": {
+      "types": "./dist/types/package/catalog.d.ts",
+      "import": "./dist/catalog.js"
+    },
+    "./catalog/index.json": "./catalog/index.json",
+    "./catalog/specimens/*": "./catalog/specimens/*",
+    "./llms-full.txt": "./llms-full.txt"
   },
-  "files": ["dist", "docs", "llms.txt", "styles.css"],
+  "files": ["dist", "docs", "llms.txt", "llms-full.txt", "styles.css", "catalog", "bin"],
   "sideEffects": ["**/*.css"],
   "publishConfig": {
     "access": "public"

@@ -75,6 +75,31 @@ Other types exported at the root and from `@hum2a/playground/specimens`: `Specim
 
 `files.html`, `files.css` and optional `files.js` are source strings. Some specimens have no JavaScript. The HTML may be a fragment intended for a scaffold, not an entire page. `spec` is Markdown; `contract` is typed as `unknown`. Inspect or narrow the contract per specimen rather than assuming one schema. Use the payload's optional `scaffold`, `integration` and `acceptance` when present; older entries can also have those notes in metadata (`preview.scaffold` for scaffolding). Keep the original source intact when embedding.
 
+## Catalogue files and prompts
+
+`@hum2a/playground/catalog` is a Node API. It does not import React. Importing it does not load specimen source; each call reads `catalog/index.json` or one file under `catalog/specimens/`.
+
+| Import | Returns | Use it for |
+| --- | --- | --- |
+| `readCatalogIndex()` | `{ name, version, description, specimens }` | The search index, in catalogue order. |
+| `listSpecimens(query?)` | `CatalogSummary[]` | Filter by `text`, `tag`, `kind`, `tech`, `scope`, `intensity`, `franchise`, or `work`. |
+| `searchSpecimens(text)` | `CatalogSummary[]` | Case-insensitive text search. |
+| `getCatalogSpecimen(idOrRef)` | `CatalogSummary \| undefined` | One summary by slug or SPX reference. |
+| `getSpecimenRecord(idOrRef)` | `CatalogRecord \| undefined` | Metadata, `files`, `spec`, `contract`, `integration`, `acceptance`, and `prompts`. |
+| `getSpecimenPrompt(idOrRef, mode?)` | `string \| undefined` | `full` (default, exact recreate), `adapt`, `code`, or `contract`. |
+| `getSpecimenSource(idOrRef)` | `SpecimenSource \| undefined` | HTML, CSS, optional JS, spec, contract, and usage notes. |
+
+There is no separate stored “authoring prompt” in the repo. `prompts.full` is the recreate prompt the archive builds from the specimen (`buildPrompt`). `prompts.adapt` is the port-into-this-codebase prompt. `spec` is the design note. `contract` is the machine-readable contract. `deps` is `'none'` or a list of specimen-level hints, not npm packages. Category in this catalogue is `facets.kind` plus optional `inspiredBy.franchise` and `inspiredBy.works`.
+
+Plain files, for an agent that does not execute the package:
+
+- `catalog/index.json`
+- `catalog/specimens/<slug>.json`
+- `catalog/specimens/<slug>.md` (adapt prompt, then the recreate prompt)
+- `llms-full.txt` (one line per specimen, no source)
+
+`@hum2a/playground/specimens/<slug>` stays the cheap metadata module. It does not inline the prompt file. The CLI is `playground specimen list|search|show|prompt|source|copy`.
+
 ## Preview
 
 The preview helper returns `{ title, sandbox, srcDoc, width, height }`. The sandbox value is always `'allow-scripts'`. Use the provided title and keep isolation intact. The dimensions are defaults, not a promise that every artifact will fit an arbitrary container. Pass `{ forceReducedMotion: true }` to set the archive's reduced-motion override for specimens that honor it. The helper does not execute scripts until a browser renders the resulting document.

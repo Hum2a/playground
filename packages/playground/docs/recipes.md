@@ -102,8 +102,23 @@ With Tailwind v4, skip the JavaScript CSS import and put both imports in your gl
 
 Check keyboard focus, a narrow viewport, and `prefers-reduced-motion`. `PlaygroundRoot` with `forceReducedMotion` sets `data-force-reduced-motion="true"`.
 
-## 5. Give a coding agent a concrete task
+## 5. Read one specimen’s prompt without loading the catalogue
+
+Save as `prompt.mjs` and run `node prompt.mjs`. This uses `@hum2a/playground/catalog`, which does not import React. `getSpecimenPrompt` reads that specimen’s file only.
+
+```js node-smoke
+import { getSpecimenPrompt, searchSpecimens } from '@hum2a/playground/catalog'
+
+const [hit] = searchSpecimens('charge meter')
+const prompt = getSpecimenPrompt(hit.id, 'adapt')
+console.log(hit.ref, hit.id)
+console.log(prompt.slice(0, 80))
+```
+
+The same text is on disk at `node_modules/@hum2a/playground/catalog/specimens/<slug>.md` (adapt prompt, then the exact recreate prompt) and `.json` (metadata, `files`, `spec`, `contract`, `prompts`). Search `catalog/index.json` before opening a specimen file. From a shell: `npx playground specimen search charge` and `npx playground specimen prompt <slug> --adapt`.
+
+## 6. Give a coding agent a concrete task
 
 Replace the bracketed parts with your app's actual surface and constraints. Reference the docs in the installed package when they differ from this repository.
 
-> Use `@hum2a/playground` as a reference for **[interaction or screen]** in **[existing app/framework]**. Read the package's `llms.txt` and API reference. Find at most three real specimens from the installed catalogue and report their exact slugs and SPX references. Read the best candidate's spec, contract and acceptance notes. **[Embed it unchanged / adapt the behavior natively]**. For an embed, keep the original sandbox. For native UI, connect it to real app state, reuse the app's tokens and semantics, and preserve the behavior rather than copying franchise branding. Verify the working screen on mobile, with keyboard input, and with reduced motion. Say what you tested and what changed from the reference.
+> Use `@hum2a/playground` as a reference for **[interaction or screen]** in **[existing app/framework]**. Read `llms.txt`, then search `catalog/index.json` or call `searchSpecimens` from `@hum2a/playground/catalog`. Find at most three real specimens and report their exact slugs and SPX references. Read the best candidate’s `catalog/specimens/<slug>.md` (or `getSpecimenPrompt(slug, 'adapt')`) before editing. **[Embed it unchanged / adapt the behavior natively]**. For an embed, keep `sandbox="allow-scripts"` only. For native UI, connect it to real app state, reuse the app's tokens and semantics, and preserve the behavior rather than copying franchise branding. Verify the working screen on mobile, with keyboard input, and with reduced motion. Say what you tested and what changed from the reference.

@@ -532,6 +532,36 @@ export const ALL_IMPORT_INDEX: readonly ImportIndexEntry[] = [
       'Component stylesheet. Import it once after Tailwind v4, or on its own in an app that does not use Tailwind.',
     importStatement: `import '${PACKAGE_NAME}/styles.css'`,
   },
+  {
+    id: 'subpath-catalog',
+    symbol: 'getSpecimenPrompt',
+    from: `${PACKAGE_NAME}/catalog`,
+    category: 'subpath',
+    badge: 'function',
+    summary:
+      'React-free Node API for the bundled catalogue: listSpecimens, searchSpecimens, getCatalogSpecimen, getSpecimenRecord, getSpecimenPrompt, getSpecimenSource, and readCatalogIndex. Reading one specimen does not load the other records.',
+    importStatement: `import { getSpecimenPrompt, searchSpecimens } from '${PACKAGE_NAME}/catalog'`,
+  },
+  {
+    id: 'subpath-catalog-index',
+    symbol: 'catalog/index.json',
+    from: `${PACKAGE_NAME}/catalog/index.json`,
+    category: 'subpath',
+    badge: 'const',
+    summary:
+      'Search index shipped as a file: id, ref, title, blurb, tags, facets, inspiredBy, deps, and motion for every specimen. No HTML, CSS, or prompts.',
+    importStatement: `Read node_modules/${PACKAGE_NAME}/catalog/index.json`,
+  },
+  {
+    id: 'subpath-catalog-specimen',
+    symbol: 'catalog/specimens/<slug>',
+    from: `${PACKAGE_NAME}/catalog/specimens/<slug>`,
+    category: 'subpath',
+    badge: 'const',
+    summary:
+      'One specimen as JSON and Markdown: metadata, source, spec, contract, recreate prompt, and adapt prompt. Open specimens/<slug>.md or .json.',
+    importStatement: `Read node_modules/${PACKAGE_NAME}/catalog/specimens/ki-charge-meter.md`,
+  },
   ...TYPE_EXPORTS.map((item) => ({
     id: item.id,
     symbol: item.symbol,

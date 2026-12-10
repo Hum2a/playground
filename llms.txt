@@ -8,7 +8,7 @@ Use the installed package's llms.txt and docs when available: they match the ins
 
 ## Package documentation
 
-- [Agent quickstart](packages/playground/llms.txt): How consumer apps import components, styles, catalogue data, and sandboxed specimens.
+- [Agent quickstart](packages/playground/llms.txt): How consumer apps import components, styles, catalogue data, specimen prompts, and sandboxed specimens. The packed `llms-full.txt` lists every specimen.
 - [Install and quickstart](packages/playground/README.md): Registry and local tarball installation.
 - [API reference](packages/playground/docs/api.md): Exact exports, data shapes, facet values, and failure cases.
 - [Recipes](packages/playground/docs/recipes.md): Runnable discovery, browser, React, and extraction examples, plus a copyable prompt for coding agents.

@@ -17,6 +17,7 @@ const prefix = 'playground-specimen:'
 const entries: Record<string, string> = {
   index: resolve('src/package/index.ts'),
   specimens: resolve('src/package/specimens.ts'),
+  catalog: resolve('src/package/catalog.ts'),
 }
 for (const slug of specimenOrder) {
   if (!entryPaths.has(slug)) throw new Error(`No npm specimen entry for ${slug}`)
@@ -63,7 +64,7 @@ export default defineConfig({
     reportCompressedSize: false,
     rolldownOptions: {
       input: entries,
-      external: [/^react($|\/)/, /^react-dom($|\/)/],
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^node:/],
       output: { chunkFileNames: 'chunks/[name]-[hash].js' },
     },
   },
