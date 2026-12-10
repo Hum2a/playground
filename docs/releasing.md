@@ -14,7 +14,7 @@ Nothing in CI publishes. A publish runs only when a GitHub Release is published.
 | `feat:` | minor |
 | `feat!:` or `BREAKING CHANGE:` | major |
 
-The current package is `0.1.0` and has not been published. Review the first release pull request before merging it. Merging it creates a GitHub Release and a tag. That release triggers `.github/workflows/publish.yml`.
+The package version in git is `0.2.0`, set by hand in this release. After that pull request merges, create and publish the `0.2.0` GitHub Release and tag yourself. That release triggers `.github/workflows/publish.yml`. Do not publish from a feature pull request. release-please will treat `0.2.0` as already released and will not open a second bump for these commits.
 
 Site-only commits (chrome, docs, catalogue checklists) do not need a package bump. Record those in the root [CHANGELOG.md](../CHANGELOG.md). The package changelog is `packages/playground/CHANGELOG.md`, and release-please maintains it after the first release PR.
 

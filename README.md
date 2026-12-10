@@ -19,7 +19,7 @@ The Cloudflare Pages project is `playground`. `wrangler.toml` also records `play
 - Detail page with a live preview, playback controls, and Spec / Markup / Styles / Contract / Prompt.
 - Playground for HTML, CSS, and JS, with local drafts, a share link, and a zip export.
 - Reduced motion: previews stay still until Play, and chrome transitions drop out.
-- npm package `@hum2a/playground` for the same registry, without the site or React.
+- npm package `@hum2a/playground`: React kit, catalogue data, and every specimen’s source and prompts.
 
 ## Screenshots
 
@@ -68,11 +68,26 @@ Light and dark follow the system until you choose. The choice is stored in this 
 
 ## npm usage
 
-The library is ESM, has no runtime dependencies, and does not ship the editor or React. It is not on the registry until the first publish. Until then, build a tarball with `npm run pack:package`.
+The library is ESM. React and react-dom are peer dependencies of the component kit and are not bundled. Catalogue data is also available from `@hum2a/playground/specimens` without importing React. Build a tarball with `npm run pack:package` to try a version that is not published yet.
 
 ```bash
 npm install @hum2a/playground
 ```
+
+```tsx
+import { Button, Card } from '@hum2a/playground'
+import '@hum2a/playground/styles.css'
+
+export function Panel() {
+  return (
+    <Card title="Party">
+      <Button variant="charge">Charge</Button>
+    </Card>
+  )
+}
+```
+
+With Tailwind v4, import the stylesheet after Tailwind. Without Tailwind, the same CSS file is enough. See the package README.
 
 ```ts
 import { getSpecimen, resolvePayload, specimens } from '@hum2a/playground'
@@ -88,6 +103,8 @@ const loops = specimens.filter((entry) => entry.facets.kind === 'loop')
 
 Keep specimen previews in an iframe with `sandbox="allow-scripts"` only. The package README has the embed snippet.
 
+Coding agents in a consumer repo should read `node_modules/@hum2a/playground/llms.txt`, search `catalog/index.json`, and open `catalog/specimens/<slug>.md` for that specimen’s adapt prompt and source. `@hum2a/playground/catalog` exposes `searchSpecimens` and `getSpecimenPrompt` without React. `npx playground specimen prompt <slug> --adapt` prints the same prompt.
+
 | Doc | Who it is for |
 | --- | --- |
 | [packages/playground/README.md](./packages/playground/README.md) | Install, lookup, embed |
@@ -98,7 +115,7 @@ Keep specimen previews in an iframe with `sandbox="allow-scripts"` only. The pac
 | [docs/README.md](./docs/README.md) | Map of the docs folder |
 | [docs/releasing.md](./docs/releasing.md) | Versioning, trusted publishing, secrets |
 
-The public API is unchanged in `0.1.0`. Publishing is a separate workflow and does not run from this README.
+The package version in this repo is `0.2.0`. Publishing is a separate workflow and does not run from this README.
 
 ## Specimens
 

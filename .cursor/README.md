@@ -10,6 +10,7 @@ detail here. Deeper product text lives in `docs/design-spec.md`.
 | --- | --- |
 | `00_core.mdc` | Always — product invariants |
 | `10_stack.mdc` | Always — stack and tooling |
+| `15_package.mdc` | `src/package/**`, `packages/playground/**` — npm kit and catalogue exports |
 | `20_structure.mdc` | Always — folder map and sharded registry |
 | `30_specimens.mdc` | `src/specimens/**` |
 | `35_taxonomy.mdc` | `src/specimens/**` — facets, tags, inspiration directory |

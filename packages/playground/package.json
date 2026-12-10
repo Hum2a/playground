@@ -1,7 +1,7 @@
 {
   "name": "@hum2a/playground",
-  "version": "0.1.0",
-  "description": "Portable HTML, CSS, and JavaScript UI specimens from the Specimen Archive.",
+  "version": "0.2.0",
+  "description": "Humza's React UI kit and portable specimen catalogue from the Specimen Archive.",
   "type": "module",
   "license": "MIT",
   "author": "Humza Butt",
@@ -14,6 +14,9 @@
   "bugs": "https://github.com/Hum2a/playground/issues",
   "keywords": [
     "ui",
+    "react",
+    "components",
+    "design-system",
     "motion",
     "animation",
     "css",
@@ -23,25 +26,47 @@
     "catalogue",
     "iframe",
     "sandbox",
-    "reduced-motion",
-    "design-system"
+    "reduced-motion"
   ],
   "engines": {
     "node": ">=22.12"
   },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
   "types": "./dist/types/package/index.d.ts",
+  "bin": {
+    "playground": "./bin/playground.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/types/package/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./styles.css": {
+      "style": "./styles.css",
+      "import": "./styles.css",
+      "default": "./styles.css"
+    },
+    "./specimens": {
+      "types": "./dist/types/package/specimens.d.ts",
+      "import": "./dist/specimens.js"
+    },
     "./specimens/*": {
       "types": "./dist/types/package/specimen.d.ts",
       "import": "./dist/specimens/*.js"
-    }
+    },
+    "./catalog": {
+      "types": "./dist/types/package/catalog.d.ts",
+      "import": "./dist/catalog.js"
+    },
+    "./catalog/index.json": "./catalog/index.json",
+    "./catalog/specimens/*": "./catalog/specimens/*",
+    "./llms-full.txt": "./llms-full.txt"
   },
-  "files": ["dist", "docs", "llms.txt"],
-  "sideEffects": false,
+  "files": ["dist", "docs", "llms.txt", "llms-full.txt", "styles.css", "catalog", "bin"],
+  "sideEffects": ["**/*.css"],
   "publishConfig": {
     "access": "public"
   }

@@ -34,7 +34,7 @@ describe('packageApiData completeness', () => {
 
   it('includes all runtime exports, subpath export, and types in ALL_IMPORT_INDEX', () => {
     expect(ALL_IMPORT_INDEX).toHaveLength(
-      RUNTIME_EXPORTS.length + TYPE_EXPORTS.length + 1,
+      RUNTIME_EXPORTS.length + TYPE_EXPORTS.length + 6,
     )
     expect(ALL_IMPORT_INDEX.some((entry) => entry.category === 'subpath')).toBe(true)
   })

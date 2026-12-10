@@ -29,22 +29,29 @@ test('/docs renders every npm package import and interactive subpath explorer', 
   await page.getByRole('tab', { name: 'pnpm' }).click()
   await expect(page.getByText('pnpm add @hum2a/playground')).toBeVisible()
 
-  // Filter index by Runtime (5)
-  await page.getByRole('button', { name: 'Runtime (5)' }).click()
+  // Filter index by runtime exports
+  await page.getByRole('button', { name: /^Runtime \(/ }).click()
   for (const symbol of [
     'specimens',
     'getSpecimen',
     'resolvePayload',
     'resolveSpecimen',
     'getSpecimenFrameProps',
+    'Button',
+    'SpecimenEmbed',
   ]) {
     await expect(
       page.locator('.docs-index-list').getByRole('link', { name: symbol, exact: true }),
     ).toBeVisible()
   }
 
-  // Filter index by Types (14)
-  await page.getByRole('button', { name: 'Types (14)' }).click()
+  await page.getByRole('button', { name: /^Subpath \(/ }).click()
+  await expect(
+    page.locator('.docs-index-list').getByRole('link', { name: 'getSpecimenPrompt', exact: true }),
+  ).toBeVisible()
+
+  // Filter index by types
+  await page.getByRole('button', { name: /^Types \(/ }).click()
   await expect(
     page.locator('.docs-index-list').getByRole('link', { name: 'SpecimenFrameProps', exact: true }),
   ).toBeVisible()

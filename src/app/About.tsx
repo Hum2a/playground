@@ -44,8 +44,9 @@ export function About() {
         <h2 className="display about__heading">Package</h2>
         <p>
           The same registry ships as <code>@hum2a/playground</code>. It exposes
-          metadata, payload loaders, and sandboxed iframe props. It does not
-          include this site, the editor, or React.
+          React components, catalogue metadata, payload loaders, and sandboxed
+          iframe props. It does not include this site or the editor. Component
+          styles are a separate stylesheet. This page stays monochrome.
         </p>
         <pre className="about__code">
           <code>npm install @hum2a/playground</code>

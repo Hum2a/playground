@@ -241,10 +241,10 @@ export function PackageDocs() {
           </h1>
 
           <p className="docs-hero__lead">
-            Portable HTML, CSS, and JavaScript UI specimens from the Specimen Archive.
-            Browse catalogue metadata synchronously, load original source payloads on demand,
-            or generate sandboxed iframe props — with zero runtime dependencies and no React
-            or global stylesheet required.
+            Portable UI specimens and a React component kit from the Specimen Archive.
+            Import components from the package root and the stylesheet once.
+            Catalogue lookup and sandboxed iframe props stay on the root and on the
+            specimens entry, which does not import React.
           </p>
 
           {/* Package manager install bar */}
@@ -291,7 +291,7 @@ export function PackageDocs() {
             </div>
             <div className="docs-facts__item">
               <dt className="mono-label">Runtime deps</dt>
-              <dd>None (0)</dd>
+              <dd>React peers for components</dd>
             </div>
             <div className="docs-facts__item">
               <dt className="mono-label">Module format</dt>
@@ -398,7 +398,7 @@ export function PackageDocs() {
                     <CopyButton
                       text={entry.importStatement}
                       mode="text"
-                      label="Copy import"
+                      label={entry.copyLabel ?? 'Copy import'}
                     />
                   </div>
                 </div>
@@ -413,8 +413,9 @@ export function PackageDocs() {
             <p className="mono-label">Module resolution</p>
             <h2 className="display docs-section__title">Package entry points</h2>
             <p className="docs-section__desc">
-              <code>package.json</code> defines exactly two export paths. Do not import internal
-              files from <code>dist/</code> directly.
+              <code>package.json</code> exports the root, <code>./specimens</code>,{' '}
+              <code>./specimens/&lt;slug&gt;</code>, <code>./styles.css</code>, <code>./catalog</code>,
+              and the catalogue files. Do not import internal files from <code>dist/</code> directly.
             </p>
           </div>
 
@@ -425,9 +426,9 @@ export function PackageDocs() {
                 <span className="docs-badge">Root entry</span>
               </div>
               <p className="docs-card__desc">
-                Exports all 5 runtime helpers and all 14 TypeScript types. Loads catalogue
-                metadata only — specimen HTML, CSS, and JS payloads are code-split into on-demand
-                chunks.
+                Exports {RUNTIME_EXPORTS.length} runtime values and {TYPE_EXPORTS.length} TypeScript
+                types, including the UI kit and the catalogue helpers. Specimen HTML, CSS, and JS
+                payloads stay in on-demand chunks.
               </p>
               <CodeBlock
                 compact
@@ -473,7 +474,7 @@ const payload = await blink.loadPayload()`}
               Runtime exports
             </h2>
             <p className="docs-section__desc">
-              All five runtime symbols exported from the package root. Lookup misses return{' '}
+              All {RUNTIME_EXPORTS.length} runtime symbols exported from the package root. Catalogue lookup misses return{' '}
               <code>undefined</code>; dynamic payload import failures reject and should be handled
               at your loading boundary.
             </p>
@@ -555,6 +556,35 @@ const payload = await blink.loadPayload()`}
           </div>
         </section>
 
+        <section className="docs-section">
+          <div className="docs-section__head">
+            <p className="mono-label">Files and a Node API</p>
+            <h2 id="subpath-catalog" className="display docs-section__title">
+              Catalogue prompts
+            </h2>
+            <p className="docs-section__desc">
+              <code>{PACKAGE_NAME}/catalog</code> is React-free. <code>searchSpecimens</code>,{' '}
+              <code>getSpecimenPrompt</code>, and <code>getSpecimenSource</code> read the search
+              index and, for one specimen, that specimen’s JSON. They do not load the other records.
+            </p>
+          </div>
+          <h3 id="subpath-catalog-index" className="docs-api-card__symbol">
+            <code>catalog/index.json</code>
+          </h3>
+          <p className="docs-section__desc">
+            Search rows only: id, ref, title, blurb, tags, facets, inspiredBy, deps, and motion.
+            Path: <code>node_modules/{PACKAGE_NAME}/catalog/index.json</code>.
+          </p>
+          <h3 id="subpath-catalog-specimen" className="docs-api-card__symbol">
+            <code>catalog/specimens/&lt;slug&gt;</code>
+          </h3>
+          <p className="docs-section__desc">
+            <code>&lt;slug&gt;.json</code> is the full record. <code>&lt;slug&gt;.md</code> is the
+            adapt prompt followed by the recreate prompt. Example:{' '}
+            <code>node_modules/{PACKAGE_NAME}/catalog/specimens/ki-charge-meter.md</code>.
+          </p>
+        </section>
+
         {/* Section 4: Subpath Imports */}
         <section id="subpath-imports" className="docs-section">
           <div className="docs-section__head">
@@ -598,22 +628,7 @@ const payload = await blink.loadPayload()`}
             compact
             label="Import all types from root"
             language="ts"
-            code={`import type {
-  Specimen,
-  SpecimenPayload,
-  SpecimenResolved,
-  SpecimenFrameProps,
-  SpecimenFrameOptions,
-  FacetKey,
-  SpecimenFacets,
-  SpecimenKind,
-  SpecimenTech,
-  SpecimenScope,
-  SpecimenIntensity,
-  SpecimenInspiration,
-  InspirationFranchiseId,
-  InspirationWorkId,
-} from '${PACKAGE_NAME}'`}
+            code={`import type {\n${TYPE_EXPORTS.map((typeDoc) => `  ${typeDoc.symbol},`).join('\n')}\n} from '${PACKAGE_NAME}'`}
           />
 
           {TYPE_GROUPS.map((group) => {

@@ -1,3 +1,4 @@
+import { KIT_RUNTIME, KIT_TYPES } from './kitApiData'
 import { INSPIRATION_DIRECTORY, INSPIRATION_FRANCHISE_IDS } from '../specimens/inspiration'
 import {
   FACET_KEYS,
@@ -8,18 +9,28 @@ import {
 } from '../specimens/taxonomy'
 
 export const PACKAGE_NAME = '@hum2a/playground'
-export const PACKAGE_VERSION = '0.1.0'
+export const PACKAGE_VERSION = '0.2.0'
 
 export type ImportCategory = 'runtime' | 'subpath' | 'type'
+export type ImportBadge =
+  | 'const'
+  | 'function'
+  | 'async function'
+  | 'default'
+  | 'interface'
+  | 'type'
+  | 'stylesheet'
 
 export interface ImportIndexEntry {
   id: string
   symbol: string
   from: string
   category: ImportCategory
-  badge: 'const' | 'function' | 'async function' | 'default' | 'interface' | 'type'
+  badge: ImportBadge
   summary: string
   importStatement: string
+  /** Button label when the copied value is not an import. */
+  copyLabel?: string
 }
 
 export interface ParamDoc {
@@ -32,7 +43,7 @@ export interface ParamDoc {
 export interface RuntimeExportDoc {
   id: string
   symbol: string
-  badge: 'const' | 'function' | 'async function'
+  badge: ImportBadge
   from: string
   importStatement: string
   signature: string
@@ -54,7 +65,7 @@ export interface TypeFieldDoc {
 export interface TypeExportDoc {
   id: string
   symbol: string
-  group: 'core' | 'preview' | 'taxonomy' | 'inspiration'
+  group: 'core' | 'preview' | 'taxonomy' | 'inspiration' | 'kit'
   badge: 'interface' | 'type'
   importStatement: string
   summary: string
@@ -258,6 +269,7 @@ if (props) {
   document.body.append(frame)
 }`,
   },
+  ...KIT_RUNTIME,
 ]
 
 export const TYPE_EXPORTS: readonly TypeExportDoc[] = [
@@ -479,6 +491,7 @@ export const TYPE_EXPORTS: readonly TypeExportDoc[] = [
     definition: `export type InspirationWorkId =\n  | ${ALL_INSPIRATION_WORKS.map((id) => `'${id}'`).join('\n  | ')}`,
     values: ALL_INSPIRATION_WORKS,
   },
+  ...KIT_TYPES,
 ]
 
 export const ALL_IMPORT_INDEX: readonly ImportIndexEntry[] = [
@@ -500,6 +513,58 @@ export const ALL_IMPORT_INDEX: readonly ImportIndexEntry[] = [
     summary:
       'Direct per-slug metadata entry. Import a single known specimen without pulling in the full catalogue array.',
     importStatement: `import blink from '${PACKAGE_NAME}/specimens/blink-selection'`,
+  },
+  {
+    id: 'subpath-specimens',
+    symbol: 'specimens entry',
+    from: `${PACKAGE_NAME}/specimens`,
+    category: 'subpath',
+    badge: 'const',
+    summary:
+      'React-free catalogue API: getSpecimen, specimens, resolvePayload, resolveSpecimen, and getSpecimenFrameProps.',
+    importStatement: `import { getSpecimen, specimens } from '${PACKAGE_NAME}/specimens'`,
+  },
+  {
+    id: 'subpath-styles',
+    symbol: 'styles.css',
+    from: `${PACKAGE_NAME}/styles.css`,
+    category: 'subpath',
+    badge: 'stylesheet',
+    summary:
+      'Component stylesheet. Import it once after Tailwind v4, or on its own in an app that does not use Tailwind.',
+    importStatement: `import '${PACKAGE_NAME}/styles.css'`,
+  },
+  {
+    id: 'subpath-catalog',
+    symbol: 'getSpecimenPrompt',
+    from: `${PACKAGE_NAME}/catalog`,
+    category: 'subpath',
+    badge: 'function',
+    summary:
+      'React-free Node API for the bundled catalogue: listSpecimens, searchSpecimens, getCatalogSpecimen, getSpecimenRecord, getSpecimenPrompt, getSpecimenSource, and readCatalogIndex. Reading one specimen does not load the other records.',
+    importStatement: `import { getSpecimenPrompt, searchSpecimens } from '${PACKAGE_NAME}/catalog'`,
+  },
+  {
+    id: 'subpath-catalog-index',
+    symbol: 'catalog/index.json',
+    from: `${PACKAGE_NAME}/catalog/index.json`,
+    category: 'subpath',
+    badge: 'const',
+    summary:
+      'Search index shipped as a file: id, ref, title, blurb, tags, facets, inspiredBy, deps, and motion for every specimen. No HTML, CSS, or prompts.',
+    importStatement: `node_modules/${PACKAGE_NAME}/catalog/index.json`,
+    copyLabel: 'Copy path',
+  },
+  {
+    id: 'subpath-catalog-specimen',
+    symbol: 'catalog/specimens/<slug>',
+    from: `${PACKAGE_NAME}/catalog/specimens/<slug>`,
+    category: 'subpath',
+    badge: 'const',
+    summary:
+      'One specimen as JSON (metadata, source, spec, contract, and prompts) or Markdown (the adapt prompt and the recreate prompt, which include the source). Open specimens/<slug>.json or .md.',
+    importStatement: `node_modules/${PACKAGE_NAME}/catalog/specimens/ki-charge-meter.md`,
+    copyLabel: 'Copy path',
   },
   ...TYPE_EXPORTS.map((item) => ({
     id: item.id,
@@ -637,5 +702,10 @@ export const TYPE_GROUPS = [
     id: 'inspiration',
     label: 'Inspiration Lineage',
     description: 'Franchise and specific-work identifiers from the inspiration directory.',
+  },
+  {
+    id: 'kit',
+    label: 'UI kit',
+    description: 'Prop and variant types for the React components.',
   },
 ] as const
