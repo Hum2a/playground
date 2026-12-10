@@ -1,0 +1,29 @@
+---
+description: Every new component or specimen must ship for both the site and the @hum2a/playground npm package
+alwaysApply: true
+---
+
+# Site and package parity
+
+Whenever a **new UI component** or **new specimen** is added (or its public surface changes), wire it for **both** the website and the `@hum2a/playground` npm package in the same change — never only one.
+
+## New or updated UI component
+
+1. **Package (`@hum2a/playground`):**
+   - Implement in `src/package/components/` with `pg-*` classes and styles in `src/package/styles.css` (`@layer components`, honoring both `prefers-reduced-motion: reduce` and `data-force-reduced-motion="true"`).
+   - Export the component and all prop/variant types from `src/package/components/index.ts` and `src/package/index.ts`.
+   - Update `packages/playground/docs/api.md`, `packages/playground/docs/recipes.md`, and `packages/playground/llms.txt`.
+   - Add unit tests in `src/package/components.test.tsx`.
+2. **Site & showcase:**
+   - Document every new runtime export and type in `src/docs/kitApiData.ts` so it appears on the site's `/package` documentation route (enforced by `src/docs/packageApiData.test.ts`).
+   - Add an interactive usage example in `examples/showcase/App.tsx`.
+   - Keep archive chrome monochrome — never import kit CSS into archive chrome.
+
+## New or updated specimen
+
+1. **Site:**
+   - Place under `src/specimens/library/<franchise>/<id>/` (`entry.ts`, `payload.ts`, `demo.html`, `demo.css`, optional `demo.js`, `spec.md`, `contract.json`) and register in `src/specimens/registry/shards/<franchise>.ts` + `src/specimens/registry/order.ts` (prefer `npm run spec:ship`).
+   - Mark the matching checklist item `[x]` when applicable.
+2. **Package (`@hum2a/playground`):**
+   - `vite.package.config.ts` and `scripts/build-catalog.mjs` automatically emit `@hum2a/playground/specimens/<slug>` and `catalog/specimens/<slug>.{json,md}` from `registry/order.ts`.
+   - Ensure `entry.ts` exports a single specimen, `payload.ts` loads cleanly without browser-only globals at import time, and `npm run test:package` passes whenever package exports, styles, or specimen contracts change.

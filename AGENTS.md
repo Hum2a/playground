@@ -11,6 +11,10 @@ Contributors: [CONTRIBUTING.md](./CONTRIBUTING.md). Doc map: [docs/README.md](./
 
 For changes to the public npm API, update [the package API reference](packages/playground/docs/api.md), [recipes](packages/playground/docs/recipes.md) and [agent quickstart](packages/playground/llms.txt) together. Run `npm run test:package` to check the docs and examples against the installed tarball. The root [llms.txt](llms.txt) is the repository entry point; the package ships its own versioned copy.
 
+## Site and package parity
+
+Every new UI component or specimen must be built for **both** the site and `@hum2a/playground` in the same change (see `.cursor/rules/16_site-and-package-parity.mdc`): new kit components ship in `src/package/` + package docs + `src/docs/kitApiData.ts` + `examples/showcase/App.tsx`; new specimens register in `registry/order.ts` so both the archive site and the npm package catalogue build include them cleanly.
+
 ## UI kit for other repos
 
 `@hum2a/playground` is the default UI kit for Humza's React apps (Vite, Next, or any React 18/19 app).

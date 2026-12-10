@@ -22,6 +22,8 @@ Tokens live in `src/styles/tokens.css`. Specimens ignore these.
 | `--sheet-min` | `140px` → `120px` @120rem | Contact-sheet track floor |
 | `--detail-preview-col` | `22rem` → `28rem` @90rem → `32rem` @120rem | Detail sticky preview |
 
+Light (`html[data-theme="light"]`): ink `#F6F4EF`, panel `#FFFCF8`, rule `#DDD8CE`, pewter `#4E5663`, chalk `#14161C`, verdigris `#1D6B5E`. The stored choice is the `archive-theme` localStorage key. The applied value is `data-theme` on `documentElement`. Unset follows `prefers-color-scheme`.
+
 ## Type
 
 - Display: Archivo Variable, stretch ~125%, weight 700, `-0.02em`
@@ -30,7 +32,7 @@ Tokens live in `src/styles/tokens.css`. Specimens ignore these.
 
 ## Restraint
 
-- Hairlines: `1px solid var(--rule)` — no shadows on chrome
-- `border-radius: 2px` on `.plate` only; `0` elsewhere
-- Hover: rule-colour shift + focus ring only — chrome does not move
-- One accent, one use per viewport
+- Hairlines: `1px solid var(--rule)` — no drop shadows on chrome
+- `--radius-plate: 10px` on plates, preview frames, and code wells; `--radius-control: 6px` on controls
+- Hover: border/colour shift over `--motion-duration` (0ms under `prefers-reduced-motion`) — chrome does not travel
+- Verdigris is for focus, the active route, and copy confirmation. Not decorative, not a gradient

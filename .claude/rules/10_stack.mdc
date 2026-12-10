@@ -8,7 +8,7 @@ alwaysApply: true
 Do not deviate without flagging it.
 
 - **App:** React 19 + Vite + TypeScript, **npm** (not pnpm/yarn)
-- **Chrome CSS:** Vanilla CSS + custom properties in `src/styles/` — no Tailwind, no UI kit, no CSS-in-JS
+- **Chrome CSS:** Vanilla CSS + custom properties in `src/styles/` — no Tailwind, no third-party UI kit, no CSS-in-JS. `@hum2a/playground` is the kit other repos install; do not render it in archive chrome.
 - **Routing:** `react-router-dom` (`/`, `/s/:id`, `/playground`)
 - **Fonts:** `@fontsource-variable/{archivo,inter-tight,jetbrains-mono}` — latin (+ latin-ext) via `src/styles/fonts-latin.css`
 - **Editor (playground only):** CodeMirror 6, lazy-loaded so it never lands in the catalogue bundle
@@ -22,4 +22,4 @@ Prefer `<domain>:<action>` where applicable: `spec:new`, `spec:check`, `spec:shi
 
 ## Do not add
 
-Hono, Neon, auth libraries, Workers Functions (unless the task explicitly migrates off static Pages), Tailwind, or a component library.
+Hono, Neon, auth libraries, Workers Functions (unless the task explicitly migrates off static Pages), Tailwind on the archive site, or a third-party component library. The npm package's own components live in `src/package/` (see `15_package`).

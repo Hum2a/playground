@@ -204,9 +204,25 @@ try {
   assert(!dataGraph.some((file) => reactImport.test(file)), 'specimens entry should not import React')
 
   await writeFile(join(temp, 'consumer-ui.tsx'), `
-    import { Button, Card, Meter, type ButtonProps } from '@hum2a/playground'
+    import {
+      Button,
+      Card,
+      Meter,
+      PlaygroundRoot,
+      Tabs,
+      type ButtonProps,
+      type PlaygroundCursor,
+      type TabsTransition,
+    } from '@hum2a/playground'
     const props: ButtonProps = { children: 'Charge', variant: 'charge' }
-    export const view = <Button {...props} />
+    const cursor: PlaygroundCursor = 'target'
+    const transition: TabsTransition = 'gooey'
+    export const view = (
+      <PlaygroundRoot cursor={cursor}>
+        <Button {...props} />
+        <Tabs label="Loadout" transition={transition} items={[{ id: 'a', label: 'Gear', panel: 'Pack' }]} />
+      </PlaygroundRoot>
+    )
     export const card = <Card title="Party"><Meter label="HP" value={40} max={100} variant="health" /></Card>
   `)
   run([
@@ -220,17 +236,27 @@ try {
   await writeFile(join(plain, 'main.js'), `
     import React from 'react'
     import { createRoot } from 'react-dom/client'
-    import { Button, Card, Dialogue, Meter, SelectList } from '@hum2a/playground'
+    import { Button, Card, Dialogue, Meter, PlaygroundRoot, SelectList, Tabs } from '@hum2a/playground'
     import '@hum2a/playground/styles.css'
     createRoot(document.getElementById('root')).render(
-      React.createElement(Card, { title: 'Party', eyebrow: 'Slot 01', variant: 'ticket' },
-        React.createElement(Dialogue, { speaker: 'Guide' }, 'Hold the line.'),
-        React.createElement(Meter, { label: 'HP', value: 40, max: 100, variant: 'health' }),
-        React.createElement(Button, { variant: 'charge' }, 'Charge'),
-        React.createElement(SelectList, {
-          label: 'Target',
-          options: [{ value: 'a', label: 'Scout' }, { value: 'b', label: 'Ace' }],
-        }),
+      React.createElement(PlaygroundRoot, { cursor: 'target' },
+        React.createElement(Card, { title: 'Party', eyebrow: 'Slot 01', variant: 'ticket' },
+          React.createElement(Dialogue, { speaker: 'Guide' }, 'Hold the line.'),
+          React.createElement(Meter, { label: 'HP', value: 40, max: 100, variant: 'health' }),
+          React.createElement(Button, { variant: 'charge' }, 'Charge'),
+          React.createElement(SelectList, {
+            label: 'Target',
+            options: [{ value: 'a', label: 'Scout' }, { value: 'b', label: 'Ace' }],
+          }),
+          React.createElement(Tabs, {
+            label: 'Loadout',
+            transition: 'gooey',
+            items: [
+              { id: 'gear', label: 'Gear', panel: 'Pack' },
+              { id: 'map', label: 'Map', panel: 'Route' },
+            ],
+          }),
+        ),
       ),
     )
   `)
