@@ -4,16 +4,75 @@ on:
   push:
     branches: [master]
 
+# contents and pull-requests let release-please open the release pull request
+# and create the GitHub Release. id-token lets the publish steps use npm
+# trusted publishing and provenance. That release is created with the default
+# GITHUB_TOKEN, which does not start publish.yml, so npm publish runs here.
 permissions:
   contents: write
   pull-requests: write
+  id-token: write
 
 jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
       - uses: googleapis/release-please-action@v5
+        id: rp
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+      # v5 sets `${path}--release_created` for every non-root manifest path.
+      # The only package path is packages/playground. Unprefixed
+      # release_created is set only when the path is ".".
+      - uses: actions/checkout@v7
+        if: ${{ steps.rp.outputs['packages/playground--release_created'] == 'true' }}
+
+      - uses: actions/setup-node@v7
+        if: ${{ steps.rp.outputs['packages/playground--release_created'] == 'true' }}
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Install
+        if: ${{ steps.rp.outputs['packages/playground--release_created'] == 'true' }}
+        run: npm ci
+
+      - name: Use npm with trusted publishing
+        if: ${{ steps.rp.outputs['packages/playground--release_created'] == 'true' }}
+        run: npm install -g npm@^11.5.1
+
+      - name: Build package
+        if: ${{ steps.rp.outputs['packages/playground--release_created'] == 'true' }}
+        run: npm run build:package
+
+      - name: Refuse an existing npm version
+        if: ${{ steps.rp.outputs['packages/playground--release_created'] == 'true' }}
+        working-directory: packages/playground
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./package.json').version")"
+          NAME="$(node -p "require('./package.json').name")"
+          if npm view "${NAME}@${VERSION}" version > /dev/null 2>&1; then
+            echo "::error::${NAME}@${VERSION} is already on npm. Refusing to publish again."
+            exit 1
+          fi
+          echo "${NAME}@${VERSION} is not on npm yet."
+
+      - name: Publish @hum2a/playground
+        if: ${{ steps.rp.outputs['packages/playground--release_created'] == 'true' }}
+        working-directory: packages/playground
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NODE_AUTH_TOKEN}" ]; then
+            unset NODE_AUTH_TOKEN
+            echo "NPM_TOKEN is unset. Publishing with trusted publishing (OIDC)."
+          else
+            echo "Publishing with NPM_TOKEN."
+          fi
+          npm publish --access public --provenance

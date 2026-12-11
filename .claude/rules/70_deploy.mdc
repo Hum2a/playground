@@ -25,4 +25,5 @@ Custom domains for Pages are attached in the dashboard/API. Do **not** add Worke
 
 - `deploy.yml` — test, `spec:check`, site build, package smoke, Playwright, then Pages deploy. Push to `master` deploys production. Secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Do not rename them or retarget the project.
 - `ci.yml` — lint, typecheck, unit tests, `spec:check`, site build, package build. No deploy.
-- `release-please.yml` and `publish.yml` — package version and npm publish. See `docs/releasing.md`. Publish may use OIDC or the `NPM_TOKEN` secret. It does not use the Cloudflare secrets.
+- `release-please.yml` — on push to `master`, opens the release pull request. When it creates a release for `packages/playground`, the same job publishes. That release uses `GITHUB_TOKEN`, which does not start `publish.yml`. `id-token: write`; optional `NPM_TOKEN`. See `docs/releasing.md`.
+- `publish.yml` — `workflow_dispatch` still bumps, publishes, and opens a GitHub Release. A release published by a person still runs the release job. Both publish paths refuse a version already on npm. Publish may use OIDC or the `NPM_TOKEN` secret. It does not use the Cloudflare secrets.
