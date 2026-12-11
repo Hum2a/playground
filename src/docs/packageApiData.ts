@@ -1,3 +1,4 @@
+import playgroundPackage from '../../packages/playground/package.json'
 import { KIT_RUNTIME, KIT_TYPES } from './kitApiData'
 import { INSPIRATION_DIRECTORY, INSPIRATION_FRANCHISE_IDS } from '../specimens/inspiration'
 import {
@@ -9,7 +10,7 @@ import {
 } from '../specimens/taxonomy'
 
 export const PACKAGE_NAME = '@hum2a/playground'
-export const PACKAGE_VERSION = '0.2.0'
+export const PACKAGE_VERSION = playgroundPackage.version
 
 export type ImportCategory = 'runtime' | 'subpath' | 'type'
 export type ImportBadge =

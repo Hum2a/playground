@@ -2,7 +2,7 @@
 
 The site and the library version separately. The root `package.json` is private and must not be published. `@hum2a/playground` lives in `packages/playground`.
 
-Nothing in CI publishes. A publish runs only when a GitHub Release is published.
+Nothing in CI publishes. A publish runs when someone starts **Publish package** from the Actions tab, or when a GitHub Release is published by a person (the release this workflow creates itself does not start a second run).
 
 ## Versioning
 
@@ -20,9 +20,17 @@ Site-only commits (chrome, docs, catalogue checklists) do not need a package bum
 
 ## Publish workflow
 
-`publish.yml` checks out the release tag, runs `npm run build:package`, and runs `npm publish --access public --provenance` inside `packages/playground`.
+`publish.yml` has two jobs.
 
-Trusted publishing is the default. The workflow has `id-token: write`. If the `NPM_TOKEN` secret is set, the workflow uses that token instead. If the secret is empty, it unsets `NODE_AUTH_TOKEN` so npm can use OIDC.
+**Actions tab (`workflow_dispatch`).** Choose `bump` (`patch`, `minor`, or `major`; default `patch`). `dry_run` (default off) runs the checks and the version bump, then stops before publish and push. A real run checks out `master` with full history, installs with `npm ci`, upgrades npm to 11.5.1 or newer, runs lint, typecheck, and unit tests, builds the package, then bumps `packages/playground/package.json` and `.release-please-manifest.json`. It builds the package again so the catalogue index and `llms-full.txt` carry the new version. It fails if the tree is dirty, the tag already exists, or that version is already on npm. It pushes the commit and `vX.Y.Z` tag to `master` before `npm publish --access public --provenance`. A rejected push is retried once after a rebase when `master` did not change the version files. If that push still fails, nothing is published. It then creates a GitHub Release with generated notes.
+
+The push and the release use the default `GITHUB_TOKEN`. Events that token causes do not start another workflow, so the new release does not run the release job again. A release you create in the GitHub UI still does.
+
+**Release published.** The release job checks out that tag, builds the package, refuses a version that is already on npm, and publishes the same way. It does not bump.
+
+Trusted publishing is the default. The workflow has `id-token: write` and `contents: write`. If the `NPM_TOKEN` secret is set, the workflow passes it as `NODE_AUTH_TOKEN`. If the secret is empty, it unsets `NODE_AUTH_TOKEN` so npm can use OIDC.
+
+If `master` rejects pushes from GitHub Actions, the cut job fails at the push. Allow the Actions token to push to `master`, or the version commit never lands.
 
 ### Trusted publisher (preferred)
 
