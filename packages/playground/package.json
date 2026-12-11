@@ -1,6 +1,6 @@
 {
   "name": "@hum2a/playground",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Humza's React UI kit and portable specimen catalogue from the Specimen Archive.",
   "type": "module",
   "license": "MIT",
@@ -65,8 +65,18 @@
     "./catalog/specimens/*": "./catalog/specimens/*",
     "./llms-full.txt": "./llms-full.txt"
   },
-  "files": ["dist", "docs", "llms.txt", "llms-full.txt", "styles.css", "catalog", "bin"],
-  "sideEffects": ["**/*.css"],
+  "files": [
+    "dist",
+    "docs",
+    "llms.txt",
+    "llms-full.txt",
+    "styles.css",
+    "catalog",
+    "bin"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "publishConfig": {
     "access": "public"
   }
