@@ -115,7 +115,13 @@ Coding agents in a consumer repo should read `node_modules/@hum2a/playground/llm
 | [docs/README.md](./docs/README.md) | Map of the docs folder |
 | [docs/releasing.md](./docs/releasing.md) | Versioning, trusted publishing, secrets |
 
-The package version in this repo is `0.2.0`. Publishing is a separate workflow and does not run from this README.
+The package version in this repo is `0.2.0`. Publishing does not run from this README.
+
+## Releasing
+
+Cut `@hum2a/playground` from the Actions tab: open **Publish package** (`publish.yml`), choose `patch`, `minor`, or `major` (default `patch`), and run it. Turn on **dry run** to bump and check without publishing or pushing. A real run checks out `master`, installs, lints, typechecks, tests, builds the package, bumps `packages/playground`, publishes to npm with provenance, pushes the commit and tag to `master`, and opens a GitHub Release. That release is created with the workflow token, so it does not start a second publish. Creating a release by hand still runs the same workflow’s release job.
+
+One-time setup on [npmjs.com](https://www.npmjs.com/package/@hum2a/playground): package **Settings → Trusted publisher → GitHub Actions**. Organization or user `Hum2a`, repository `playground`, workflow filename `publish.yml`. Leave the environment empty. Details are in [docs/releasing.md](./docs/releasing.md).
 
 ## Specimens
 
