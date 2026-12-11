@@ -25,7 +25,7 @@ Every new UI component or specimen must be built for **both** the site and `@hum
 - Catalogue data and iframe helpers stay on the package root and on `@hum2a/playground/specimens` (that subpath does not import React). Per-slug imports stay `@hum2a/playground/specimens/<slug>`.
 - Show an original specimen with `SpecimenEmbed` or `getSpecimenFrameProps`. Keep `sandbox="allow-scripts"` only.
 - Do not paste specimen CSS into archive chrome, and do not import kit CSS into this archive's chrome. Chrome stays monochrome; kit colour belongs in consumer apps and in `examples/showcase`.
-- Do not publish the package from an agent task. Humza publishes.
+- Do not publish the package from an agent task. Humza publishes. Release Please publishes `@hum2a/playground` from `.github/workflows/release-please.yml` when it creates a release (`docs/releasing.md`).
 
 ### For coding agents in a consumer repo
 

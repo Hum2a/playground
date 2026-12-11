@@ -2,7 +2,7 @@
 
 The site and the library version separately. The root `package.json` is private and must not be published. `@hum2a/playground` lives in `packages/playground`.
 
-Nothing in CI publishes. A publish runs when someone starts **Publish package** from the Actions tab, or when a GitHub Release is published by a person (the release this workflow creates itself does not start a second run).
+A publish runs in the Release Please job when that workflow creates a GitHub Release, when someone starts **Publish package** from the Actions tab, or when a GitHub Release is published by a person. A release created with the default `GITHUB_TOKEN` does not start another workflow, so Release Please publishes in the same job instead of waiting for `publish.yml`. The manual cut in `publish.yml` still publishes before it creates its own release, and that release does not start a second run. Both publish paths refuse a version that is already on npm.
 
 ## Versioning
 
@@ -14,11 +14,13 @@ Nothing in CI publishes. A publish runs when someone starts **Publish package** 
 | `feat:` | minor |
 | `feat!:` or `BREAKING CHANGE:` | major |
 
-The package version in git is `0.2.0`, set by hand in this release. After that pull request merges, create and publish the `0.2.0` GitHub Release and tag yourself. That release triggers `.github/workflows/publish.yml`. Do not publish from a feature pull request. release-please will treat `0.2.0` as already released and will not open a second bump for these commits.
+The package version in git is `0.3.0` (`.release-please-manifest.json`). Release Please treats that version as already released. Later conventional commits that touch `packages/playground` open the next release pull request. Do not publish from a feature pull request. When that pull request merges, `.github/workflows/release-please.yml` creates the GitHub Release and publishes `@hum2a/playground`.
 
 Site-only commits (chrome, docs, catalogue checklists) do not need a package bump. Record those in the root [CHANGELOG.md](../CHANGELOG.md). The package changelog is `packages/playground/CHANGELOG.md`, and release-please maintains it after the first release PR.
 
 ## Publish workflow
+
+`release-please.yml` publishes after the `rp` step. The action is `googleapis/release-please-action@v5` with the manifest in `release-please-config.json`. The only package path is `packages/playground`, which is not the repository root, so the step output is `packages/playground--release_created` (unprefixed `release_created` is set only for path `.`). When that output is `true`, the job checks out the push, installs with `npm ci`, upgrades npm to 11.5.1 or newer, builds the package, refuses a version already on npm, and runs `npm publish --access public --provenance`.
 
 `publish.yml` has two jobs.
 
@@ -28,20 +30,20 @@ The push and the release use the default `GITHUB_TOKEN`. Events that token cause
 
 **Release published.** The release job checks out that tag, builds the package, refuses a version that is already on npm, and publishes the same way. It does not bump.
 
-Trusted publishing is the default. The workflow has `id-token: write` and `contents: write`. If the `NPM_TOKEN` secret is set, the workflow passes it as `NODE_AUTH_TOKEN`. If the secret is empty, it unsets `NODE_AUTH_TOKEN` so npm can use OIDC.
+Trusted publishing is the default. `publish.yml` and `release-please.yml` both have `id-token: write`. If the `NPM_TOKEN` secret is set, each publish step passes it as `NODE_AUTH_TOKEN`. If the secret is empty, the step unsets `NODE_AUTH_TOKEN` so npm can use OIDC.
 
 If `master` rejects pushes from GitHub Actions, the cut job fails at the push. Allow the Actions token to push to `master`, or the version commit never lands.
 
 ### Trusted publisher (preferred)
 
-On npm, open `@hum2a/playground` → **Trusted Publisher** and add:
+On npm, open `@hum2a/playground` → **Trusted Publisher** and add one publisher per workflow. Same organization, repository, and empty environment:
 
-| Field | Value |
-| --- | --- |
-| Organization or user | `Hum2a` |
-| Repository | `playground` |
-| Workflow filename | `publish.yml` |
-| Environment | leave empty |
+| Field | `publish.yml` | `release-please.yml` |
+| --- | --- | --- |
+| Organization or user | `Hum2a` | `Hum2a` |
+| Repository | `playground` | `playground` |
+| Workflow filename | `publish.yml` | `release-please.yml` |
+| Environment | leave empty | leave empty |
 
 npm must allow the package name for that GitHub user before the first publish. Provenance requires the repository to stay public.
 
@@ -57,8 +59,8 @@ The root package stays private. Do not point this workflow at the repository roo
 | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | `.github/workflows/deploy.yml` only | Pages deploy. Do not rename it or retarget that workflow. |
 | `CLOUDFLARE_ACCOUNT_ID` | `.github/workflows/deploy.yml` only | Pages deploy. |
-| `NPM_TOKEN` | `.github/workflows/publish.yml` | Optional. Set it only if trusted publishing is not configured. |
+| `NPM_TOKEN` | `.github/workflows/publish.yml`, `.github/workflows/release-please.yml` | Optional. Set it only if trusted publishing is not configured for that workflow. |
 
-CI (`.github/workflows/ci.yml`) and release-please use the default `GITHUB_TOKEN` only. They do not need Cloudflare or npm secrets.
+CI (`.github/workflows/ci.yml`) uses the default `GITHUB_TOKEN` only. Release Please still uses that token to open pull requests and create the GitHub Release. The publish steps use OIDC, or `NPM_TOKEN` when that secret is set. Neither workflow uses the Cloudflare secrets.
 
 `deploy.yml` listens for pushes to `master` and for pull requests. Production deploy runs only on a push to `master`. The Cloudflare secrets and the Pages project stay as they are.
