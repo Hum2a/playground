@@ -115,7 +115,7 @@ Coding agents in a consumer repo should read `node_modules/@hum2a/playground/llm
 | [docs/README.md](./docs/README.md) | Map of the docs folder |
 | [docs/releasing.md](./docs/releasing.md) | Versioning, trusted publishing, secrets |
 
-The package version in this repo is `0.2.0`. Publishing does not run from this README.
+The package version is `packages/playground/package.json`. The badge above reads the version on npm. Publishing does not run from this README.
 
 ## Releasing
 

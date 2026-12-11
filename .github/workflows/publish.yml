@@ -18,13 +18,14 @@ on:
         type: boolean
         default: false
 
-# OIDC for npm trusted publishing. contents: write pushes the version commit,
-# tag, and GitHub Release. Those git and release writes use the default
-# GITHUB_TOKEN, which does not start a new workflow run, so creating the
-# release does not re-enter this file's `release` trigger.
+# OIDC for npm trusted publishing. The release job only reads the repo.
+# contents: write is granted on cut-release, which pushes the version commit,
+# tag, and GitHub Release. Those writes use the default GITHUB_TOKEN, which
+# does not start a new workflow run, so the release does not re-enter the
+# release trigger.
 permissions:
+  contents: read
   id-token: write
-  contents: write
 
 concurrency:
   group: npm-publish-${{ github.repository }}
@@ -83,6 +84,9 @@ jobs:
     name: Cut and publish
     if: github.event_name == 'workflow_dispatch' && github.repository == 'Hum2a/playground'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -156,6 +160,19 @@ jobs:
           fi
           echo "@hum2a/playground@${VERSION} is not on npm yet."
 
+      - name: Rebuild package at the new version
+        run: npm run build:package
+
+      - name: Refuse unexpected tracked changes
+        run: |
+          set -euo pipefail
+          UNEXPECTED="$(git diff --name-only | grep -vxE 'packages/playground/package.json|\.release-please-manifest\.json' || true)"
+          if [ -n "${UNEXPECTED}" ]; then
+            echo "::error::The version bump changed tracked files other than the package version and release-please manifest."
+            echo "${UNEXPECTED}"
+            exit 1
+          fi
+
       - name: Dry run
         if: inputs.dry_run
         run: |
@@ -169,6 +186,35 @@ jobs:
           git add packages/playground/package.json .release-please-manifest.json
           git commit -m "chore: release @hum2a/playground ${{ steps.bump.outputs.version }}"
           git tag -a "${{ steps.bump.outputs.tag }}" -m "${{ steps.bump.outputs.tag }}"
+
+      - name: Push commit and tag
+        if: ${{ !inputs.dry_run }}
+        env:
+          RELEASE_TAG: ${{ steps.bump.outputs.tag }}
+        run: |
+          set -euo pipefail
+          push_master() {
+            git push origin HEAD:master
+          }
+          if ! push_master; then
+            echo "Push to master was rejected. Fetching and retrying once."
+            git fetch origin master
+            if ! git diff --quiet HEAD^ origin/master -- packages/playground/package.json .release-please-manifest.json; then
+              echo "::error::origin/master changed the package version during this release. Nothing was published."
+              exit 1
+            fi
+            git tag -d "${RELEASE_TAG}"
+            git rebase origin/master
+            git tag -a "${RELEASE_TAG}" -m "${RELEASE_TAG}"
+            if ! push_master; then
+              echo "::error::Push to master failed after one retry. Nothing was published."
+              exit 1
+            fi
+          fi
+          if ! git push origin "${RELEASE_TAG}"; then
+            echo "::error::The version commit is on master but the tag push failed. Nothing was published. Push ${RELEASE_TAG} and create its GitHub Release by hand so the release job can publish."
+            exit 1
+          fi
 
       - name: Publish @hum2a/playground
         if: ${{ !inputs.dry_run }}
@@ -184,13 +230,6 @@ jobs:
             echo "Publishing with NPM_TOKEN."
           fi
           npm publish --access public --provenance
-
-      - name: Push commit and tag
-        if: ${{ !inputs.dry_run }}
-        run: |
-          set -euo pipefail
-          git push origin HEAD:master
-          git push origin "${{ steps.bump.outputs.tag }}"
 
       - name: Create GitHub Release
         if: ${{ !inputs.dry_run }}
