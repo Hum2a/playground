@@ -1,35 +1,72 @@
+<div align="center">
+
 # Specimen Archive
 
 [![CI](https://github.com/Hum2a/playground/actions/workflows/ci.yml/badge.svg)](https://github.com/Hum2a/playground/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@hum2a/playground)](https://www.npmjs.com/package/@hum2a/playground)
+[![Deploy](https://github.com/Hum2a/playground/actions/workflows/deploy.yml/badge.svg)](https://github.com/Hum2a/playground/actions/workflows/deploy.yml)
+[![npm](https://img.shields.io/npm/v/@hum2a/playground?color=4E9E8F&label=%40hum2a%2Fplayground)](https://www.npmjs.com/package/@hum2a/playground)
 [![unpacked size](https://img.shields.io/npm/unpacked-size/@hum2a/playground)](https://www.npmjs.com/package/@hum2a/playground)
+[![Node](https://img.shields.io/badge/node-%E2%89%A522.22.2-339933?logo=node.js&logoColor=white)](./package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](./tsconfig.json)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](./package.json)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?logo=cloudflare&logoColor=white)](https://playground.humza.website)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 ![Specimen Archive](public/og.png)
 
-A static catalogue of portable motion artifacts. Every plate is a sandboxed preview plus a recreation prompt. The chrome stays monochrome, in light and dark, so the specimens stay the colour.
+**Portable motion artifacts** with live sandboxed previews and one-click recreation prompts.  
+The chrome stays monochrome so the specimens keep the colour.
 
-**Live site:** [playground.humza.website](https://playground.humza.website)
+**Live:** [playground.humza.website](https://playground.humza.website) · also [playground.humza-butt.space](https://playground.humza-butt.space)
 
-The Cloudflare Pages project is `playground`. `wrangler.toml` also records `playground.humza-butt.space` as a Pages hostname. Custom domains are attached in the dashboard, not in the deploy workflow.
+[Catalogue](https://playground.humza.website/) · [Playground](https://playground.humza.website/playground) · [Persona](https://playground.humza.website/persona) · [Package docs](https://playground.humza.website/docs) · [npm](https://www.npmjs.com/package/@hum2a/playground)
 
-## Features
+</div>
 
-- Catalogue with facet filters, inspiration, search, and four plate densities, synced to the URL.
-- Detail page with a live preview, playback controls, and Spec / Markup / Styles / Contract / Prompt.
-- Playground for HTML, CSS, and JS, with local drafts, a share link, and a zip export.
-- Reduced motion: previews stay still until Play, and chrome transitions drop out.
-- npm package `@hum2a/playground`: React kit, catalogue data, and every specimen’s source and prompts.
+---
 
-## Screenshots
+## What's inside
 
-| Catalogue | Phone | Light |
-| --- | --- | --- |
-| ![Catalogue on a desktop](docs/media/catalogue-desktop.png) | ![Catalogue on a phone](docs/media/catalogue-mobile.png) | ![Catalogue in the light theme](docs/media/catalogue-light.png) |
+| Route | Experiment |
+| --- | --- |
+| `/` | Catalogue — facet filters, inspiration, search, four plate densities (URL-synced) |
+| `/s/:id` | Specimen detail — live preview, Spec / Markup / Styles / Contract / Prompt |
+| `/playground` | HTML / CSS / JS editor with drafts, share link, and zip export |
+| `/persona` | Persona 5 experience — calling card, thief select, filtered galleries, asset lightbox |
+| `/persona/thieves` | Phantom Thieves roster |
+| `/persona/thieves/:id` | Character page |
+| `/persona/gallery` | Licensed art gallery (+ lightbox) |
+| `/persona/personas` | Persona roster |
+| `/docs` | In-site docs for `@hum2a/playground` |
+| `/about` | What the archive is, and what it is not |
 
-## Install
+Also ships as **`@hum2a/playground`**: React UI kit, catalogue metadata, per-specimen source, and adapt/recreate prompts.
 
-The website is a private npm project. Node 22.22.2 or newer. Node 24.15+ and Node 26+ also work.
+| View | Preview |
+| --- | --- |
+| Catalogue (desktop) | ![Catalogue on a desktop](docs/media/catalogue-desktop.png) |
+| Catalogue (phone) | ![Catalogue on a phone](docs/media/catalogue-mobile.png) |
+| Light theme | ![Catalogue in the light theme](docs/media/catalogue-light.png) |
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| App | React 19 · Vite · TypeScript · npm |
+| Routing | `react-router-dom` (lazy route bodies) |
+| Chrome CSS | Vanilla CSS + tokens in `src/styles/` (no Tailwind on the archive site) |
+| Fonts | Archivo Variable · Inter Tight · JetBrains Mono |
+| Editor | CodeMirror 6 (playground only, lazy-loaded) |
+| Motion | Motion / GSAP where specimens need them; chrome respects reduced motion |
+| Tests | Vitest (unit) · Playwright (route smokes, including `/persona`) |
+| Host | Cloudflare Pages → `dist` (`wrangler.toml`, project `playground`) |
+| Package | `@hum2a/playground` built from `src/package/` + specimen catalogue |
+
+Invariants that do not bend: monochrome chrome (verdigris only for interactive affordances), sandboxed previews (`sandbox="allow-scripts"` only), and portable specimen CSS (never scoped to fit the site).
+
+## Setup
+
+Node **22.22.2+** (Node 24.15+ and Node 26+ also work).
 
 ```bash
 git clone https://github.com/Hum2a/playground.git
@@ -38,37 +75,99 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints. `npm run build` writes the site to `dist`.
+Open the URL Vite prints. `npm run build` typechecks and writes the site to `dist`.
+
+### Scripts
 
 | Script | Purpose |
 | --- | --- |
 | `npm run dev` | Vite dev server |
+| `npm run build` | `prebuild` pulls Persona assets, then typecheck + production build |
+| `npm run preview` | Serve `dist` locally |
 | `npm run typecheck` | `tsc -b` |
-| `npm run lint` | oxlint (specimen `demo.js` and `scripts/ephemeral` are ignored) |
-| `npm run test` | Vitest |
-| `npm run test:e2e` | Playwright smokes. Needs `npx playwright install chromium` |
-| `npm run build` | Typecheck and production site build |
+| `npm run lint` | oxlint (specimen `demo.js` and `scripts/ephemeral` ignored) |
+| `npm run test` | Vitest unit tests |
+| `npm run test:e2e` | Playwright smokes — needs `npx playwright install chromium` |
 | `npm run spec:check` | Validate the specimen registry |
 | `npm run spec:new -- <slug>` | Scaffold a specimen folder |
+| `npm run spec:ship -- …` | Ship from `.wip-aside/<id>/` (parallel-agent safe) |
+| `npm run persona:pull` | Pull licence-gated Persona 5 assets into `public/persona/` |
 | `npm run build:package` | Build `@hum2a/playground` |
 | `npm run test:package` | Pack the library and test it in a clean project |
+| `npm run deploy:preview` | Build + `wrangler pages deploy --branch=preview` |
+| `npm run deploy:prod` | Build + `wrangler pages deploy` |
+| `npm run analyze` | Production build + bundle report |
+| `npm run dev:showcase` | Kit showcase app under `examples/showcase` |
 
-Deploy scripts stay in `package.json`. They are not part of CI. See [CONTRIBUTING.md](./CONTRIBUTING.md).
+Deploy scripts are for maintainers. CI runs its own build and Pages deploy — see [Deploy](#deploy).
 
-## Quick start
+## Persona assets
 
-| Path | What you get |
+`/persona` is a separate flashy experience (not monochrome archive chrome). It uses Humza’s **licensed** Persona 5 art, pulled at **build time** only — never from the browser, never committed.
+
+```bash
+# Optional for local full gallery / lightbox
+export P5_ASSETS_KEY='…'   # GitHub Actions secret / local env — never commit
+npm run persona:pull
+```
+
+| Detail | Behaviour |
 | --- | --- |
-| `/` | Filter and search the catalogue. On a narrow screen the facet list starts closed. |
-| `/s/:id` | One specimen. An unknown id explains the miss. |
-| `/playground` | Edit against the same preview harness. |
-| `/about` | What the archive is, and what it is not. |
+| Script | `scripts/pull-persona-assets.mjs` (`npm run persona:pull`, also `prebuild`) |
+| Output | `public/persona/files/` + `public/persona/index.json` (**gitignored**) |
+| Auth | `Authorization: Bearer $P5_ASSETS_KEY` against the private assets API |
+| Missing key | Exit 0 — placeholder frames from `src/persona/data/catalogue.json` |
+| Ready pull + missing key | Keep the existing ready index (do not clobber during `prebuild`) |
+| CI / Deploy | Both the pull step and the Build step receive `secrets.P5_ASSETS_KEY` |
 
-Light and dark follow the system until you choose. The choice is stored in this browser as `archive-theme`.
+Hard rules: never print or commit the licence key; never commit asset images, models, or zips. Character imagery must come from Humza’s licensed files only.
+
+## Testing
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run spec:check
+npm run build
+npx playwright install chromium   # once per machine
+npm run test:e2e
+```
+
+Playwright smokes cover catalogue / detail / playground chrome, package docs, and `/persona` routes (`e2e/`). Package API or docs changes also need `npm run test:package`.
+
+## Deploy
+
+Cloudflare Pages project: **`playground`**. Config: [`wrangler.toml`](./wrangler.toml) (`pages_build_output_dir = "./dist"`).
+
+| Surface | URL |
+| --- | --- |
+| Canonical | https://playground.humza.website |
+| Pages hostname | https://playground.humza-butt.space |
+
+Custom domains are attached in the Cloudflare dashboard — not via Worker `[[routes]]`.
+
+[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) on every push to `master` and on pull requests:
+
+1. Unit tests + `spec:check`
+2. `persona:pull` with `P5_ASSETS_KEY`
+3. Site build (same secret on the Build step so `prebuild` does not wipe a ready pull)
+4. `test:package` + Playwright e2e
+5. Production deploy (`master`) or PR preview branch + comment
+
+Secrets (Actions only): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optional `P5_ASSETS_KEY`. Do not rename them or retarget the Pages project.
+
+Lint / typecheck / package build without deploy: [`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
+
+npm releases: Release Please + [docs/releasing.md](./docs/releasing.md). Do not publish from an agent laptop.
+
+## Specimens
+
+Add `src/specimens/library/<franchise>/<id>/`, import it from `src/specimens/registry/shards/<franchise>.ts`, and append the id to `src/specimens/registry/order.ts`. `src/specimens/index.ts` is a barrel only. Then run `npm run spec:check`.
+
+Prefer `npm run spec:ship -- <id> --franchise <key> --export <camelName>` from `.wip-aside/<id>/` when several people are adding specimens. Use the pre-assigned `SPX-NNN` from `docs/catalogue/`. Full agent notes: [AGENTS.md](./AGENTS.md) · [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## npm usage
-
-The library is ESM. React and react-dom are peer dependencies of the component kit and are not bundled. Catalogue data is also available from `@hum2a/playground/specimens` without importing React. Build a tarball with `npm run pack:package` to try a version that is not published yet.
 
 ```bash
 npm install @hum2a/playground
@@ -87,25 +186,9 @@ export function Panel() {
 }
 ```
 
-With Tailwind v4, import the stylesheet after Tailwind. Without Tailwind, the same CSS file is enough. See the package README.
+Catalogue data (React-free): `@hum2a/playground/specimens`. Agents: `node_modules/@hum2a/playground/llms.txt`, `catalog/index.json`, `npx playground specimen prompt <slug> --adapt`.
 
-```ts
-import { getSpecimen, resolvePayload, specimens } from '@hum2a/playground'
-
-const specimen = getSpecimen('SPX-2950') // or 'blink-selection'
-if (specimen) {
-  const { files, spec, contract } = await resolvePayload(specimen)
-  // files.html, files.css, and optional files.js are standalone source.
-}
-
-const loops = specimens.filter((entry) => entry.facets.kind === 'loop')
-```
-
-Keep specimen previews in an iframe with `sandbox="allow-scripts"` only. The package README has the embed snippet.
-
-Coding agents in a consumer repo should read `node_modules/@hum2a/playground/llms.txt`, search `catalog/index.json`, and open `catalog/specimens/<slug>.md` for that specimen’s adapt prompt and source. `@hum2a/playground/catalog` exposes `searchSpecimens` and `getSpecimenPrompt` without React. `npx playground specimen prompt <slug> --adapt` prints the same prompt.
-
-| Doc | Who it is for |
+| Doc | Audience |
 | --- | --- |
 | [packages/playground/README.md](./packages/playground/README.md) | Install, lookup, embed |
 | [packages/playground/llms.txt](./packages/playground/llms.txt) | Coding agents using the installed package |
@@ -115,22 +198,15 @@ Coding agents in a consumer repo should read `node_modules/@hum2a/playground/llm
 | [docs/README.md](./docs/README.md) | Map of the docs folder |
 | [docs/releasing.md](./docs/releasing.md) | Versioning, trusted publishing, secrets |
 
-The package version is `packages/playground/package.json`. The badge above reads the version on npm. Publishing does not run from this README.
+## Related projects
 
-## Releasing
-
-Release Please (`.github/workflows/release-please.yml`) opens the release pull request. When that pull request merges and Release Please creates the GitHub Release, the same job publishes `@hum2a/playground`. The release is created with the default `GITHUB_TOKEN`, which does not start `publish.yml`.
-
-You can also cut a release from the Actions tab: open **Publish package** (`publish.yml`), choose `patch`, `minor`, or `major` (default `patch`), and run it. Turn on **dry run** to bump and check without publishing or pushing. A real run checks out `master`, installs, lints, typechecks, tests, builds the package, bumps `packages/playground`, publishes to npm with provenance, pushes the commit and tag to `master`, and opens a GitHub Release. That release is created with the workflow token, so it does not start a second publish. Creating a release by hand still runs the same workflow’s release job. Both paths refuse a version that is already on npm.
-
-One-time setup on [npmjs.com](https://www.npmjs.com/package/@hum2a/playground): package **Settings → Trusted publisher → GitHub Actions**. Organization or user `Hum2a`, repository `playground`, workflow filenames `publish.yml` and `release-please.yml` (one publisher each). Leave the environment empty. Details are in [docs/releasing.md](./docs/releasing.md).
-
-## Specimens
-
-Add `src/specimens/library/<franchise>/<id>/`, import it from `src/specimens/registry/shards/<franchise>.ts`, and append the id to `src/specimens/registry/order.ts`. `src/specimens/index.ts` is a barrel only. Then run `npm run spec:check`.
-
-Prefer `npm run spec:ship -- <id> --franchise <key> --export <camelName>` from `.wip-aside/<id>/` when several people are adding specimens. The id, franchise, and export name are required.
+| Project | What it is |
+| --- | --- |
+| [humza.website](https://humza.website) | Humza’s personal site |
+| [p5.humza.website](https://p5.humza.website) | Licence-gated Persona 5 assets API + explorer |
+| [`@hum2a/persona5-assets`](https://www.npmjs.com/package/@hum2a/persona5-assets) | Manifest, query API, and CLI (no binaries in the tarball) |
+| [`@hum2a/playground`](https://www.npmjs.com/package/@hum2a/playground) | This archive’s React kit + specimen catalogue |
 
 ## License
 
-[MIT](./LICENSE), copyright Humza Butt, 2026. Franchise names identify inspirations. They do not grant rights to third-party material.
+[MIT](./LICENSE), copyright Humza Butt, 2026. Franchise names identify inspirations. They do not grant rights to third-party material. Licensed Persona 5 assets remain under their own terms and are never part of this git tree.

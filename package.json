@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "license": "MIT",
   "type": "module",
-  "homepage": "https://playground.humza-butt.space",
+  "homepage": "https://playground.humza.website",
   "scripts": {
     "dev": "vite",
     "persona:pull": "node scripts/pull-persona-assets.mjs",

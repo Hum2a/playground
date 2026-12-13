@@ -23,6 +23,17 @@ npm run build
 
 Playwright (`npm run test:e2e`) needs Chromium: `npx playwright install chromium`. Package changes also need `npm run test:package`.
 
+### Persona assets (optional locally)
+
+`/persona` galleries need licensed art pulled at build time. Without `P5_ASSETS_KEY`, builds succeed in placeholder mode.
+
+```bash
+export P5_ASSETS_KEY='…'   # never commit; never print in logs
+npm run persona:pull
+```
+
+Output lands in `public/persona/` (gitignored). CI and Deploy pass the same secret to both the pull step and the Build step so `prebuild` does not wipe a ready pull. See [AGENTS.md](./AGENTS.md) and `.cursor/rules/57_persona.mdc`.
+
 ## Adding a specimen
 
 1. Scaffold with `npm run spec:new -- <slug> --franchise <key>`, or build under `.wip-aside/<id>/` and run `npm run spec:ship -- <id> --franchise <key> --export <camelName>`.
@@ -44,7 +55,8 @@ Use a Conventional Commit when the change should release the package: `feat:`, `
 ## What not to do
 
 - Do not publish to npm from a laptop unless you are cutting the release described in `docs/releasing.md`.
-- Do not change `.github/workflows/deploy.yml` secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) or its Pages target.
+- Do not change `.github/workflows/deploy.yml` secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `P5_ASSETS_KEY`) or its Pages target.
+- Do not commit `P5_ASSETS_KEY`, asset images, models, or zips under `public/persona/`.
 - Do not add accounts, a database, or a Workers API.
 
 The project is [MIT](./LICENSE), copyright Humza Butt, 2026. Issues: use the bug or feature template. Vulnerabilities: see [SECURITY.md](./SECURITY.md).

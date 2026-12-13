@@ -41,7 +41,7 @@ There is no separate authoring-prompt file in the repo. `prompts.full` is the re
 
 ## Persona gallery
 
-`/persona` is a separate flashy experience (calling card, thief select, filtered galleries) using Humza’s licensed Persona 5 assets. Assets are pulled at **build time** by `npm run persona:pull` (`scripts/pull-persona-assets.mjs`) with `P5_ASSETS_KEY` — never from the browser, never committed. Without the key, pages render placeholder frames from `src/persona/data/catalogue.json`. See `.cursor/rules/57_persona.mdc`.
+`/persona` is a separate flashy experience (calling card, thief select, filtered galleries, asset lightbox) using Humza’s licensed Persona 5 assets. Assets are pulled at **build time** by `npm run persona:pull` (`scripts/pull-persona-assets.mjs`) with `P5_ASSETS_KEY` into gitignored `public/persona/` — never from the browser, never committed. Without the key, pages render placeholder frames from `src/persona/data/catalogue.json`. Related: [p5.humza.website](https://p5.humza.website), [`@hum2a/persona5-assets`](https://www.npmjs.com/package/@hum2a/persona5-assets). See `.cursor/rules/57_persona.mdc`.
 
 ## Monochrome chrome
 
