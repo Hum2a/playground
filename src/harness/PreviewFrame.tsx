@@ -1,6 +1,7 @@
 import {
   forwardRef,
   useEffect,
+  useLayoutEffect,
   useImperativeHandle,
   useMemo,
   useRef,
@@ -8,6 +9,7 @@ import {
   type CSSProperties,
 } from 'react'
 import { composeSrcDoc } from './composeSrcDoc'
+import { computePreviewScale } from './previewScale'
 import type { HarnessControls, PreviewBackground } from './types'
 import './preview-frame.css'
 
@@ -48,6 +50,8 @@ export const PreviewFrame = forwardRef<PreviewFrameHandle, PreviewFrameProps>(
     ref,
   ) {
     const iframeRef = useRef<HTMLIFrameElement>(null)
+    const frameRef = useRef<HTMLDivElement>(null)
+    const [scale,setScale]=useState<number|null>(null)
     const [remountKey, setRemountKey] = useState(0)
 
     const bg = background ?? controls.background
@@ -74,6 +78,13 @@ export const PreviewFrame = forwardRef<PreviewFrameHandle, PreviewFrameProps>(
     const frameWidth =
       controls.viewport === 'full' ? width : Math.min(width, controls.viewport)
 
+    useLayoutEffect(()=>{
+      const el=frameRef.current; if(!el) return
+      const update=()=>setScale(computePreviewScale(el.clientWidth,frameWidth))
+      update()
+      if(typeof ResizeObserver==='undefined') return
+      const ro=new ResizeObserver(update); ro.observe(el); return ()=>ro.disconnect()
+    },[frameWidth])
     const postPlayback = () => {
       iframeRef.current?.contentWindow?.postMessage(
         { type: 'playback', rate: controls.playbackRate },
@@ -94,15 +105,16 @@ export const PreviewFrame = forwardRef<PreviewFrameHandle, PreviewFrameProps>(
       postPlayback()
     }, [controls.playbackRate, srcDoc, remountKey])
 
-    // CSS container-query scale (see preview-frame.css) — no post-paint JS scale
-    // state, which was the main catalogue CLS source on narrow viewports.
+    // Scale measured in a layout effect (before paint) + typed-calc CSS fallback;
+    // aspect-ratio reserves the box, so scaling causes no layout shift (MUD-118).
     return (
-      <div
+      <div ref={frameRef}
         className={['preview-frame', className].filter(Boolean).join(' ')}
         style={
           {
             '--preview-w': frameWidth,
             '--preview-h': height,
+            ...(scale===null?{}:{'--preview-scale':scale}),
             aspectRatio: `${frameWidth} / ${height}`,
           } as CSSProperties
         }
