@@ -46,13 +46,15 @@ export function CodeEditor({ language, value, onChange }: CodeEditorProps) {
         keymap.of([...defaultKeymap, ...historyKeymap]),
         languageExtension(language),
         oneDark,
+        EditorView.lineWrapping,
+        EditorView.contentAttributes.of({'aria-label':`${language.toUpperCase()} editor`}),
         EditorView.updateListener.of((update) => {
           if (update.docChanged) {
             onDocChange(update.state.doc.toString())
           }
         }),
         EditorView.theme({
-          '&': { height: '100%', fontSize: '13px' },
+          '&': { height: '100%', fontSize: typeof window!=='undefined'&&window.matchMedia('(pointer: coarse)').matches?'16px':'13px' },
           '.cm-scroller': { fontFamily: 'var(--font-mono), monospace' },
         }),
       ],

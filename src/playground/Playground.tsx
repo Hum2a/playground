@@ -70,6 +70,9 @@ export function Playground() {
   const [railCollapsed, setRailCollapsed] = useState(false)
   const [previewBase, setPreviewBase] = useState(DEFAULT_PREVIEW)
   const [catalogueQuery, setCatalogueQuery] = useState('')
+  const [catalogueOpen,setCatalogueOpen]=useState(false)
+  const [mobilePane,setMobilePane]=useState<'code'|'preview'>('code')
+  const [editorMounted,setEditorMounted]=useState(false)
   const persistTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [preview, setPreview] = useState({ html: '', css: '', js: '' })
@@ -282,6 +285,7 @@ export function Playground() {
   const closeCatalogueDialog = useCallback(() => {
     const dialog = catalogueDialogRef.current
     if (dialog?.open) dialog.close()
+    setCatalogueOpen(false)
     setCatalogueQuery('')
     catalogueTriggerRef.current?.focus()
   }, [])
@@ -289,6 +293,7 @@ export function Playground() {
   const openCatalogueDialog = () => {
     setCatalogueQuery('')
     const dialog = catalogueDialogRef.current
+    setCatalogueOpen(true)
     if (dialog && !dialog.open) dialog.showModal()
     window.requestAnimationFrame(() => catalogueSearchRef.current?.focus())
   }
@@ -503,11 +508,11 @@ export function Playground() {
             autoComplete="off"
           />
         </label>
-        <ul className="playground__catalogue-list" role="listbox" aria-label="Specimens">
+        {catalogueOpen ? <ul className="playground__catalogue-list" role="listbox" aria-label="Specimens">
           {filteredCatalogue.length === 0 ? (
             <li className="playground__catalogue-empty">No specimens match.</li>
           ) : (
-            filteredCatalogue.map((s) => (
+            filteredCatalogue.slice(0,100).map((s) => (
               <li key={s.id}>
                 <button
                   type="button"
@@ -521,10 +526,15 @@ export function Playground() {
               </li>
             ))
           )}
-        </ul>
+          {filteredCatalogue.length>100 ? <li className="playground__catalogue-empty">Showing first 100 — filter to narrow.</li> : null}
+        </ul> : null}
       </dialog>
 
-      <div className="playground__main">
+      <div className="playground__pane-switch" role="group" aria-label="Code or preview">
+          <button type="button" aria-pressed={mobilePane==='code'} onClick={()=>setMobilePane('code')}>Code</button>
+          <button type="button" aria-pressed={mobilePane==='preview'} onClick={()=>setMobilePane('preview')}>Preview</button>
+        </div>
+      <div className="playground__main" data-mobile-pane={mobilePane}>
         <div className="playground__editor-col">
           <div
             className="playground__editor-tabs"
@@ -547,34 +557,21 @@ export function Playground() {
                 {tab.label}
               </button>
             ))}
-            <button type="button" className="playground__share" onClick={() => void onShare()}>
-              Share
-            </button>
-            <span className="playground__share-note" aria-live="polite">
-              {shareNote}
-            </span>
           </div>
-          <Suspense fallback={<p className="playground__loading">Loading editor…</p>}>
-            {EDITOR_TABS.map((tab) => {
-              const selected = editorTab === tab.id
-              return (
-                <div
-                  key={tab.id}
-                  id={`${baseId}-panel-${tab.id}`}
-                  role="tabpanel"
-                  aria-labelledby={`${baseId}-tab-${tab.id}`}
-                  className="playground__editor"
-                  hidden={!selected}
-                >
-                  <CodeEditor
-                    language={tab.id}
-                    value={valueFor(tab.id)}
-                    onChange={setterFor(tab.id)}
-                  />
-                </div>
-              )
-            })}
-          </Suspense>
+          <div className="playground__editor-actions">
+            <button type="button" className="playground__share" onClick={() => void onShare()}>Share</button>
+            <span className="playground__share-note" aria-live="polite">{shareNote}</span>
+            <span className="playground__share-note">Esc then Tab leaves the editor</span>
+          </div>
+          <div id={`${baseId}-panel-${editorTab}`} role="tabpanel" aria-labelledby={`${baseId}-tab-${editorTab}`} className="playground__editor">
+            {editorMounted ? (
+              <Suspense fallback={<p className="playground__loading">Loading editor…</p>}>
+                <CodeEditor language={editorTab} value={valueFor(editorTab)} onChange={setterFor(editorTab)} />
+              </Suspense>
+            ) : (
+              <textarea className="playground__editor-fallback" aria-label={`${editorTab.toUpperCase()} editor`} value={valueFor(editorTab)} onChange={(e)=>setterFor(editorTab)(e.target.value)} onFocus={()=>setEditorMounted(true)} spellCheck={false} />
+            )}
+          </div>
         </div>
 
         <div className="playground__preview-col">
