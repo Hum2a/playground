@@ -12,9 +12,13 @@ test.describe('persona gallery', () => {
     const placeholder = page.getByRole('status').filter({ hasText: /placeholder mode/i })
     const readyBannerHidden = (await placeholder.count()) === 0
     if (readyBannerHidden) {
-      await expect(page.locator('.p5-thief-card img, .p5-thief-card__media img').first()).toBeVisible({
-        timeout: 15_000,
-      })
+      const realArt = page.locator('.p5-thief-card img, .p5-thief-card__media img').first()
+      await expect(realArt).toBeVisible({ timeout: 15_000 })
+      await expect
+        .poll(() => realArt.evaluate((img) => (img as HTMLImageElement).naturalWidth), {
+          timeout: 15_000,
+        })
+        .toBeGreaterThan(0)
     } else {
       await expect(placeholder).toBeVisible()
       await expect(page.locator('.p5-placeholder').first()).toBeVisible()
