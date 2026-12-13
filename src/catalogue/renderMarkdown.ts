@@ -50,6 +50,21 @@ export function renderMarkdown(md: string): string {
     },
   )
 
+  // List continuations/nested items belong inside the previous <li>, not as
+  // a stray <p> directly inside <ul> (MUD-147).
+  html = html
+    .split('\n')
+    .reduce<string[]>((lines, line) => {
+      const nested = line.match(/^\s+- (.+)$/)
+      if (nested) { lines.push(`- ${nested[1]}`); return lines }
+      if (/^\s+\S/.test(line) && lines.length && /^- /.test(lines[lines.length - 1])) {
+        lines[lines.length - 1] += ` ${line.trim()}`
+        return lines
+      }
+      lines.push(line); return lines
+    }, [])
+    .join('\n')
+
   html = html
     .replace(/^### (.+)$/gm, '<h3>$1</h3>')
     .replace(/^## (.+)$/gm, '<h2>$1</h2>')

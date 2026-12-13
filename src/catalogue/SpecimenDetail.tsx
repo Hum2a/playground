@@ -256,8 +256,6 @@ export function SpecimenDetail() {
         <div className="specimen-detail__preview-col">
           <div
             className="specimen-detail__preview-wrap"
-            tabIndex={0}
-            aria-label={`Preview: ${specimen.preview.label}`}
           >
             <PreviewFrame
               ref={frameRef}

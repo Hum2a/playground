@@ -17,4 +17,10 @@ describe('renderMarkdown', () => {
     expect(html).toContain(literal)
     expect(html).toContain('<pre class="md-pre"><code class="language-text">kept</code></pre>')
   })
+  it('keeps list continuations inside li, no p inside ul', () => {
+    const html = renderMarkdown('- one\n  continued here\n  - nested\n- two')
+    expect(html).toContain('<li>one continued here</li>')
+    expect(html).toContain('<li>nested</li>')
+    expect(html).not.toMatch(/<ul>[\s\S]*?<p>/)
+  })
 })
