@@ -103,22 +103,24 @@ Deploy scripts are for maintainers. CI runs its own build and Pages deploy — s
 
 ## Persona assets
 
-`/persona` is a separate flashy experience (not monochrome archive chrome). It uses Humza’s **licensed** Persona 5 art, pulled at **build time** only — never from the browser, never committed.
+`/persona` is a separate flashy experience (not monochrome archive chrome). It uses Humza’s **licensed** Persona 5 art, pulled from the private API at **build time** only — the browser never contacts that API (it only loads static `/persona/files/…` after deploy), and binaries are never committed.
 
 ```bash
 # Optional for local full gallery / lightbox
-export P5_ASSETS_KEY='…'   # GitHub Actions secret / local env — never commit
+# Run unit tests *before* this pull: a ready pull rewrites tracked
+# `generated-paths.json`, and `assets.test.ts` expects placeholder mode.
+export P5_ASSETS_KEY='your-key-here'   # GitHub Actions secret / local env — never commit
 npm run persona:pull
 ```
 
 | Detail | Behaviour |
 | --- | --- |
 | Script | `scripts/pull-persona-assets.mjs` (`npm run persona:pull`, also `prebuild`) |
-| Output | `public/persona/files/` + `public/persona/index.json` (**gitignored**) |
+| Output | `public/persona/files/` + `public/persona/index.json` (**gitignored**); `src/persona/data/generated-paths.json` is **tracked** and rewritten on each pull (restore / leave unstaged before committing docs-only work) |
 | Auth | `Authorization: Bearer $P5_ASSETS_KEY` against the private assets API |
-| Missing key | Exit 0 — placeholder frames from `src/persona/data/catalogue.json` |
+| Missing key | Exit 0 — on a clean checkout, placeholder frames from `src/persona/data/catalogue.json` |
 | Ready pull + missing key | Keep the existing ready index (do not clobber during `prebuild`) |
-| CI / Deploy | Both the pull step and the Build step receive `secrets.P5_ASSETS_KEY` |
+| CI / Deploy | Both the pull step and the Build step receive `secrets.P5_ASSETS_KEY`; pulled files then ship as static Pages assets |
 
 Hard rules: never print or commit the licence key; never commit asset images, models, or zips. Character imagery must come from Humza’s licensed files only.
 
@@ -127,14 +129,14 @@ Hard rules: never print or commit the licence key; never commit asset images, mo
 ```bash
 npm run lint
 npm run typecheck
-npm run test
+npm run test          # before persona:pull (placeholder generated-paths.json)
 npm run spec:check
 npm run build
 npx playwright install chromium   # once per machine
 npm run test:e2e
 ```
 
-Playwright smokes cover catalogue / detail / playground chrome, package docs, and `/persona` routes (`e2e/`). Package API or docs changes also need `npm run test:package`.
+If you already ran `persona:pull`, restore `src/persona/data/generated-paths.json` to the repo’s placeholder state (or discard that local diff) before `npm run test`. Playwright smokes cover catalogue / detail / playground chrome, package docs, and `/persona` routes (`e2e/`). Package API or docs changes also need `npm run test:package`.
 
 ## Deploy
 

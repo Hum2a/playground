@@ -4,7 +4,7 @@
 
 Live catalogue: https://playground.humza.website (also https://playground.humza-butt.space)
 
-Routes: `/` catalogue · `/s/:id` detail · `/playground` editor · `/persona` Persona 5 gallery (build-time assets via `P5_ASSETS_KEY`) · `/docs` package docs · `/about`.
+Routes: `/` catalogue · `/s/:id` detail · `/playground` editor · `/persona` Persona 5 experience · `/persona/gallery` gallery + lightbox · `/docs` package docs · `/about`.
 
 Use the installed package's llms.txt and docs when available: they match the installed version. For new integrations, use the API reference below. Do not infer package exports from the archive website's internal source files.
 

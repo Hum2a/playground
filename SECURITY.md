@@ -4,7 +4,7 @@
 
 The Specimen Archive is a static site. It has no accounts and no server API. The npm package `@hum2a/playground` returns React components, source strings, and iframe attributes. Specimen scripts do not execute until a page renders them in a sandboxed frame. Native kit components render in the host page and do not load specimen scripts. `SpecimenEmbed` loads them only in its sandboxed frame.
 
-`/persona` is a client-rendered gallery that serves **build-time** licensed assets from `public/persona/` when a pull succeeded. Without the key, it shows placeholders. The licence key never ships to the browser.
+`/persona` is a client-rendered gallery that serves **build-time** licensed assets from `public/persona/` when a pull succeeded (those files then ship as static Pages assets). On a clean checkout without the key, it shows placeholders; an existing ready pull is preserved. The licence key never ships to the browser.
 
 ## Reporting a vulnerability
 
@@ -28,4 +28,4 @@ Do not commit tokens, licence keys, or pulled asset binaries.
 | `P5_ASSETS_KEY` | GitHub Actions (CI / Deploy pull + build) and local env for full `/persona` assets |
 | `NPM_TOKEN` | Optional; preferred path is npm trusted publishing |
 
-Those values belong in GitHub Actions secrets (or a local shell session) only — never in the repo, logs, or commit messages. See [docs/releasing.md](./docs/releasing.md) and the Persona assets section in [README.md](./README.md).
+Those values belong in GitHub Actions secrets only, except `P5_ASSETS_KEY`, which may also be set in a local shell session. Never commit them to the repo, print them in logs, or put them in commit messages. See [docs/releasing.md](./docs/releasing.md) and the Persona assets section in [README.md](./README.md).

@@ -25,12 +25,14 @@ Playwright (`npm run test:e2e`) needs Chromium: `npx playwright install chromium
 
 ### Persona assets (optional locally)
 
-`/persona` galleries need licensed art pulled at build time. Without `P5_ASSETS_KEY`, builds succeed in placeholder mode.
+`/persona` galleries need licensed art pulled at build time. Without `P5_ASSETS_KEY`, a clean checkout builds in placeholder mode; an existing ready pull is preserved.
 
 ```bash
-export P5_ASSETS_KEY='…'   # never commit; never print in logs
+export P5_ASSETS_KEY='your-key-here'   # never commit; never print in logs
 npm run persona:pull
 ```
+
+Run `npm run test` before the pull (or restore `src/persona/data/generated-paths.json` afterward) — unit tests expect placeholder mode.
 
 Output lands in `public/persona/` (gitignored). CI and Deploy pass the same secret to both the pull step and the Build step so `prebuild` does not wipe a ready pull. See [AGENTS.md](./AGENTS.md) and `.cursor/rules/57_persona.mdc`.
 

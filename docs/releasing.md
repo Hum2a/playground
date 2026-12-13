@@ -59,7 +59,7 @@ The root package stays private. Do not point this workflow at the repository roo
 | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | `.github/workflows/deploy.yml` only | Pages deploy. Do not rename it or retarget that workflow. |
 | `CLOUDFLARE_ACCOUNT_ID` | `.github/workflows/deploy.yml` only | Pages deploy. |
-| `P5_ASSETS_KEY` | `.github/workflows/ci.yml`, `.github/workflows/deploy.yml` | Optional. Licence key for build-time Persona asset pull into gitignored `public/persona/`. Pass it to both the pull step and the Build step so `prebuild` does not wipe a ready pull. Missing key → placeholder `/persona` UI. |
+| `P5_ASSETS_KEY` | `.github/workflows/ci.yml`, `.github/workflows/deploy.yml` | Optional. Licence key for build-time Persona asset pull into gitignored `public/persona/`. Pass it to both the pull step and the Build step so `prebuild` does not wipe a ready pull. Missing key on a fresh pull → placeholder `/persona` UI; an existing ready pull is preserved. |
 | `NPM_TOKEN` | `.github/workflows/publish.yml`, `.github/workflows/release-please.yml` | Optional. Set it only if trusted publishing is not configured for that workflow. |
 
 CI (`.github/workflows/ci.yml`) uses the default `GITHUB_TOKEN`, plus optional `P5_ASSETS_KEY` for the Persona pull. Release Please still uses `GITHUB_TOKEN` to open pull requests and create the GitHub Release. The publish steps use OIDC, or `NPM_TOKEN` when that secret is set. Publish workflows do not use the Cloudflare or Persona secrets.
