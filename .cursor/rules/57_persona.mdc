@@ -1,0 +1,29 @@
+---
+description: Persona 5 licensed gallery experience
+globs:
+  - src/persona/**
+  - scripts/pull-persona-assets.mjs
+  - public/persona/**
+---
+
+# Persona gallery
+
+Flashy `/persona` routes (`src/persona/`) — separate from monochrome archive chrome.
+
+## Assets
+
+- Licensed art/models live behind `https://persona5-assets-api.humzab.workers.dev` with `Authorization: Bearer $P5_ASSETS_KEY`.
+- **Build-time only** — no browser fetches (no CORS). Never commit binaries or keys.
+- Pull: `npm run persona:pull` → `scripts/pull-persona-assets.mjs` → `public/persona/files/` (gitignored).
+- Missing key → exit 0, placeholder mode via `src/persona/data/catalogue.json` metadata.
+- Skip files &gt; 25 MiB (Pages limit). Prefer the curated selection already in `catalogue.json`.
+
+## Hard rules
+
+- Character imagery: only Humza’s licensed files. No CSS/SVG/canvas recreations of characters, logos, or official art.
+- Abstract P5 motifs (red/black/white, halftone, comic panels, ransom type) are fine.
+- React Bits components are vendored under `src/persona/vendor/react-bits/` with `ATTRIBUTION.md`.
+
+## Deploy
+
+`deploy.yml` / `ci.yml` run `persona:pull` with `secrets.P5_ASSETS_KEY` before `npm run build`. Do not rename the secret or retarget the Pages project.

@@ -23,6 +23,7 @@ detail here. Deeper product text lives in `docs/design-spec.md`.
 | `50_prompt.mdc` | `src/prompt/**` |
 | `55_catalogue.mdc` | `src/catalogue/**` |
 | `56_playground.mdc` | `src/playground/**` |
+| `57_persona.mdc` | `src/persona/**`, pull script — licensed Persona gallery |
 | `60_testing.mdc` | Tests, e2e, `scripts/spec-*` |
 | `70_deploy.mdc` | Wrangler, `_headers`, `_redirects`, GHA |
 | `80_a11y.mdc` | Always — accessibility floor |

@@ -39,6 +39,10 @@ The package build writes the whole catalogue into the tarball (no hand-maintaine
 
 There is no separate authoring-prompt file in the repo. `prompts.full` is the recreate prompt built from the specimen. `prompts.adapt` is the port-into-this-codebase prompt. `spec` and `contract` are the design note and the machine contract.
 
+## Persona gallery
+
+`/persona` is a separate flashy experience (calling card, thief select, filtered galleries) using Humza’s licensed Persona 5 assets. Assets are pulled at **build time** by `npm run persona:pull` (`scripts/pull-persona-assets.mjs`) with `P5_ASSETS_KEY` — never from the browser, never committed. Without the key, pages render placeholder frames from `src/persona/data/catalogue.json`. See `.cursor/rules/57_persona.mdc`.
+
 ## Monochrome chrome
 
 Site chrome is monochrome by policy, in both light and dark. The stored choice lives in `localStorage` under `archive-theme`. The applied theme is `data-theme` on `documentElement`. With nothing stored, chrome follows `prefers-color-scheme`. The only accent is `--verdigris` (`#4E9E8F` in dark, `#1D6B5E` in light), used solely for interactive affordances (focus rings, active states, copy confirmation). Never use it decoratively or as a gradient. Colour on the page otherwise comes only from specimens rendered inside previews.
