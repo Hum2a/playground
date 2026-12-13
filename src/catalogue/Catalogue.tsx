@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
   INSPIRATION_DIRECTORY,
@@ -251,6 +251,8 @@ export function Catalogue() {
     overscanRows: 2,
   })
   const plateSlice = filtered.slice(plateWin.start, plateWin.end)
+  const [showBackTop,setShowBackTop]=useState(false)
+  useEffect(()=>{const f=()=>setShowBackTop(window.scrollY>window.innerHeight*2);f();window.addEventListener('scroll',f,{passive:true});return ()=>window.removeEventListener('scroll',f)},[])
 
   return (
     <div className="catalogue" data-view={view}>
@@ -299,6 +301,7 @@ export function Catalogue() {
           />
         ))}
       </div>
+      {showBackTop ? <button type="button" className="catalogue__back-top" onClick={()=>{const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});document.querySelector<HTMLInputElement>('.filter-bar__search input')?.focus({preventScroll:true})}}>↑ Top · {filtered.length}</button> : null}
       {filtered.length === 0 ? (
         <StatusPanel
           kicker="Empty"

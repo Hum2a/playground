@@ -16,3 +16,6 @@ export function isCatalogueView(value: string | null): value is CatalogueView {
 export function catalogueViewOption(view: CatalogueView) {
   return CATALOGUE_VIEW_OPTIONS.find((option) => option.id === view)!
 }
+
+/** Track never wider than its container (MUD-123). */
+export function effectiveMinTrackPx(minTrackPx:number,containerWidth:number){return containerWidth>0?Math.min(minTrackPx,containerWidth):minTrackPx}
