@@ -297,3 +297,8 @@
   color: var(--pewter);
   font-size: var(--text-xs);
 }
+
+.route-fallback{min-height:calc(100dvh - var(--shell-sticky-offset))}
+.route-fallback__skeleton{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:var(--space-4);margin-top:var(--space-5)}
+.route-fallback__skeleton span{aspect-ratio:4/3;background:var(--panel);border:var(--hairline)}
+@media (prefers-reduced-motion:no-preference){.route-fallback__skeleton span{animation:archive-load 1.1s var(--motion-ease) infinite alternate}}

@@ -24,7 +24,7 @@ export function SpecimenPlate({
   onTagClick,
 }: SpecimenPlateProps) {
   const { ref, visible } = useFrameVisibility()
-  const { payload, error, loading } = useSpecimenPayload(specimen, visible)
+  const { payload, error, loading, retry } = useSpecimenPayload(specimen, visible)
   const prefersReduced = usePrefersReducedMotion()
   const [play, setPlay] = useState(false)
   const detailPath = `/s/${specimen.id}`
@@ -77,7 +77,8 @@ export function SpecimenPlate({
           >
             {error ? (
               <p className="specimen-plate__preview-error" role="alert">
-                Preview unavailable
+                Preview unavailable{' '}
+                <button type="button" onClick={retry}>Retry</button>
               </p>
             ) : null}
           </div>

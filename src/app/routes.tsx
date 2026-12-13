@@ -54,6 +54,9 @@ function RouteFallback() {
     >
       <span className="route-fallback__label">Loading</span>
       <span className="route-fallback__bar" aria-hidden="true" />
+      <div className="route-fallback__skeleton" aria-hidden="true">
+        <span /><span /><span /><span /><span /><span />
+      </div>
     </div>
   )
 }
