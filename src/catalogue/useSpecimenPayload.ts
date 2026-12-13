@@ -9,6 +9,7 @@ import type { Specimen, SpecimenPayload } from '../specimens/types'
 export function useSpecimenPayload(specimen: Specimen, enabled: boolean) {
   const [payload, setPayload] = useState<SpecimenPayload | null>(null)
   const [error, setError] = useState<Error | null>(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     if (!enabled) {
@@ -34,7 +35,7 @@ export function useSpecimenPayload(specimen: Specimen, enabled: boolean) {
     return () => {
       cancelled = true
     }
-  }, [specimen, enabled])
+  }, [specimen, enabled, attempt])
 
-  return { payload, error, loading: enabled && !payload && !error }
+  return { payload, error, loading: enabled && !payload && !error, retry: () => setAttempt((a) => a + 1) }
 }

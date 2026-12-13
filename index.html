@@ -57,7 +57,25 @@
     <title>Specimen Archive</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static shell skeleton (MUD-135): paints before JS, replaced by React. -->
+      <div style="min-height:100dvh;background:#12141a;color:#e6e8ec;font-family:system-ui,sans-serif">
+        <header style="display:flex;justify-content:space-between;align-items:center;min-height:3.75rem;padding:0 1.25rem;border-bottom:1px solid #2c313c">
+          <strong style="letter-spacing:.08em;text-transform:uppercase;font-size:.8125rem">Specimen Archive</strong>
+          <span style="color:#8a92a0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase">Catalogue · Playground · Docs · About</span>
+        </header>
+        <main style="padding:2rem 1.25rem">
+          <h1 style="font-size:2rem;margin:0 0 1rem">Specimen Archive</h1>
+          <p style="color:#8a92a0;max-width:46ch">A catalogue of portable motion artifacts with live previews and one-click recreation prompts.</p>
+          <div aria-hidden="true" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1rem;margin-top:2rem">
+            <div style="aspect-ratio:4/3;background:#1b1e26;border:1px solid #2c313c"></div>
+            <div style="aspect-ratio:4/3;background:#1b1e26;border:1px solid #2c313c"></div>
+            <div style="aspect-ratio:4/3;background:#1b1e26;border:1px solid #2c313c"></div>
+          </div>
+        </main>
+        <footer style="padding:1rem 1.25rem;border-top:1px solid #2c313c;color:#8a92a0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase">Specimen Archive</footer>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

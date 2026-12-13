@@ -42,7 +42,9 @@ function intersectsExpandedViewport(
 }
 
 /** Mount when near viewport; unmount when outside the expanded margin. */
-export function useFrameVisibility(rootMargin = '50% 0px') {
+export function useFrameVisibility(rootMargin?: string) {
+  // MUD-139: on touch/narrow/Save-Data only mount previews actually on screen.
+  const effectiveMargin = rootMargin ?? (typeof window !== 'undefined' && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760 || (navigator as {connection?:{saveData?:boolean}}).connection?.saveData) ? '0px' : '50% 0px')
   const ref = useRef<HTMLDivElement>(null)
   // Start false so offscreen cells never mount iframes before IO runs.
   const [visible, setVisible] = useState(false)
@@ -52,18 +54,18 @@ export function useFrameVisibility(rootMargin = '50% 0px') {
     if (!el) return
 
     // Sync above-fold check avoids a blank flash for cells already in view.
-    setVisible(intersectsExpandedViewport(el.getBoundingClientRect(), rootMargin))
+    setVisible(intersectsExpandedViewport(el.getBoundingClientRect(), effectiveMargin))
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         setVisible(entry.isIntersecting)
       },
-      { root: null, rootMargin, threshold: 0 },
+      { root: null, rootMargin: effectiveMargin, threshold: 0 },
     )
 
     observer.observe(el)
     return () => observer.disconnect()
-  }, [rootMargin])
+  }, [effectiveMargin])
 
   return { ref, visible }
 }
