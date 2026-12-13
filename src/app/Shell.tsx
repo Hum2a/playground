@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { RouteErrorBoundary } from './RouteErrorBoundary'
 import { ThemeToggle } from './ThemeToggle'
@@ -32,6 +33,9 @@ export function Shell() {
   const onCatalogue = pathname === '/'
   const skipHref = onCatalogue ? '#catalogue-filters' : '#main-content'
   const skipLabel = onCatalogue ? 'Skip to filters' : 'Skip to content'
+  const [menuOpen,setMenuOpen]=useState(false)
+  useEffect(()=>{setMenuOpen(false)},[pathname])
+  useEffect(()=>{if(!menuOpen)return;const f=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenuOpen(false)};document.addEventListener('keydown',f);return ()=>document.removeEventListener('keydown',f)},[menuOpen])
 
   return (
     <div className="shell">
@@ -43,8 +47,9 @@ export function Shell() {
           <ArchiveMark />
           <span className="shell__wordmark-text">Specimen Archive</span>
         </NavLink>
-        <div className="shell__tools">
-          <nav className="shell__nav" aria-label="Primary">
+        <button type="button" className="shell__menu-btn" aria-expanded={menuOpen} aria-controls="primary-nav" aria-label={menuOpen?'Close menu':'Open menu'} onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?'×':'☰'}</button>
+        <div className={menuOpen?'shell__tools shell__tools--open':'shell__tools'}>
+          <nav className="shell__nav" id="primary-nav" aria-label="Primary">
             <NavLink to="/" end className="shell__nav-link">
               Catalogue
             </NavLink>
