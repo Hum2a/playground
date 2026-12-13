@@ -38,13 +38,6 @@ export function LazyGallery({ assets }: Props) {
 
   const slice = useMemo(() => assets.slice(0, visible), [assets, visible])
 
-  useEffect(() => {
-    if (openIndex == null) return
-    if (openIndex >= visible) {
-      setVisible((v) => Math.min(assets.length, Math.max(v, openIndex + 1)))
-    }
-  }, [openIndex, visible, assets.length])
-
   if (assets.length === 0) {
     return <p className="p5-empty">No assets match these filters.</p>
   }

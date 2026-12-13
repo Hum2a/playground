@@ -31,7 +31,7 @@ export function AssetMedia({ asset, alt, className, style, label }: Props) {
   }
 
   return (
-    <div
+    <span
       className={`p5-placeholder ${className ?? ''}`}
       style={{
         ...style,
@@ -50,6 +50,6 @@ export function AssetMedia({ asset, alt, className, style, label }: Props) {
           </span>
         ) : null}
       </span>
-    </div>
+    </span>
   )
 }

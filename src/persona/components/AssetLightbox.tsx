@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import type { PersonaAsset } from '../data/assets'
 import { AssetMedia } from './AssetMedia'
 
@@ -41,11 +42,11 @@ export function AssetLightbox({ assets, index, onClose, onIndexChange }: Props) 
 
   const asset = assets[index]
   const count = assets.length
-  const canPrev = count > 1
-  const canNext = count > 1
+  const canNav = count > 1
 
+  // Open once: trap focus, lock scroll, restore on close. Do not re-run when
+  // the viewed asset changes (that would steal focus from Next/Prev).
   useEffect(() => {
-    if (!asset) return
     const previous = document.activeElement
     const panel = panelRef.current
     const first = panel ? enabledFocusable(panel)[0] : undefined
@@ -88,10 +89,11 @@ export function AssetLightbox({ assets, index, onClose, onIndexChange }: Props) 
       const lastItem = items[items.length - 1]
       const active = document.activeElement
       const inside = active instanceof Node && panel.contains(active)
-      if (event.shiftKey && (!inside || active === firstItem)) {
+      const onPanel = active === panel
+      if (event.shiftKey && (!inside || active === firstItem || onPanel)) {
         event.preventDefault()
         lastItem.focus()
-      } else if (!event.shiftKey && (!inside || active === lastItem)) {
+      } else if (!event.shiftKey && (!inside || active === lastItem || onPanel)) {
         event.preventDefault()
         firstItem.focus()
       }
@@ -103,13 +105,15 @@ export function AssetLightbox({ assets, index, onClose, onIndexChange }: Props) 
       document.body.style.overflow = prevOverflow
       if (previous instanceof HTMLElement) previous.focus()
     }
-  }, [asset])
+    // Mount/unmount only — parent unmounts this component when closed.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   if (!asset) return null
 
   const title = asset.character || asset.category || 'Asset'
 
-  return (
+  return createPortal(
     <div className="p5-lightbox">
       <button
         type="button"
@@ -144,7 +148,7 @@ export function AssetLightbox({ assets, index, onClose, onIndexChange }: Props) 
             type="button"
             className="p5-lightbox__nav p5-lightbox__nav--prev"
             aria-label="Previous asset"
-            disabled={!canPrev}
+            disabled={!canNav}
             onClick={() => onIndexChange((index - 1 + count) % count)}
             data-p5-target
           >
@@ -162,7 +166,7 @@ export function AssetLightbox({ assets, index, onClose, onIndexChange }: Props) 
             type="button"
             className="p5-lightbox__nav p5-lightbox__nav--next"
             aria-label="Next asset"
-            disabled={!canNext}
+            disabled={!canNav}
             onClick={() => onIndexChange((index + 1) % count)}
             data-p5-target
           >
@@ -197,6 +201,7 @@ export function AssetLightbox({ assets, index, onClose, onIndexChange }: Props) 
           ) : null}
         </dl>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

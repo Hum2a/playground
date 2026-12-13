@@ -406,6 +406,7 @@
 /* —— Placeholders —— */
 .p5-placeholder {
   position: relative;
+  display: grid;
   width: 100%;
   min-height: 8rem;
   background:
@@ -419,7 +420,6 @@
     ),
     #161616;
   border: 1px solid var(--p5-rule);
-  display: grid;
   place-items: end stretch;
   overflow: hidden;
 }
@@ -861,18 +861,16 @@
   display: grid;
   place-items: center;
   padding: 1rem 0;
-  /* Decorative BounceCards — don't intercept clicks meant for the full-set gallery. */
-  pointer-events: none;
 }
 .p5-char__chroma {
   margin: 1rem 0;
-  pointer-events: none;
 }
 .p5-gridmotion-wrap {
   height: 280px;
   margin-bottom: 1rem;
   border: 1px solid var(--p5-rule);
   overflow: hidden;
+  /* Decorative GridMotion — keep hover off so it can't steal gallery clicks. */
   pointer-events: none;
 }
 .p5-grid-cell {
