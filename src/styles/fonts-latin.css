@@ -4,7 +4,7 @@
 @font-face {
   font-family: 'Archivo Variable';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 100 900;
   font-stretch: 62% 125%;
   src: url('@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2')
@@ -17,7 +17,7 @@
 @font-face {
   font-family: 'Archivo Variable';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 100 900;
   font-stretch: 62% 125%;
   src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2')
@@ -31,7 +31,7 @@
 @font-face {
   font-family: 'Inter Tight Variable';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 100 900;
   src: url('@fontsource-variable/inter-tight/files/inter-tight-latin-ext-wght-normal.woff2')
     format('woff2-variations');
@@ -43,7 +43,7 @@
 @font-face {
   font-family: 'Inter Tight Variable';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 100 900;
   src: url('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2')
     format('woff2-variations');
@@ -56,7 +56,7 @@
 @font-face {
   font-family: 'JetBrains Mono Variable';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 100 800;
   src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2')
     format('woff2-variations');
@@ -68,7 +68,7 @@
 @font-face {
   font-family: 'JetBrains Mono Variable';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 100 800;
   src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')
     format('woff2-variations');
