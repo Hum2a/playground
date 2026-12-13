@@ -108,6 +108,28 @@ function localName(asset) {
   return `${asset.id}.webp`
 }
 
+async function readJsonIfPresent(filePath) {
+  try {
+    return JSON.parse(await readFile(filePath, 'utf8'))
+  } catch {
+    return null
+  }
+}
+
+/** True when a prior pull in this workspace already produced usable files + paths. */
+async function hasUsablePull() {
+  const generated = await readJsonIfPresent(GENERATED_PATHS)
+  if (!generated?.ready || !generated.paths || Object.keys(generated.paths).length === 0) {
+    return false
+  }
+  // Spot-check that at least one referenced file still exists on disk.
+  for (const rel of Object.values(generated.paths)) {
+    const abs = path.join(ROOT, 'public', String(rel).replace(/^\//, ''))
+    if (await exists(abs)) return true
+  }
+  return false
+}
+
 async function writePlaceholderIndex(catalogue, reason) {
   const index = {
     ready: false,
@@ -137,6 +159,15 @@ async function main() {
   )
 
   if (!key) {
+    // Critical: `npm run build` runs this via `prebuild`. Deploy already pulled
+    // with the secret in a prior step — never wipe that ready index when the
+    // Build step lacks P5_ASSETS_KEY in its env.
+    if (await hasUsablePull()) {
+      log(
+        'P5_ASSETS_KEY missing — keeping existing ready pull (do not clobber)',
+      )
+      return
+    }
     log('P5_ASSETS_KEY missing — skipping downloads (placeholder mode)')
     await writePlaceholderIndex(catalogue, 'missing-key')
     return

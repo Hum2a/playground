@@ -44,6 +44,8 @@ jobs:
         run: npm run persona:pull
 
       - name: Build site
+        env:
+          P5_ASSETS_KEY: ${{ secrets.P5_ASSETS_KEY }}
         run: npm run build
 
       - name: Build npm package
