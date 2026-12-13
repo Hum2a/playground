@@ -153,3 +153,20 @@
   color: var(--chalk);
   border-bottom-color: var(--rule);
 }
+
+/* MUD-124/127 mobile plate */
+@media (max-width:760px){
+  .specimen-plate{gap:var(--space-2);padding:var(--space-3)}
+  .specimen-plate__inspired,.specimen-plate__tags{display:none}
+  .specimen-plate__title a{display:flex;align-items:center;min-height:44px}
+  .specimen-plate__facets{display:flex;flex-wrap:wrap;gap:8px}
+  .specimen-plate__filter-btn{border:1px solid var(--rule);padding:6px 10px;min-height:32px;background:var(--ink)}
+  .specimen-plate__filter-btn:active{border-color:var(--verdigris);color:var(--chalk)}
+  .specimen-plate__actions{gap:var(--space-2)}
+  .specimen-plate__actions .copy-button{flex:1}
+  .specimen-plate__actions .copy-button__btn{width:100%;min-height:44px}
+  .specimen-plate__open{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--space-2);border:1px solid var(--rule)}
+}
+@media (pointer:coarse){
+  .specimen-plate__filter-btn{min-height:36px;padding:6px 10px}
+}
