@@ -123,3 +123,16 @@ a {
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
+
+
+/* MUD-126/128/141 touch, inputs, pressed states */
+.shell :where(a,button,input,textarea,select){touch-action:manipulation;-webkit-tap-highlight-color:color-mix(in srgb,var(--verdigris) 25%,transparent)}
+.shell :where(button,a):active{opacity:.75}
+@media (prefers-reduced-motion:no-preference){.shell :where(button):active{transform:translateY(1px)}}
+@media (hover:none){.shell :where(a,button):hover{border-bottom-color:transparent}}
+@media (pointer:coarse){
+  .shell :where(button,input,textarea,select){min-height:var(--tap-min)}
+  .shell :where(.shell__nav-link,.shell__footer-nav a,.specimen-detail__back,.specimen-detail__siblings a,.specimen-detail__fork-link,.specimen-plate__open){display:inline-flex;align-items:center;min-height:var(--tap-min);padding-inline:var(--space-1)}
+  .shell :where(input,textarea,select),.cm-content{font-size:max(16px,1rem)!important}
+}
+@media (max-width:800px){.shell :where(input,textarea,select){font-size:max(16px,1rem)}}

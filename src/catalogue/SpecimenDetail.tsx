@@ -62,7 +62,7 @@ export function SpecimenDetail() {
   const prefersReduced = usePrefersReducedMotion()
   const frameRef = useRef<PreviewFrameHandle>(null)
   const [tab, setTab] = useState<TabId>('spec')
-  const [controlsOpen, setControlsOpen] = useState(true)
+  const [controlsOpen, setControlsOpen] = useState(()=>typeof window==='undefined'||window.matchMedia('(min-width: 801px)').matches)
   const baseId = useId()
   const seededFor = useRef<string | null>(null)
   const [controls, setControls] = useState<HarnessControls>(DEFAULT_CONTROLS)
@@ -256,8 +256,6 @@ export function SpecimenDetail() {
         <div className="specimen-detail__preview-col">
           <div
             className="specimen-detail__preview-wrap"
-            tabIndex={0}
-            aria-label={`Preview: ${specimen.preview.label}`}
           >
             <PreviewFrame
               ref={frameRef}
@@ -369,6 +367,10 @@ export function SpecimenDetail() {
             )
           })}
         </div>
+      </div>
+      <div className="specimen-detail__action-bar">
+        <CopyButton text={prompts.full} mode="full" />
+        <Link to={`/playground?fork=${encodeURIComponent(specimen.id)}`}>Open in Playground</Link>
       </div>
     </div>
   )

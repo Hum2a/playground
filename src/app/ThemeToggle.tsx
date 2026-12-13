@@ -33,7 +33,8 @@ export function ThemeToggle() {
     <button
       type="button"
       className="shell__theme"
-      aria-label={next === 'light' ? 'Use light theme' : 'Use dark theme'}
+      aria-label={`Switch to ${next} theme (current: ${theme})`}
+      title={`Theme: ${theme} — switch to ${next}`}
       aria-pressed={theme === 'light'}
       onClick={() => {
         applyArchiveTheme(next)
@@ -42,7 +43,7 @@ export function ThemeToggle() {
         setTheme(next)
       }}
     >
-      {next === 'light' ? 'Light' : 'Dark'}
+      <span aria-hidden="true">{theme === 'light' ? '☀' : '☾'}</span>
     </button>
   )
 }

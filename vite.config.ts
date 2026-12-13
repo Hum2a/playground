@@ -4,7 +4,16 @@ import react from '@vitejs/plugin-react'
 import { packageDocs } from './scripts/package-docs.ts'
 
 export default defineConfig({
-  plugins: [react(), packageDocs()],
+  plugins: [react(), packageDocs(), {
+      name: 'preload-critical-fonts',
+      transformIndexHtml: {
+        order: 'post' as const,
+        handler(_html: string, ctx: { bundle?: Record<string, unknown> }) {
+          const files = Object.keys(ctx.bundle ?? {}).filter((f) => /-(latin)-(wdth|wght)-normal-[^/]*\.woff2$/.test(f))
+          return files.map((f) => ({ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `/${f}` }, injectTo: 'head' as const }))
+        },
+      },
+    }],
   build: {
     modulePreload: {
       // Do not preload catalogue/specimen chunks from the entry — Shell (LCP
