@@ -8,7 +8,7 @@ import {
 } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const generatedPath = path.join(root, 'src/persona/data/generated-paths.json')
@@ -24,9 +24,14 @@ const PLACEHOLDER = {
   paths: {},
 }
 
+/** Snapshot whatever the workspace had so `npm test` cannot change the next build’s mode. */
+let priorGenerated = null
+let priorIndex = null
+let priorGeneratedExisted = false
+let priorIndexExisted = false
+
 function runPull(extraEnv = {}) {
-  const env = { ...process.env, ...extraEnv }
-  delete env.P5_ASSETS_KEY
+  const env = { ...process.env }
   for (const [k, v] of Object.entries(extraEnv)) {
     if (v === undefined) delete env[k]
     else env[k] = v
@@ -39,14 +44,38 @@ function runPull(extraEnv = {}) {
   })
 }
 
-afterEach(() => {
-  writeFileSync(generatedPath, JSON.stringify(PLACEHOLDER, null, 2) + '\n')
+function restorePriors() {
+  if (priorGeneratedExisted && priorGenerated != null) {
+    writeFileSync(generatedPath, priorGenerated)
+  } else {
+    writeFileSync(generatedPath, JSON.stringify(PLACEHOLDER, null, 2) + '\n')
+  }
+  if (priorIndexExisted && priorIndex != null) {
+    writeFileSync(indexPath, priorIndex)
+  } else if (existsSync(indexPath) && !priorIndexExisted) {
+    rmSync(indexPath, { force: true })
+  }
   rmSync(sampleFile, { force: true })
+}
+
+beforeAll(() => {
+  priorGeneratedExisted = existsSync(generatedPath)
+  priorIndexExisted = existsSync(indexPath)
+  priorGenerated = priorGeneratedExisted
+    ? readFileSync(generatedPath, 'utf8')
+    : null
+  priorIndex = priorIndexExisted ? readFileSync(indexPath, 'utf8') : null
+})
+
+afterAll(() => {
+  restorePriors()
 })
 
 describe('pull-persona-assets.mjs', () => {
   it('exits cleanly without P5_ASSETS_KEY and writes placeholder index', () => {
     writeFileSync(generatedPath, JSON.stringify(PLACEHOLDER, null, 2))
+    rmSync(sampleFile, { force: true })
+    // Ensure no stale ready files make hasUsablePull true.
     const result = runPull()
     expect(result.status).toBe(0)
     expect(result.stdout).toMatch(/missing-key|P5_ASSETS_KEY missing/i)
@@ -54,6 +83,7 @@ describe('pull-persona-assets.mjs', () => {
     const index = JSON.parse(readFileSync(indexPath, 'utf8'))
     expect(index.ready).toBe(false)
     expect(index.reason).toBe('missing-key')
+    restorePriors()
   })
 
   it('does not clobber an existing ready pull when the key is missing', () => {
@@ -84,5 +114,6 @@ describe('pull-persona-assets.mjs', () => {
     )
     const index = JSON.parse(readFileSync(indexPath, 'utf8'))
     expect(index.ready).toBe(true)
+    restorePriors()
   })
 })

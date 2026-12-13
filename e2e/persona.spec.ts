@@ -1,13 +1,24 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('persona gallery', () => {
-  test('/persona renders calling card in placeholder mode', async ({ page }) => {
+  test('/persona renders calling card and thief select', async ({ page }) => {
     await page.goto('/persona')
     await expect(page.getByRole('heading', { name: /take your heart/i })).toBeVisible({
       timeout: 15_000,
     })
-    await expect(page.getByRole('status')).toContainText(/placeholder mode/i)
     await expect(page.getByRole('heading', { name: /character select/i })).toBeVisible()
+    // With P5_ASSETS_KEY (deploy/preview) real art is wired; without it, placeholders.
+    // Either way the gallery shell must load.
+    const placeholder = page.getByRole('status').filter({ hasText: /placeholder mode/i })
+    const readyBannerHidden = (await placeholder.count()) === 0
+    if (readyBannerHidden) {
+      await expect(page.locator('.p5-thief-card img, .p5-thief-card__media img').first()).toBeVisible({
+        timeout: 15_000,
+      })
+    } else {
+      await expect(placeholder).toBeVisible()
+      await expect(page.locator('.p5-placeholder').first()).toBeVisible()
+    }
   })
 
   test('/persona/gallery filters render', async ({ page }) => {
@@ -26,6 +37,8 @@ test.describe('persona gallery', () => {
 
   test('archive still has Persona nav link', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Persona' })).toBeVisible()
+    await expect(
+      page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Persona' }),
+    ).toBeVisible()
   })
 })

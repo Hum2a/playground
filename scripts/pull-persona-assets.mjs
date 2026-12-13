@@ -116,18 +116,19 @@ async function readJsonIfPresent(filePath) {
   }
 }
 
-/** True when a prior pull in this workspace already produced usable files + paths. */
+/** True when a prior pull already produced usable files for every mapped path. */
 async function hasUsablePull() {
   const generated = await readJsonIfPresent(GENERATED_PATHS)
   if (!generated?.ready || !generated.paths || Object.keys(generated.paths).length === 0) {
     return false
   }
-  // Spot-check that at least one referenced file still exists on disk.
-  for (const rel of Object.values(generated.paths)) {
-    const abs = path.join(ROOT, 'public', String(rel).replace(/^\//, ''))
-    if (await exists(abs)) return true
-  }
-  return false
+  const existing = await Promise.all(
+    Object.values(generated.paths).map(async (rel) => {
+      const abs = path.join(ROOT, 'public', String(rel).replace(/^\//, ''))
+      return exists(abs)
+    }),
+  )
+  return existing.every(Boolean)
 }
 
 async function writePlaceholderIndex(catalogue, reason) {
@@ -184,6 +185,11 @@ async function main() {
     log(`live manifest: ${manifest.count ?? liveById.size} assets`)
   } catch (err) {
     log(`manifest fetch failed: ${err.message}`)
+    if (await hasUsablePull()) {
+      log('manifest error — keeping existing ready pull (do not clobber)')
+      process.exitCode = 0
+      return
+    }
     await writePlaceholderIndex(catalogue, 'manifest-error')
     process.exitCode = 0
     return
