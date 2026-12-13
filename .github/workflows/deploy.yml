@@ -81,7 +81,8 @@ jobs:
             const body = [
               `Preview deploy: ${url}`,
               ``,
-              `Production: https://playground.humza-butt.space`,
+              `Production: https://playground.humza.website`,
+              `Also: https://playground.humza-butt.space`,
             ].join('\n');
             const { data: comments } = await github.rest.issues.listComments({
               owner: context.repo.owner,

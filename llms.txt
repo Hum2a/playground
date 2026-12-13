@@ -2,7 +2,9 @@
 
 > A catalogue of portable UI specimens and the `@hum2a/playground` React kit. The npm package is ESM, includes TypeScript declarations, and peers React instead of bundling it.
 
-Live catalogue: https://playground.humza.website
+Live catalogue: https://playground.humza.website (also https://playground.humza-butt.space)
+
+Routes: `/` catalogue · `/s/:id` detail · `/playground` editor · `/persona` Persona 5 experience · `/persona/gallery` gallery + lightbox · `/docs` package docs · `/about`.
 
 Use the installed package's llms.txt and docs when available: they match the installed version. For new integrations, use the API reference below. Do not infer package exports from the archive website's internal source files.
 
