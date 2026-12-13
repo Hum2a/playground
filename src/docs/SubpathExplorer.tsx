@@ -107,7 +107,7 @@ console.log(${ident}.ref, ${ident}.title, files.html.length)`
         <div className="subpath-explorer__selected-head">
           <div>
             <p className="mono-label">{selected.ref} · {selected.facets.kind} · {selected.facets.tech}</p>
-            <h4 className="subpath-explorer__selected-title">{selected.title}</h4>
+            <h3 className="subpath-explorer__selected-title">{selected.title}</h3>
           </div>
           <Link to={`/s/${selected.id}`} className="docs-inline-link">
             Open live plate →

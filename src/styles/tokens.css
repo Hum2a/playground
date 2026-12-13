@@ -3,7 +3,8 @@
   --ink: #12141a;
   --panel: #1b1e26;
   --rule: #2c313c;
-  --pewter: #767e8c;
+  --pewter: #8a92a0;
+  --disabled: #8a92a0;
   --chalk: #e6e8ec;
   --verdigris: #4e9e8f;
   --grid: color-mix(in srgb, var(--rule) 70%, transparent);
