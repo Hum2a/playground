@@ -16,6 +16,7 @@ Flashy `/persona` routes (`src/persona/`) — separate from monochrome archive c
 - **Build-time only** — no browser fetches (no CORS). Never commit binaries or keys.
 - Pull: `npm run persona:pull` → `scripts/pull-persona-assets.mjs` → `public/persona/files/` (gitignored).
 - Missing key → exit 0, placeholder mode via `src/persona/data/catalogue.json` metadata.
+- **Never clobber:** if a ready pull already exists on disk and the key is missing (e.g. `prebuild` during `npm run build` without the secret in that step’s env), keep the ready index. Workflows must pass `P5_ASSETS_KEY` to **both** the pull step and the Build step.
 - Skip files &gt; 25 MiB (Pages limit). Prefer the curated selection already in `catalogue.json`.
 
 ## Hard rules

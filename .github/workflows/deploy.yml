@@ -43,6 +43,10 @@ jobs:
         run: npm run persona:pull
 
       - name: Build
+        # prebuild also runs persona:pull — must see the same secret or it
+        # would overwrite generated-paths.json with placeholder mode.
+        env:
+          P5_ASSETS_KEY: ${{ secrets.P5_ASSETS_KEY }}
         run: npm run build
 
       - name: npm package smoke test

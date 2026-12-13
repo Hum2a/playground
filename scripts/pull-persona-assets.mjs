@@ -108,6 +108,29 @@ function localName(asset) {
   return `${asset.id}.webp`
 }
 
+async function readJsonIfPresent(filePath) {
+  try {
+    return JSON.parse(await readFile(filePath, 'utf8'))
+  } catch {
+    return null
+  }
+}
+
+/** True when a prior pull already produced usable files for every mapped path. */
+async function hasUsablePull() {
+  const generated = await readJsonIfPresent(GENERATED_PATHS)
+  if (!generated?.ready || !generated.paths || Object.keys(generated.paths).length === 0) {
+    return false
+  }
+  const existing = await Promise.all(
+    Object.values(generated.paths).map(async (rel) => {
+      const abs = path.join(ROOT, 'public', String(rel).replace(/^\//, ''))
+      return exists(abs)
+    }),
+  )
+  return existing.every(Boolean)
+}
+
 async function writePlaceholderIndex(catalogue, reason) {
   const index = {
     ready: false,
@@ -137,6 +160,15 @@ async function main() {
   )
 
   if (!key) {
+    // Critical: `npm run build` runs this via `prebuild`. Deploy already pulled
+    // with the secret in a prior step — never wipe that ready index when the
+    // Build step lacks P5_ASSETS_KEY in its env.
+    if (await hasUsablePull()) {
+      log(
+        'P5_ASSETS_KEY missing — keeping existing ready pull (do not clobber)',
+      )
+      return
+    }
     log('P5_ASSETS_KEY missing — skipping downloads (placeholder mode)')
     await writePlaceholderIndex(catalogue, 'missing-key')
     return
@@ -153,6 +185,11 @@ async function main() {
     log(`live manifest: ${manifest.count ?? liveById.size} assets`)
   } catch (err) {
     log(`manifest fetch failed: ${err.message}`)
+    if (await hasUsablePull()) {
+      log('manifest error — keeping existing ready pull (do not clobber)')
+      process.exitCode = 0
+      return
+    }
     await writePlaceholderIndex(catalogue, 'manifest-error')
     process.exitCode = 0
     return
