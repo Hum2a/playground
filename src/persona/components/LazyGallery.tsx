@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import AnimatedContent from '../vendor/react-bits/AnimatedContent/AnimatedContent'
 import SpotlightCard from '../vendor/react-bits/SpotlightCard/SpotlightCard'
 import type { PersonaAsset } from '../data/assets'
+import { AssetLightbox } from './AssetLightbox'
 import { AssetMedia } from './AssetMedia'
 
 const PAGE = 24
@@ -12,10 +13,12 @@ type Props = {
 
 export function LazyGallery({ assets }: Props) {
   const [visible, setVisible] = useState(PAGE)
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
   const sentinel = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     setVisible(PAGE)
+    setOpenIndex(null)
   }, [assets])
 
   useEffect(() => {
@@ -42,29 +45,54 @@ export function LazyGallery({ assets }: Props) {
   return (
     <div className="p5-gallery">
       <ul className="p5-gallery__grid">
-        {slice.map((asset, i) => (
-          <li key={asset.id}>
-            <AnimatedContent distance={28} duration={0.55} delay={Math.min(i % PAGE, 8) * 0.03} threshold={0.05}>
-              <SpotlightCard
-                className="p5-gallery__card"
-                spotlightColor="rgba(230, 0, 18, 0.35)"
-                intensity={0.7}
+        {slice.map((asset, i) => {
+          const ratio =
+            asset.width && asset.height && asset.height > 0
+              ? `${asset.width} / ${asset.height}`
+              : '1 / 1'
+          const label = asset.character || asset.category
+          return (
+            <li key={asset.id}>
+              <AnimatedContent
+                distance={28}
+                duration={0.55}
+                delay={Math.min(i % PAGE, 8) * 0.03}
+                threshold={0.05}
               >
-                <AssetMedia
-                  asset={asset}
-                  alt={`${asset.character || asset.category}: ${asset.filename}`}
-                  className="p5-gallery__media"
-                  label={asset.character || asset.category}
-                />
-                <div className="p5-gallery__caption">
-                  <strong>{asset.character || asset.category}</strong>
-                  <span>{asset.game}</span>
-                  <span className="p5-gallery__cat">{asset.category}</span>
-                </div>
-              </SpotlightCard>
-            </AnimatedContent>
-          </li>
-        ))}
+                <SpotlightCard
+                  className="p5-gallery__card"
+                  spotlightColor="rgba(230, 0, 18, 0.35)"
+                  intensity={0.7}
+                >
+                  <button
+                    type="button"
+                    className="p5-gallery__hit"
+                    onClick={() => setOpenIndex(i)}
+                    aria-label={`Open ${label}: ${asset.filename}`}
+                    data-p5-target
+                  >
+                    <span
+                      className="p5-gallery__media-frame"
+                      style={{ aspectRatio: ratio }}
+                    >
+                      <AssetMedia
+                        asset={asset}
+                        alt={`${label}: ${asset.filename}`}
+                        className="p5-gallery__media"
+                        label={label}
+                      />
+                    </span>
+                    <span className="p5-gallery__caption">
+                      <strong>{label}</strong>
+                      <span>{asset.game}</span>
+                      <span className="p5-gallery__cat">{asset.category}</span>
+                    </span>
+                  </button>
+                </SpotlightCard>
+              </AnimatedContent>
+            </li>
+          )
+        })}
       </ul>
       {visible < assets.length ? (
         <div ref={sentinel} className="p5-gallery__more" aria-hidden="true" />
@@ -73,6 +101,14 @@ export function LazyGallery({ assets }: Props) {
           Showing {assets.length} / {assets.length}
         </p>
       )}
+      {openIndex != null ? (
+        <AssetLightbox
+          assets={assets}
+          index={openIndex}
+          onClose={() => setOpenIndex(null)}
+          onIndexChange={setOpenIndex}
+        />
+      ) : null}
     </div>
   )
 }

@@ -32,6 +32,21 @@ test.describe('persona gallery', () => {
     await expect(page.getByText(/matches/i)).toBeVisible()
   })
 
+  test('/persona/gallery opens lightbox from a card', async ({ page }) => {
+    await page.goto('/persona/gallery?category=Portraits')
+    const card = page.locator('.p5-gallery__hit').first()
+    await expect(card).toBeVisible({ timeout: 15_000 })
+    await card.click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByText(/filename/i)).toBeVisible()
+    await expect(dialog.getByText(/^1\s*\/\s*\d+/)).toBeVisible()
+    await page.keyboard.press('ArrowRight')
+    await expect(dialog.getByText(/^2\s*\/\s*\d+/)).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+  })
+
   test('/persona/thieves/joker opens character page', async ({ page }) => {
     await page.goto('/persona/thieves/joker')
     await expect(page.getByRole('heading', { name: 'Joker', exact: true })).toBeVisible({

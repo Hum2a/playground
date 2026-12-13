@@ -51,8 +51,8 @@ export function PersonaGalleryPage() {
           />
         </h1>
         <p className="p5-lede">
-          Filters use manifest fields (game, category, character). Images lazy-load; placeholders
-          keep layout honest without the key.
+          Filters use manifest fields (game, category, character). Cards show each asset uncropped;
+          click or press Enter to open the full frame with metadata.
         </p>
       </header>
 
