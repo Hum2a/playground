@@ -270,3 +270,21 @@
   }
 }
 
+
+.filter-bar__sheet-footer{display:none}
+.filter-bar__active-chips{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+@media (max-width:760px){
+  /* MUD-121: collapsed bar is compact and not pinned */
+  .filter-bar{position:static;padding-block:var(--space-2);margin-bottom:var(--space-3)}
+  .filter-bar__view{display:none}
+  .filter-bar__top{gap:var(--space-2)}
+  .filter-bar__top-row{flex-wrap:nowrap}
+  .filter-bar__toggle,.filter-bar__clear,.filter-bar__chip{min-height:44px}
+  .filter-bar__search input{min-height:44px;font-size:16px}
+  /* MUD-120: open filters are a scrollable bottom sheet */
+  .filter-bar:not(.filter-bar--collapsed) .filter-bar__body{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:85dvh;overflow-y:auto;background:var(--ink);border-top:var(--hairline);padding:var(--space-4) var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom));display:block;box-shadow:0 -12px 32px rgb(0 0 0/.35)}
+  .filter-bar__sheet-footer{display:flex;gap:var(--space-2);position:sticky;bottom:0;background:var(--ink);padding-top:var(--space-3);margin-top:var(--space-3)}
+  .filter-bar__sheet-footer>*{flex:1;min-height:48px}
+  .filter-bar__apply{border-color:var(--verdigris);color:var(--chalk)}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:760px){.filter-bar__body{transition:transform .18s ease}}

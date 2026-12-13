@@ -80,9 +80,20 @@ export function FilterBar({
   const [scrolledPast, setScrolledPast] = useState(false)
   const [pinnedOpen, setPinnedOpen] = useState(false)
   const narrow = useMediaQuery('(max-width: 760px)')
-  // Narrow screens start collapsed so plates reach the first viewport.
-  // Wide screens collapse only after the bar sticks.
   const collapsed = narrow ? !pinnedOpen : scrolledPast && !pinnedOpen
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
+  const activeEntries: {label:string;clear:()=>void}[] = [
+    ...FACET_KEYS.filter(k=>filters[k]).map(k=>({label:`${FACET_LABELS[k]}: ${filters[k]}`,clear:()=>onFacetChange(k,null)})),
+    ...(filters.franchise?[{label:franchiseLabel(filters.franchise),clear:()=>onFranchiseChange(null)}]:[]),
+    ...(filters.work?[{label:works.find(w=>w.id===filters.work)?.label??filters.work,clear:()=>onWorkChange(null)}]:[]),
+  ]
+  useEffect(()=>{
+    if(!narrow||collapsed) return
+    bodyRef.current?.querySelector<HTMLElement>('button')?.focus()
+    const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){setPinnedOpen(false);toggleRef.current?.focus()}}
+    document.addEventListener('keydown',onKey);return ()=>document.removeEventListener('keydown',onKey)
+  },[narrow,collapsed])
 
   useEffect(() => {
     const sentinel = sentinelRef.current
@@ -145,14 +156,14 @@ export function FilterBar({
               ))}
             </div>
             {narrow || scrolledPast ? (
-              <button
+              <button ref={toggleRef}
                 type="button"
                 className="filter-bar__toggle"
                 aria-expanded={!collapsed}
                 aria-controls={bodyId}
                 onClick={() => setPinnedOpen((open) => !open)}
               >
-                {collapsed ? 'Show filters' : 'Hide filters'}
+                {collapsed ? `Filters${activeEntries.length?` (${activeEntries.length})`:''}` : 'Hide filters'}
               </button>
             ) : null}
             {active ? (
@@ -181,9 +192,14 @@ export function FilterBar({
               placeholder="Title, ref, slug, tags…"
             />
           </label>
+          {collapsed && activeEntries.length>0 ? (
+            <div className="filter-bar__active-chips" aria-label="Active filters">
+              {activeEntries.map(e=>(<button key={e.label} type="button" className="filter-bar__chip" onClick={e.clear} aria-label={`Remove filter ${e.label}`}>{e.label} ×</button>))}
+            </div>
+          ) : null}
         </div>
 
-        <div
+        <div ref={bodyRef}
           className="filter-bar__body"
           id={bodyId}
           hidden={collapsed}
@@ -300,6 +316,10 @@ export function FilterBar({
               </div>
             </fieldset>
           ) : null}
+        </div>
+        <div className="filter-bar__sheet-footer">
+          <button type="button" className="filter-bar__toggle" onClick={onClear}>Clear</button>
+          <button type="button" className="filter-bar__toggle filter-bar__apply" onClick={()=>{setPinnedOpen(false);toggleRef.current?.focus()}}>Show {resultCount} specimens</button>
         </div>
       </div>
       </div>
