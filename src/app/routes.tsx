@@ -19,6 +19,30 @@ const PackageDocs = lazy(() =>
   import('../docs/PackageDocs').then((m) => ({ default: m.PackageDocs })),
 )
 const About = lazy(() => import('./About').then((m) => ({ default: m.About })))
+const PersonaLayout = lazy(() =>
+  import('../persona/PersonaLayout').then((m) => ({ default: m.PersonaLayout })),
+)
+const PersonaHome = lazy(() =>
+  import('../persona/pages/PersonaHome').then((m) => ({ default: m.PersonaHome })),
+)
+const PersonaThieves = lazy(() =>
+  import('../persona/pages/PersonaThieves').then((m) => ({ default: m.PersonaThieves })),
+)
+const PersonaGalleryPage = lazy(() =>
+  import('../persona/pages/PersonaGalleryPage').then((m) => ({
+    default: m.PersonaGalleryPage,
+  })),
+)
+const PersonaCharacterPage = lazy(() =>
+  import('../persona/pages/PersonaCharacterPage').then((m) => ({
+    default: m.PersonaCharacterPage,
+  })),
+)
+const PersonaPersonasPage = lazy(() =>
+  import('../persona/pages/PersonaPersonasPage').then((m) => ({
+    default: m.PersonaPersonasPage,
+  })),
+)
 
 function RouteFallback() {
   return (
@@ -37,6 +61,55 @@ function RouteFallback() {
 export function AppRoutes() {
   return (
     <Routes>
+      <Route
+        path="persona"
+        element={
+          <Suspense fallback={<RouteFallback />}>
+            <PersonaLayout />
+          </Suspense>
+        }
+      >
+        <Route
+          index
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <PersonaHome />
+            </Suspense>
+          }
+        />
+        <Route
+          path="thieves"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <PersonaThieves />
+            </Suspense>
+          }
+        />
+        <Route
+          path="thieves/:id"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <PersonaCharacterPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="gallery"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <PersonaGalleryPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="personas"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <PersonaPersonasPage />
+            </Suspense>
+          }
+        />
+      </Route>
       <Route element={<Shell />}>
         <Route
           index

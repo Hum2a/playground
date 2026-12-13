@@ -37,6 +37,11 @@ jobs:
       - name: Specimen check
         run: npm run spec:check
 
+      - name: Pull Persona 5 assets
+        env:
+          P5_ASSETS_KEY: ${{ secrets.P5_ASSETS_KEY }}
+        run: npm run persona:pull
+
       - name: Build
         run: npm run build
 

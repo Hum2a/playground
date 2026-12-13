@@ -2,7 +2,8 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "ignorePatterns": [
     "src/specimens/**/demo.js",
-    "scripts/ephemeral/**"
+    "scripts/ephemeral/**",
+    "src/persona/vendor/react-bits/**"
   ],
   "plugins": ["react", "typescript", "oxc"],
   "rules": {
