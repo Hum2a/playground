@@ -11,6 +11,10 @@
   display: block;
   border: 0;
   background: transparent;
-  transform: scale(calc(100cqi / var(--preview-w)));
+  /* --preview-scale is set pre-paint by ResizeObserver (MUD-118). The typed
+     calc fallback divides length by length, yielding a valid number for
+     scale() — the old `100cqi / var(--preview-w)` yielded a length and the
+     whole declaration was dropped, cropping every preview. */
+  transform: scale(var(--preview-scale, calc(100cqi / (var(--preview-w) * 1px))));
   transform-origin: top left;
 }

@@ -49,7 +49,8 @@
   font-size: var(--text-2xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--rule);
+  color: var(--disabled, var(--pewter));
+  text-decoration: line-through;
 }
 
 .specimen-detail__facets,
@@ -279,3 +280,17 @@
     display: none;
   }
 }
+
+.specimen-detail__action-bar{display:none}
+@media (max-width:800px){
+  /* MUD-119: preview+controls no longer pin 78% of the screen */
+  .specimen-detail__preview-col{position:static;max-height:none;overflow:visible;background:transparent}
+  .specimen-detail__controls-toggle{min-height:44px;padding:var(--space-2) var(--space-3)}
+  .specimen-detail{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  /* MUD-132: primary actions always one tap away */
+  .specimen-detail__action-bar{display:flex;gap:var(--space-2);align-items:stretch;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);border-top:var(--hairline);padding:var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom))}
+  .specimen-detail__action-bar>*{flex:1}
+  .specimen-detail__action-bar .copy-button__btn,.specimen-detail__action-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;border:1px solid var(--rule);border-radius:var(--radius-control);font-family:var(--font-mono);font-size:var(--text-2xs);letter-spacing:.08em;text-transform:uppercase;color:var(--chalk);text-decoration:none}
+  .specimen-detail__action-bar .copy-button__btn{border-color:var(--verdigris)}
+}
+@media (max-height:500px) and (max-width:900px){.specimen-detail__preview-col{position:static}}

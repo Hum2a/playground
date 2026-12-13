@@ -18,7 +18,7 @@
   font-size: var(--text-2xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transform: translateY(-120%);
+  transform: translateY(calc(-100% - var(--space-3)));
 }
 
 .shell__skip:focus {
@@ -300,3 +300,15 @@
 
 .shell__header{padding-top:calc(var(--space-3) + env(safe-area-inset-top))}
 .shell__footer{padding-bottom:calc(var(--space-5) + env(safe-area-inset-bottom))}
+.shell__menu-btn{display:none}
+.shell__theme{min-width:44px;min-height:44px;font-size:1rem}
+@media (max-width:640px){
+  .shell__header{flex-wrap:nowrap}
+  .shell__wordmark-text{max-width:none}
+  .shell__menu-btn{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin-left:auto;background:transparent;border:1px solid var(--rule);border-radius:var(--radius-control);color:var(--chalk);font-size:1.25rem;cursor:pointer}
+  .shell__tools{display:none}
+  .shell__tools--open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);border-bottom:var(--hairline);padding:var(--space-2) var(--gutter-inline) calc(var(--space-3) + env(safe-area-inset-bottom))}
+  .shell__tools--open .shell__nav{flex-direction:column;align-items:stretch;gap:0}
+  .shell__tools--open .shell__nav-link{display:flex;align-items:center;min-height:48px;border-bottom:var(--hairline)}
+  .shell__tools--open .shell__theme{align-self:flex-start;margin-top:var(--space-2)}
+}

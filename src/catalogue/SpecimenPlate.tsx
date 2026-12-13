@@ -45,8 +45,6 @@ export function SpecimenPlate({
 
       <div
         className="specimen-plate__preview"
-        tabIndex={0}
-        aria-label={`Preview: ${specimen.preview.label}`}
       >
         {visible && payload ? (
           <PreviewFrame
