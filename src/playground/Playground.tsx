@@ -17,7 +17,8 @@ import {
   type HarnessControls,
   type PreviewFrameHandle,
 } from '../harness'
-import { getSpecimen, resolveSpecimen, specimens, type Specimen } from '../specimens'
+import { resolveSpecimen } from '../specimens/resolvePayload'
+import type { Specimen } from '../specimens/types'
 import {
   createDraft,
   createForkDraft,
@@ -71,6 +72,12 @@ export function Playground() {
   const [previewBase, setPreviewBase] = useState(DEFAULT_PREVIEW)
   const [catalogueQuery, setCatalogueQuery] = useState('')
   const [catalogueOpen,setCatalogueOpen]=useState(false)
+  // Full registry (~103 KiB gzip) loads on demand — fork dialog or
+  // ?fork= deep link — not on first paint (issue #40).
+  const [catalogueSpecimens,setCatalogueSpecimens]=useState<Specimen[]|null>(null)
+  const loadCatalogue = useCallback(() => {
+    void import('../specimens').then((m) => setCatalogueSpecimens(m.specimens))
+  }, [])
   const [mobilePane,setMobilePane]=useState<'code'|'preview'>('code')
   const [editorMounted,setEditorMounted]=useState(false)
   const persistTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -122,6 +129,7 @@ export function Playground() {
     const params = new URLSearchParams(window.location.search)
     const forkId = params.get('fork')
     if (forkId) {
+      void import('../specimens').then(({ getSpecimen }) => {
       const specimen = getSpecimen(forkId)
       if (specimen) {
         void resolveSpecimen(specimen)
@@ -147,6 +155,8 @@ export function Playground() {
         return
       }
       window.history.replaceState(null, '', '/playground')
+      })
+      return
     }
 
     const shared = decodeShare(window.location.hash)
@@ -272,6 +282,7 @@ export function Playground() {
   }
 
   const filteredCatalogue = useMemo(() => {
+    const specimens = catalogueSpecimens ?? []
     const q = catalogueQuery.trim().toLowerCase()
     if (!q) return specimens
     return specimens.filter(
@@ -280,7 +291,7 @@ export function Playground() {
         s.id.toLowerCase().includes(q) ||
         s.ref.toLowerCase().includes(q),
     )
-  }, [catalogueQuery])
+  }, [catalogueQuery, catalogueSpecimens])
 
   const closeCatalogueDialog = useCallback(() => {
     const dialog = catalogueDialogRef.current
@@ -291,6 +302,7 @@ export function Playground() {
   }, [])
 
   const openCatalogueDialog = () => {
+    loadCatalogue()
     setCatalogueQuery('')
     const dialog = catalogueDialogRef.current
     setCatalogueOpen(true)
@@ -509,7 +521,9 @@ export function Playground() {
           />
         </label>
         {catalogueOpen ? <ul className="playground__catalogue-list" role="listbox" aria-label="Specimens">
-          {filteredCatalogue.length === 0 ? (
+          {catalogueSpecimens === null ? (
+            <li className="playground__catalogue-empty" role="status">Loading catalogue…</li>
+          ) : filteredCatalogue.length === 0 ? (
             <li className="playground__catalogue-empty">No specimens match.</li>
           ) : (
             filteredCatalogue.slice(0,100).map((s) => (

@@ -1,3 +1,25 @@
+/* Persona Archivo weights/widths the archive chrome does not use.
+   Declared here (lazy route CSS) so archive routes only preload
+   expanded 700 — see scripts/subset-fonts.py / issue #40. */
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  font-stretch: 125%;
+  src: url('../../assets/fonts/archivo-expanded-800.woff2')
+    format('woff2-variations');
+}
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700 800;
+  font-stretch: 100%;
+  src: url('../../assets/fonts/archivo-normal-700-800.woff2')
+    format('woff2-variations');
+}
+
 /* Persona 5 experience — isolated from archive monochrome chrome.
    Motifs: red / black / white, halftone, comic panels, ransom-note type.
    No official logos or character drawings — licensed art only via AssetMedia. */

@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
   INSPIRATION_DIRECTORY,
   INSPIRATION_FRANCHISE_IDS,
   type InspirationFranchiseId,
 } from '../specimens/inspiration'
-import { specimens } from '../specimens'
+import { firstSpecimens, usedFranchiseIds } from 'virtual:first-specimens'
+import { specimenOrder } from '../specimens/registry/order'
 import {
   FACET_KEYS,
   FACET_VALUES,
@@ -129,6 +130,28 @@ function matchesFilters(
 
 export function Catalogue() {
   useDocumentTitle('Catalogue — Specimen Archive')
+  // First plates paint from the build-time first-specimens module;
+  // the full registry (~103 KiB gzip) streams in behind them for
+  // search/filtering so LCP does not wait on all 654 entries (#40).
+  const [specimens, setSpecimens] = useState<Specimen[] | null>(null)
+  const registryRequested = useRef(false)
+  const loadRegistry = useCallback(() => {
+    if (registryRequested.current) return
+    registryRequested.current = true
+    void import('../specimens').then((m) => setSpecimens(m.specimens))
+  }, [])
+  useEffect(() => {
+    // Stream the registry in at idle so it does not compete with
+    // first plates for bandwidth/CPU; interaction loads it sooner.
+    if (typeof window.requestIdleCallback === 'function') {
+      const handle = window.requestIdleCallback(loadRegistry, {
+        timeout: 2000,
+      })
+      return () => window.cancelIdleCallback(handle)
+    }
+    const timer = window.setTimeout(loadRegistry, 200)
+    return () => window.clearTimeout(timer)
+  }, [loadRegistry])
   const [searchParams, setSearchParams] = useSearchParams()
 
   const filters = useMemo(
@@ -142,18 +165,22 @@ export function Catalogue() {
     : DEFAULT_CATALOGUE_VIEW
   const viewOption = catalogueViewOption(view)
 
-  const usedFranchises = useMemo(() => {
-    const set = new Set<InspirationFranchiseId>()
-    for (const s of specimens) {
-      if (s.inspiredBy) set.add(s.inspiredBy.franchise)
-    }
-    return INSPIRATION_FRANCHISE_IDS.filter((id) => set.has(id))
-  }, [])
+  const usedFranchises = useMemo(
+    () =>
+      INSPIRATION_FRANCHISE_IDS.filter((id) =>
+        usedFranchiseIds.includes(id),
+      ),
+    [],
+  )
+  const hasActiveFilter =
+    query.trim() !== '' ||
+    FACET_KEYS.some((key) => filters[key] !== null) ||
+    filters.franchise !== null
 
   const workOptions = useMemo(() => {
     if (!filters.franchise) return [] as { id: string; label: string }[]
     const used = new Set<string>()
-    for (const s of specimens) {
+    for (const s of specimens ?? firstSpecimens) {
       if (s.inspiredBy?.franchise !== filters.franchise) continue
       for (const w of s.inspiredBy.works ?? []) used.add(w)
     }
@@ -164,16 +191,18 @@ export function Catalogue() {
     return [...used]
       .filter((id) => id in works)
       .map((id) => ({ id, label: works[id].label }))
-  }, [filters.franchise])
+  }, [filters.franchise, specimens])
 
   const filtered = useMemo(() => {
+    if (!specimens) return hasActiveFilter ? [] : firstSpecimens
     return specimens.filter(
       (s) => matchesFilters(s, filters) && matchesQuery(s, query),
     )
-  }, [filters, query])
+  }, [filters, query, specimens, hasActiveFilter])
 
   const disabledFacetValues = useMemo(() => {
     const out: Partial<Record<FacetKey, Set<string>>> = {}
+    if (!specimens) return out
     for (const key of FACET_KEYS) {
       const disabled = new Set<string>()
       for (const value of FACET_VALUES[key]) {
@@ -186,10 +215,11 @@ export function Catalogue() {
       out[key] = disabled
     }
     return out
-  }, [filters, query])
+  }, [filters, query, specimens])
 
   const disabledFranchises = useMemo(() => {
     const disabled = new Set<string>()
+    if (!specimens) return disabled
     for (const id of usedFranchises) {
       const probe = { ...filters, franchise: id, work: null }
       const any = specimens.some(
@@ -198,10 +228,11 @@ export function Catalogue() {
       if (!any) disabled.add(id)
     }
     return disabled
-  }, [filters, query, usedFranchises])
+  }, [filters, query, usedFranchises, specimens])
 
   const disabledWorks = useMemo(() => {
     const disabled = new Set<string>()
+    if (!specimens) return disabled
     for (const w of workOptions) {
       const probe = { ...filters, work: w.id }
       const any = specimens.some(
@@ -210,7 +241,11 @@ export function Catalogue() {
       if (!any) disabled.add(w.id)
     }
     return disabled
-  }, [filters, query, workOptions])
+  }, [filters, query, workOptions, specimens])
+
+  useEffect(() => {
+    if (hasActiveFilter) loadRegistry()
+  }, [hasActiveFilter, loadRegistry])
 
   function patchParams(
     nextFilters: CatalogueFilters,
@@ -264,8 +299,8 @@ export function Catalogue() {
         disabledFranchises={disabledFranchises}
         disabledWorks={disabledWorks}
         query={query}
-        resultCount={filtered.length}
-        totalCount={specimens.length}
+        resultCount={specimens ? filtered.length : specimenOrder.length}
+        totalCount={specimenOrder.length}
         onFacetChange={onFacetChange}
         onFranchiseChange={onFranchiseChange}
         onWorkChange={onWorkChange}
@@ -302,7 +337,12 @@ export function Catalogue() {
         ))}
       </div>
       {showBackTop ? <button type="button" className="catalogue__back-top" onClick={()=>{const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});document.querySelector<HTMLInputElement>('.filter-bar__search input')?.focus({preventScroll:true})}}>↑ Top · {filtered.length}</button> : null}
-      {filtered.length === 0 ? (
+      {!specimens && hasActiveFilter ? (
+        <StatusPanel kicker="Loading" title="Loading the catalogue" heading="p">
+          <p>Fetching the full registry to apply your filters…</p>
+        </StatusPanel>
+      ) : null}
+      {specimens && filtered.length === 0 ? (
         <StatusPanel
           kicker="Empty"
           title="No specimens match"
