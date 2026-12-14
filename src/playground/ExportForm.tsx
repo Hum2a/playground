@@ -3,7 +3,7 @@ import {
   FACET_KEYS,
   FACET_LABELS,
   FACET_VALUES,
-} from '../specimens'
+} from '../specimens/taxonomy'
 import type { FacetKey } from '../specimens/taxonomy'
 import type { HarnessControls } from '../harness'
 import {

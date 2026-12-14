@@ -1,14 +1,17 @@
 import {
+  lazy,
+  Suspense,
   useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
   type KeyboardEvent,
 } from 'react'
 import { Link } from 'react-router-dom'
 import { useDocumentTitle } from '../app/useDocumentTitle'
 import { CopyButton } from '../prompt/CopyButton'
-import { specimens } from '../specimens'
+import { specimenOrder } from '../specimens/registry/order'
 import { CodeBlock } from './CodeBlock'
 import {
   ALL_IMPORT_INDEX,
@@ -21,7 +24,6 @@ import {
   TYPE_GROUPS,
   type ImportCategory,
 } from './packageApiData'
-import { SubpathExplorer } from './SubpathExplorer'
 import './package-docs.css'
 
 type FilterCategory = 'all' | ImportCategory
@@ -69,6 +71,72 @@ const TOC_GROUPS: readonly TocGroup[] = [
 ]
 
 const ALL_SECTION_IDS = TOC_GROUPS.flatMap((g) => g.items.map((item) => item.id))
+
+
+/**
+ * The subpath explorer is the only docs widget that needs the full
+ * specimen registry (~103 KiB gzip). Load it when its section nears
+ * the viewport so the docs hero (LCP) does not wait on registry data
+ * it never shows (issue #40).
+ */
+const SubpathExplorer = lazy(() =>
+  import('./SubpathExplorer').then((m) => ({ default: m.SubpathExplorer })),
+)
+
+function LazySubpathExplorer() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setNear(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '600px 0px' },
+    )
+    observer.observe(el)
+    // Idle fallback: the explorer should exist in the DOM even if
+    // the reader never scrolls (find-in-page, deep links, tests).
+    const idle =
+      typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(() => setNear(true), { timeout: 3000 })
+        : window.setTimeout(() => setNear(true), 3000)
+    return () => {
+      observer.disconnect()
+      if (typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idle)
+      } else {
+        window.clearTimeout(idle)
+      }
+    }
+  }, [])
+  return (
+    <div ref={ref}>
+      {near ? (
+        <Suspense
+          fallback={
+            <p className="mono-label" role="status">
+              Loading slug explorer…
+            </p>
+          }
+        >
+          <SubpathExplorer />
+        </Suspense>
+      ) : (
+        <p className="mono-label" aria-hidden="true">
+          Slug explorer loads as you scroll.
+        </p>
+      )}
+    </div>
+  )
+}
 
 export function PackageDocs() {
   useDocumentTitle(
@@ -283,7 +351,7 @@ export function PackageDocs() {
           <dl className="docs-facts">
             <div className="docs-facts__item">
               <dt className="mono-label">Specimens</dt>
-              <dd>{specimens.length} registered</dd>
+              <dd>{specimenOrder.length} registered</dd>
             </div>
             <div className="docs-facts__item">
               <dt className="mono-label">Public exports</dt>
@@ -607,7 +675,7 @@ const payload = await blink.loadPayload()`}
             </p>
           </div>
 
-          <SubpathExplorer />
+          <LazySubpathExplorer />
         </section>
 
         {/* Section 5: TypeScript Types */}

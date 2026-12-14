@@ -1,6 +1,6 @@
 import { zipSync, strToU8 } from 'fflate'
 import type { HarnessControls } from '../harness'
-import { specimens } from '../specimens'
+import { specimenOrder } from '../specimens/registry/order'
 import type {
   SpecimenIntensity,
   SpecimenKind,
@@ -56,7 +56,7 @@ export function validateExportMeta(meta: ExportMeta): string | null {
   if (!SLUG_RE.test(meta.id)) {
     return 'Id must be a lowercase slug (a-z, 0-9, hyphens).'
   }
-  if (specimens.some((s) => s.id === meta.id)) {
+  if (specimenOrder.includes(meta.id)) {
     return `Id “${meta.id}” is already in the registry.`
   }
   if (!meta.title.trim()) return 'Title is required.'
