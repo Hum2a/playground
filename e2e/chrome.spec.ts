@@ -21,11 +21,11 @@ test('theme choice persists across reloads', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await page.getByRole('button', { name: 'Use light theme' }).click()
+  await page.getByRole('button', { name: 'Switch to light theme' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-  await page.getByRole('button', { name: 'Use dark theme' }).click()
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 })
 
@@ -40,7 +40,7 @@ test('an empty search explains itself and can be cleared', async ({ page }) => {
 test('a phone shows a plate without scrolling through every filter', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  await expect(page.getByRole('button', { name: 'Show filters' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toBeVisible()
   const plate = page.locator('.specimen-plate').first()
   await expect(plate).toBeVisible({ timeout: 15_000 })
   const box = await plate.boundingBox()

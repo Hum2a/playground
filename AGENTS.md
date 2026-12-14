@@ -69,6 +69,10 @@ Every specimen needs required `facets` (kind / tech / scope / intensity) plus op
 
 After a new specimen is registered and verified, agents auto-commit it (`Add SPX-NNN …`) without waiting to be asked. See `.cursor/rules/36_specimen-commits.mdc`.
 
+## Layout checks
+
+Pull requests run Playwright, including mobile and tablet projects in `e2e/mobile.spec.ts` (320, 375, 390, 412, and 768; Chromium and WebKit). Known overflow and tap-target bugs are allow-listed there. Do not edit specimen or chrome CSS just to satisfy that file, and do not add an allow-list row for a regression you introduced.
+
 ## Load performance
 
 Catalogue registry entries are **metadata only**. HTML/CSS/JS/spec/contract live in each folder’s `payload.ts` and load via explicit `loadPayload` (never `import.meta.glob`). Routes are code-split so Shell paints before specimen meta; the filtered plate grid is windowed and its iframes start unmounted until near the viewport. See `.cursor/rules/20_structure.mdc` / `55_catalogue.mdc` / `60_testing.mdc`.
