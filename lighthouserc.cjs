@@ -42,6 +42,9 @@ module.exports = {
       ],
       numberOfRuns: 1,
       settings: {
+        // ubuntu-latest blocks Chromium's user-namespace sandbox (AppArmor).
+        // Without these flags Chrome exits before any audit, so there is no LCP.
+        chromeFlags: '--no-sandbox --disable-dev-shm-usage',
         onlyCategories: ['performance'],
         formFactor: 'mobile',
         throttlingMethod: 'simulate',
