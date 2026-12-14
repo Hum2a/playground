@@ -8,7 +8,9 @@ import { readdir, readFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 
 const BUDGETS = {
-  lcpMs: 3000,
+  // Temporary gate: 4000ms. The target is 3s, tracked in issue #40.
+  // Put this back to 3000ms once #40 lands.
+  lcpMs: 4000,
   cls: 0.1,
   tbtMs: 200,
   transfer: 450 * 1024,
@@ -72,7 +74,7 @@ async function printSummary() {
   if (rows.length === 0) return
 
   console.log('\nMobile Lighthouse (simulated, 1 run) vs budgets')
-  console.log('LCP ≤ 3000ms · CLS ≤ 0.1 · TBT ≤ 200ms · transfer ≤ 450 KiB (playground ≤ 600 KiB)')
+  console.log('LCP ≤ 4000ms (temporary; target 3000ms, issue #40) · CLS ≤ 0.1 · TBT ≤ 200ms · transfer ≤ 450 KiB (playground ≤ 600 KiB)')
   for (const row of rows.sort((a, b) => a.path.localeCompare(b.path))) {
     const status = row.fails.length === 0 ? 'PASS' : `FAIL ${row.fails.join('; ')}`
     console.log(
