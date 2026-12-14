@@ -94,8 +94,7 @@ Open the URL Vite prints. `npm run build` typechecks and writes the site to `dis
 | `npm run persona:pull` | Pull licence-gated Persona 5 assets into `public/persona/` |
 | `npm run build:package` | Build `@hum2a/playground` |
 | `npm run test:package` | Pack the library and test it in a clean project |
-| `npm run deploy:preview` | Build + `wrangler pages deploy --branch=preview` |
-| `npm run deploy:prod` | Build + `wrangler pages deploy` |
+| `npm run deploy:prod` | Build + `wrangler pages deploy` (production only) |
 | `npm run analyze` | Production build + bundle report |
 | `npm run dev:showcase` | Kit showcase app under `examples/showcase` |
 
@@ -155,7 +154,7 @@ Custom domains are attached in the Cloudflare dashboard — not via Worker `[[ro
 2. `persona:pull` with `P5_ASSETS_KEY`
 3. Site build (same secret on the Build step so `prebuild` does not wipe a ready pull)
 4. `test:package` + Playwright e2e
-5. Production deploy (`master`) or PR preview branch + comment
+5. Production Pages deploy on a push to `master` only. Pull requests stop after the tests. There is no Cloudflare preview deploy and no preview comment.
 
 Secrets (Actions only): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optional `P5_ASSETS_KEY`. Do not rename them or retarget the Pages project.
 
