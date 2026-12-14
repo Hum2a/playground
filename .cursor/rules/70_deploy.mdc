@@ -23,7 +23,7 @@ Custom domains for Pages are attached in the dashboard/API. Do **not** add Worke
 
 ## Workflows
 
-- `deploy.yml` — test, `spec:check`, `persona:pull` (secret `P5_ASSETS_KEY`), site build, package smoke, Playwright, then Pages deploy. Push to `master` deploys production. Secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and optional `P5_ASSETS_KEY`. Do not rename them or retarget the project.
-- `ci.yml` — lint, typecheck, unit tests, `spec:check`, site build, package build. No deploy.
+- `deploy.yml` — test, `spec:check`, `persona:pull` (secret `P5_ASSETS_KEY`), site build, package smoke, Playwright (Chromium and WebKit), then Pages deploy. Push to `master` deploys production. Preview deploys on pull requests stay as they are. Secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and optional `P5_ASSETS_KEY`. Do not rename them or retarget the project.
+- `ci.yml` — lint, typecheck, unit tests, `spec:check`, site build, package build. Pull requests also run Playwright (`npm run test:e2e`), including the mobile and tablet projects. No deploy.
 - `release-please.yml` — on push to `master`, opens the release pull request. When `googleapis/release-please-action@v5` creates a release for `packages/playground`, the same job publishes (`steps.rp.outputs['packages/playground--release_created']`). That release uses `GITHUB_TOKEN`, which does not start `publish.yml`. `id-token: write`; optional `NPM_TOKEN`. See `docs/releasing.md`.
 - `publish.yml` — `workflow_dispatch` (patch/minor/major, optional dry run) still bumps, pushes the version commit to `master`, publishes, and opens a GitHub Release. A release published by a person still runs the release job. Both publish paths refuse a version already on npm. Publish may use OIDC or the `NPM_TOKEN` secret. It does not use the Cloudflare secrets.

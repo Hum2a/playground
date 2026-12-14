@@ -16,7 +16,11 @@ alwaysApply: false
 
 ## Playwright (`e2e/`)
 
-Smoke floor: catalogue plate count, clipboard copy non-empty, detail five tabs, playground hash restore.
+Smoke floor (desktop `chromium` project only): catalogue plate count, clipboard copy non-empty, detail five tabs, playground hash restore.
+
+Mobile and tablet projects run `e2e/mobile.spec.ts` only. Viewports are 320×568, 375×812, 390×844, 412×915, and 768×1024, on Chromium and WebKit. Each shell route, `/persona`, and catalogue `?view=` value must keep `scrollWidth <= clientWidth`, a header that fits, and visible primary controls at least 44×44px. A new overflow fails with the offending element named. Known bugs are allow-listed in that file — do not edit `src/` to green an infrastructure change, and do not add an allow-list row for a regression you just introduced. Remove a row once the layout is fixed.
+
+`ci.yml` runs `npm run test:e2e` on pull requests only (no deploy).
 
 ## CLI
 

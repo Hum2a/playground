@@ -21,7 +21,7 @@ npm run spec:check
 npm run build
 ```
 
-Playwright (`npm run test:e2e`) needs Chromium: `npx playwright install chromium`. Package changes also need `npm run test:package`.
+Playwright (`npm run test:e2e`) needs Chromium and WebKit: `npx playwright install chromium webkit`. Desktop smokes stay on the `chromium` project. `e2e/mobile.spec.ts` covers 320×568, 375×812, 390×844, 412×915, and a 768×1024 tablet on both browsers (no horizontal scroll, header fits, 44px primary controls). Known layout bugs are allow-listed in that file; name the offending element if you add a row, and do not widen the list to hide a new regression. Pull requests run the suite from `.github/workflows/ci.yml`. Package changes also need `npm run test:package`.
 
 ### Persona assets (optional locally)
 
