@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:lhci": "node scripts/lighthouse-budgets.mjs",
     "lint": "oxlint",
     "typecheck": "tsc -b --pretty false",
     "spec:new": "node scripts/spec-new.mjs",
@@ -51,6 +52,7 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.65.2",
     "@types/lz-string": "^1.5.0",
     "@types/node": "^26.6.11",

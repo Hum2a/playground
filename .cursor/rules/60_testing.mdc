@@ -32,4 +32,6 @@ Mobile and tablet projects run `e2e/mobile.spec.ts` only. Viewports are 320×568
 
 Lighthouse mobile `/` with sheet paused (reduced motion) ≥ **90**. Fix frame mounting before bundle size. Catalogue sheet/plates are windowed (`useGridWindow`) in addition to viewport-gated iframes.
 
+Pull requests run `.github/workflows/lighthouse.yml`: build, serve `dist`, Lighthouse CI mobile preset on `/`, `/s/coming-soon-tape`, `/docs`, and `/playground`. Budgets (do not raise them to match a failing run): LCP ≤ 3s (2.5s is the target, not a separate gate), CLS ≤ 0.1, TBT ≤ 200ms, transfer ≤ 450 KiB (playground ≤ 600 KiB until the editor is split). See `docs/performance-budgets.md`. No deploy and no new secrets. Best Practices / source maps are not part of this gate.
+
 Specimen HTML/CSS/JS/spec/contract live in per-folder `payload.ts` chunks loaded via explicit `loadPayload` (never `import.meta.glob`). Routes are `React.lazy`-split so Shell paints before specimen meta (entry `modulePreload` skips Catalogue/harness/payloads). PreviewFrame sizes with CSS container queries (no post-paint JS scale). Fonts load after first paint. Use `npm run analyze` after build to inspect chunk sizes.
