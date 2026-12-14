@@ -75,6 +75,8 @@ Pull requests run Playwright, including mobile and tablet projects in `e2e/mobil
 
 ## Load performance
 
+Pull requests also run mobile Lighthouse CI (`.github/workflows/lighthouse.yml`, budgets in `docs/performance-budgets.md`). Do not raise a budget to make that job pass. The LCP gate is temporarily 4s; the target is 3s, tracked in issue #40, and the budget should go back to 3000ms once #40 lands.
+
 Catalogue registry entries are **metadata only**. HTML/CSS/JS/spec/contract live in each folder’s `payload.ts` and load via explicit `loadPayload` (never `import.meta.glob`). Routes are code-split so Shell paints before specimen meta; the filtered plate grid is windowed and its iframes start unmounted until near the viewport. See `.cursor/rules/20_structure.mdc` / `55_catalogue.mdc` / `60_testing.mdc`.
 
 ## Inspiration checklists

@@ -10,6 +10,7 @@ Project documentation. Specimen `spec.md` files under `src/specimens/` are the a
 | [catalogue/](./catalogue/) | Inspiration checklists. Canonical files are the kebab-case `*-specimen-catalogue.md` docs. Older filenames in that folder are redirects or historical prompt batches. |
 | [ideation/](./ideation/) | Pasteable briefs for inventing concepts. Not the implementer contract. |
 | [releasing.md](./releasing.md) | release-please, npm trusted publishing, and the secrets that requires |
+| [performance-budgets.md](./performance-budgets.md) | Mobile Lighthouse CI budgets for pull requests (LCP, CLS, TBT, transfer) |
 | [../packages/playground/docs/](../packages/playground/docs/) | API reference and recipes shipped in the npm tarball |
 | [media/](./media/) | README screenshots of the catalogue |
 

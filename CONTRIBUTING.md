@@ -54,6 +54,12 @@ If you change the public API, update `packages/playground/docs/api.md`, `package
 
 Use a Conventional Commit when the change should release the package: `feat:`, `fix:`, or `feat!:`. Site-only work can use an ordinary sentence. See [docs/releasing.md](./docs/releasing.md).
 
+## Performance budgets
+
+Mobile Lighthouse budgets for pull requests are in [docs/performance-budgets.md](docs/performance-budgets.md). `.github/workflows/lighthouse.yml` builds the site, serves `dist`, and runs Lighthouse CI. It does not deploy and does not need a secret.
+
+Do not raise a budget so the job goes green. If a run is already over the ceiling, record the measured LCP, CLS, TBT, and transfer in that doc and in the pull request. The playground route's transfer ceiling is 600 KiB until the editor is split out; every other gated route is 450 KiB. The LCP gate is temporarily 4s so the check can land; the target is 3s (the top of the 2.5–3s band), tracked in issue #40, and the budget should go back to 3000ms once #40 lands. CLS fails above 0.1. TBT fails above 200ms.
+
 ## What not to do
 
 - Do not publish to npm from a laptop unless you are cutting the release described in `docs/releasing.md`.
