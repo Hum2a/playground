@@ -3,7 +3,7 @@
 Static specimen catalogue. Content lives in git; no accounts, database, or CMS.
 
 **Public site:** https://playground.humza.website  
-**Pages project:** `playground` (see [`wrangler.toml`](./wrangler.toml)). That file also names `playground.humza-butt.space` as a Pages hostname. Do not retarget `.github/workflows/deploy.yml`.
+**Pages project:** `playground` (see [`wrangler.toml`](./wrangler.toml)). That file also names `playground.humza-butt.space` as a Pages hostname. Do not retarget `.github/workflows/deploy.yml`. Production Pages deploy runs on push to `master` only. Pull requests build and test; they do not deploy, and they do not get a preview URL comment. Do not delete existing preview deployments.
 
 Contributors: [CONTRIBUTING.md](./CONTRIBUTING.md). Doc map: [docs/README.md](./docs/README.md). Releases: [docs/releasing.md](./docs/releasing.md).
 

@@ -22,7 +22,6 @@
     "spec:check": "node scripts/spec-check.mjs",
     "spec:ship": "node scripts/spec-ship.mjs",
     "rules:sync": "node scripts/sync-cursor-rules.mjs",
-    "deploy:preview": "npm run build && wrangler pages deploy --branch=preview",
     "deploy:prod": "npm run build && wrangler pages deploy",
     "build:package": "vite build --config vite.package.config.ts && node --experimental-strip-types scripts/build-catalog.mjs && tsc -p tsconfig.package.json && node scripts/finalize-package-types.mjs",
     "pack:package": "npm run build:package && npm pack ./packages/playground",

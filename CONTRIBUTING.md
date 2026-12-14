@@ -58,6 +58,7 @@ Use a Conventional Commit when the change should release the package: `feat:`, `
 
 - Do not publish to npm from a laptop unless you are cutting the release described in `docs/releasing.md`.
 - Do not change `.github/workflows/deploy.yml` secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `P5_ASSETS_KEY`) or its Pages target.
+- Do not add a Cloudflare Pages preview deploy, a pull-request preview comment, or `deploy:preview`. Production deploy stays a push to `master`. Do not delete existing preview deployments.
 - Do not commit `P5_ASSETS_KEY`, asset images, models, or zips under `public/persona/`.
 - Do not add accounts, a database, or a Workers API.
 

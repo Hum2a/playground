@@ -314,7 +314,7 @@ Build and host:
 - `vite build` → `dist`
 - `npm run analyze` — list hashed asset sizes after build
 - Cloudflare Pages project `playground`. The public site is https://playground.humza.website. `wrangler.toml` also records `playground.humza-butt.space`.
-- `.github/workflows/deploy.yml` listens for `master` and for pull requests. Production deploy runs on a push to `master`.
+- `.github/workflows/deploy.yml` listens for `master` and for pull requests. Production deploy runs on a push to `master`. Pull requests do not deploy to Cloudflare Pages.
 - CI (lint, typecheck, test, site build, package build) is `.github/workflows/ci.yml` and does not deploy.
 - `public/_redirects`: `/*  /index.html  200`
 - `public/_headers`: immutable caching on `/assets/*`, and a CSP that allows `frame-src 'self'`
@@ -325,7 +325,7 @@ Scripts, matching the `<domain>:<action>` convention:
 ```
 dev            spec:new <slug>      # scaffold a specimen folder (entry + payload)
 build          spec:check           # validate every entry against contract.json
-preview        deploy:preview
+preview        # vite preview of dist; does not deploy
 test           deploy:prod
 analyze        # build + report chunk sizes
 ```

@@ -8,7 +8,6 @@ on:
 permissions:
   contents: read
   deployments: write
-  pull-requests: write
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -55,6 +54,7 @@ jobs:
       - name: E2E smokes
         run: npm run test:e2e
 
+      # Pull requests build and test only. Do not add a Pages preview deploy or a preview comment.
       - name: Deploy production
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         uses: cloudflare/wrangler-action@v4
@@ -62,46 +62,3 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy
-
-      - name: Deploy preview
-        if: github.event_name == 'pull_request'
-        id: preview
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy --branch=${{ github.head_ref }}
-
-      - name: Comment preview URL
-        if: github.event_name == 'pull_request' && steps.preview.outputs.deployment-url
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const url = '${{ steps.preview.outputs.deployment-url }}';
-            const body = [
-              `Preview deploy: ${url}`,
-              ``,
-              `Production: https://playground.humza.website`,
-              `Also: https://playground.humza-butt.space`,
-            ].join('\n');
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-            const existing = comments.find((c) => c.body?.startsWith('Preview deploy:'));
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-            }
