@@ -31,6 +31,7 @@ function ArchiveMark() {
 export function Shell() {
   const { pathname } = useLocation()
   const onCatalogue = pathname === '/'
+  const reserveViewport = onCatalogue || pathname.startsWith('/s/')
   const skipHref = onCatalogue ? '#catalogue-filters' : '#main-content'
   const skipLabel = onCatalogue ? 'Skip to filters' : 'Skip to content'
   const [menuOpen,setMenuOpen]=useState(false)
@@ -69,7 +70,11 @@ export function Shell() {
           <ThemeToggle />
         </div>
       </header>
-      <main className="shell__main" id="main-content" tabIndex={-1}>
+      <main
+        className={reserveViewport ? 'shell__main shell__main--reserve-viewport' : 'shell__main'}
+        id="main-content"
+        tabIndex={-1}
+      >
         <RouteErrorBoundary>
           <Outlet />
         </RouteErrorBoundary>
