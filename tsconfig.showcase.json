@@ -3,9 +3,8 @@
   "compilerOptions": {
     "noEmit": true,
     "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
     "paths": {
-      "@hum2a/playground": ["src/package/index.ts"]
+      "@hum2a/playground": ["./src/package/index.ts"]
     }
   },
   "include": ["examples/showcase/App.tsx", "examples/showcase/main.tsx"]
