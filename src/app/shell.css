@@ -135,6 +135,11 @@
   padding-right: max(var(--gutter-inline), env(safe-area-inset-right, 0px));
 }
 
+.shell__main--reserve-viewport {
+  /* Keep the footer below the initial viewport while catalogue content mounts. */
+  min-height: calc(100svh - var(--shell-sticky-offset));
+}
+
 .shell__footer {
   display: flex;
   flex-wrap: wrap;
